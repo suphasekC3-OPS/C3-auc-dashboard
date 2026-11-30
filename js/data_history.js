@@ -95,10 +95,10 @@
       groupNo: '04',
       name: '04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx',
       category: 'SAP ZBUDR064 & Costs',
-      importDate: '2026-11-27 09:24:35',
-      importDateTh: '27 พ.ย. 2569, 09:24 น.',
-      lastModifiedTh: '27 พ.ย. 2569, 09:24 น. (ไฟล์ล่าสุด)',
-      sizeText: '267.2 KB',
+      importDate: '2026-11-30 08:27:35',
+      importDateTh: '30 พ.ย. 2569, 08:27 น.',
+      lastModifiedTh: '30 พ.ย. 2569, 08:27 น. (ไฟล์ล่าสุด)',
+      sizeText: '267.3 KB',
       recordCount: 1614,
       status: 'active',
       statusText: 'ผสานข้อมูลสำเร็จ',
@@ -498,7 +498,7 @@
       role: 'จัดเก็บข้อมูลหลักงาน WBS (ไฟล์ 03 + 04 + 05 + 06 + Google Sheet)',
       recordsCount: '1,614 รายการ (41 คอลัมน์)',
       fileSize: '1.88 MB',
-      updatedAt: '27 พ.ย. 2569, 09:27 น.',
+      updatedAt: '30 พ.ย. 2569, 08:31 น.',
       status: '100% ฐานข้อมูลอัปเดตล่าสุด',
       variable: 'window.AUC_WBS_REMAINING_DATA'
     },
@@ -618,6 +618,22 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_update_f04_nov30',
+      timestamp: '2026-11-30 08:31:00',
+      timestampTh: '30 พ.ย. 2569, 08:31 น.',
+      type: 'IMPORT',
+      typeBadge: 'อัปเดตไฟล์ 04 WBS (30 พ.ย. 69)',
+      badgeClass: 'badge-type-import',
+      title: 'นำเข้าและผสานข้อมูลไฟล์ 04 WBS ZBUDR064 สถานะ SAP และ %เบิกล่าสุด วันที่ 30 พ.ย. 2569',
+      targetSubject: 'ฐานข้อมูลงาน WBS คงเหลือ (js/data_wbs.js) และป้ายวันที่สถานะ SAP ไฟล์ 04 ทุกจุดในระบบ',
+      storageFile: 'js/data_wbs.js, js/wbs.js, js/materials.js, index.html, js/data_history.js',
+      changeSummary: 'อัปเดตไฟล์ 04 ZBUDR064 (30 พ.ย. 2569, 08:27 น., 267.3 KB): จับคู่ WBS ครบ 1,614/1,614 งาน (100%) | สถานะ SAP ย่อเปลี่ยน 61 งาน (สถานะเต็ม 65 งาน) | CLSD F4 เพิ่มจาก 82 งาน (25.95 ลบ.) -> 89 งาน (26.17 ลบ., +7 งาน / +0.22 ลบ.) | CLSD F2 เพิ่มจาก 16 งาน (1.19 ลบ.) -> 38 งาน (7.73 ลบ., +22 งาน / +6.54 ลบ.) | พบสถานะใหม่ TECO F1 เพิ่ม 5 งาน',
+      details: '==========================================================================\n🟣 สรุปการอัปเดตไฟล์ 04 WBS ZBUDR064 | ประมวลผลเมื่อ 30 พ.ย. 2569, 08:31 น.\n==========================================================================\n• ไฟล์ต้นทาง : 04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx (แก้ไขล่าสุด: 30 พ.ย. 2569, 08:27 น., ขนาด 267.3 KB, 1,611 แถว x 23 คอลัมน์)\n• ฐานข้อมูลปลายทาง : js/data_wbs.js (ขนาด 1.88 MB, สำรองเดิมที่ scratch/data_wbs.bak_before_f4_nov30.js)\n• ผลการจับคู่และเปลี่ยนแปลง (เทียบกับรอบ 27 พ.ย. 69 09:24 น.):\n  - จับคู่ WBS สำเร็จ : 1,614 / 1,614 รายการ (100%, ไม่พบตกหล่น)\n  - สถานะ SAP ย่อเปลี่ยน : 61 งาน (สถานะเต็ม 65 งาน) | % เบิกพัสดุเปลี่ยน 10 งาน | % เบิก คชจ. เปลี่ยน 4 งาน | คชจ.หน้างานอื่นๆ เปลี่ยน 4 งาน\n  - CLSD F4 : เดิม 82 งาน (25,946,241.97 บาท) -> ใหม่ 89 งาน (26,167,661.98 บาท) | เพิ่ม +7 งาน (+221,420.01 บาท)\n    (TECO D2->CLSD F4: 4, TECO D3->CLSD F4: 2, CLSD F2->CLSD F4: 1)\n  - CLSD F2 : เดิม 16 งาน (1,186,091.22 บาท) -> ใหม่ 38 งาน (7,730,023.81 บาท) | เพิ่มสุทธิ +22 งาน (+6,543,932.59 บาท)\n    (TECO D2->CLSD F2: 22, REL C9->CLSD F2: 1, ออกไป CLSD F4: 1)\n  - สถานะอื่นๆ ที่เปลี่ยนเด่น : REL C1->REL D1 (10), REL D1->TECO D2 (7), REL C1->TECO D2 (5), REL C3->TECO D2 (2), REL D1->TECO F1 (2), TECO D2->TECO F1 (2), REL C1->TECO F1 (1), REL C3->REL D1 (1), REL C9->TECO D2 (1)\n• อัปเดตวันที่ไฟล์ 04 เป็น "30 พ.ย. 69 / 08:27 น." ครบทุกจุด: #wbsHeaderDatesPlain, #wbsKpiSapDateText, .bar-sap-date-plain, .th-sub-date-text, .pill-file-04, js/materials.js (3 จุด), #dataHistoryBadge, DATA_SOURCE_CATALOG (src_04), SYSTEM_STORAGE_FILES, Model View และ Cache Buster (?v=20261130_0831)',
+      sourceFile: '04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx (แก้ไขล่าสุด 30 พ.ย. 2569, 08:27 น.)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
     {
       id: 'log_000_restore_styles_tail_office_dd_nov27',
       timestamp: '2026-11-27 11:07:00',
@@ -3559,52 +3575,6 @@
       storageFile: 'js/materials.js, index.html, js/data_history.js',
       changeSummary: 'ตามคำสั่งผู้ใช้งาน: เพิ่มแถวว่างสำหรับ WBS ในไฟล์ 03 ที่ไม่มีรายการพัสดุ (492 งานจาก 2,069 งาน) แสดงข้อความ ไม่มีรายการพัสดุ ทำให้จำนวนงานตรงกับหน้า WBS คงเหลือ ส่วนยอดรายการพัสดุ (68,211) และป้าย Navbar ไม่นับแถวว่าง',
       details: 'ใน hydrate เพิ่ม placeholder row (noMat) ต่อ WBS ที่ไม่ match ไฟล์ 07 เรียงตามลำดับ WBS ไฟล์ 03 ปรับ computeAggregates / การ์ดสรุป / ป้าย Navbar / การ render เซลล์กลุ่มไฟล์ 07 อัปเดต Cache Busters ?v=20261030_1605',
-      sourceFile: 'คำสั่งผู้ใช้งาน: "แสดงครบงานแต่ละเกณฑ์วัด โดยงานที่ไม่มีพัสดุแสดงเป็นแถวว่างไว้ และแจ้งว่าไม่มีรายการพัสดุ"',
-      author: 'ผู้ดูแลระบบ (System Admin)',
-      impactLevel: 'ปานกลาง (เปลี่ยนจำนวนงานและแถวที่แสดงในตารางพัสดุ)'
-    },
-    {
-      id: 'log_000_remain_qty_label_shorten',
-      timestamp: '2026-10-30 15:50:00',
-      timestampTh: '30 ต.ค. 2569, 15:50 น.',
-      type: 'EDIT',
-      typeBadge: 'ลบข้อความสูตรหัวคอลัมน์',
-      badgeClass: 'badge-type-edit',
-      title: 'นำข้อความสูตรในวงเล็บออกจากหัวคอลัมน์ ปริมาณค้างเบิก',
-      targetSubject: 'หัวตารางรายการพัสดุ (คอลัมน์ remainQty)',
-      storageFile: 'js/materials.js, index.html, js/data_history.js',
-      changeSummary: 'ตามคำสั่งผู้ใช้งาน: เอาข้อความ (ต้องการ - เบิก - จุดขนส/คลง) ที่วงแดงออก เหลือชื่อ ปริมาณค้างเบิก',
-      details: 'ปรับ label ของ remainQty ใน MAT_COL_DEFS อัปเดต Cache Busters ?v=20261030_1550',
-      sourceFile: 'คำสั่งผู้ใช้งาน: "วงแดง เอาออก"',
-      author: 'ผู้ดูแลระบบ (System Admin)',
-      impactLevel: 'ต่ำ (ปรับข้อความหัวคอลัมน์)'
-    },
-    {
-      id: 'log_000_remain_qty_min_zero',
-      timestamp: '2026-10-30 15:48:00',
-      timestampTh: '30 ต.ค. 2569, 15:48 น.',
-      type: 'EDIT',
-      typeBadge: 'ปริมาณค้างเบิกติดลบ = 0',
-      badgeClass: 'badge-type-edit',
-      title: 'ปริมาณค้างเบิก หากคำนวณได้ติดลบให้แสดงเป็น 0',
-      targetSubject: 'ตารางรายการพัสดุ (คอลัมน์ remainQty)',
-      storageFile: 'js/materials.js, index.html, js/data_history.js',
-      changeSummary: 'ตามคำสั่งผู้ใช้งาน: สูตร ต้องการ − เบิกจ่าย − จุดขนส/คลง หากได้ค่าติดลบให้เท่ากับ 0',
-      details: 'ใน js/materials.js ใช้ Math.max(0, ...) กับ remainQty อัปเดต Cache Busters ?v=20261030_1548',
-      sourceFile: 'คำสั่งผู้ใช้งาน: "ปริมาณค้างเบิก หากติดลบให้ =0"',
-      author: 'ผู้ดูแลระบบ (System Admin)',
-      impactLevel: 'ต่ำ (ปรับการแสดงผลค่าติดลบ)'
-    },
-    {
-      id: 'log_000_remain_qty_formula_custom_tag',
-      timestamp: '2026-10-30 15:46:00',
-      timestampTh: '30 ต.ค. 2569, 15:46 น.',
-      type: 'EDIT',
-      typeBadge: 'แก้สูตรปริมาณค้างเบิก & ป้าย CUSTOM',
-      badgeClass: 'badge-type-edit',
-      title: 'แก้วิธีคำนวณ ปริมาณค้างเบิก = ปริมาณที่ต้องการ − ปริมาณการเบิกจ่าย − จุดขนส/คลง และเปลี่ยนป้ายในเมนูเลือกคอลัมน์เป็น CUSTOM',
-      targetSubject: 'ตารางรายการพัสดุ (คอลัมน์ remainQty), เมนูเลือกคอลัมน์',
-      storageFile: 'js/materials.js, index.html, js/data_history.js',
       changeSummary: 'ตามคำสั่งผู้ใช้งาน: 1) สูตรคอลัมน์ ปริมาณค้างเบิก (คอลัมน์คำนวณ ไม่มีในไฟล์ 07) เปลี่ยนเป็น ต้องการ − เบิกจ่าย − จุดขนส/คลง 2) ป้ายแหล่งที่มาของคอลัมน์นี้ในเมนูเลือกคอลัมน์เปลี่ยนจาก 07 พัสดุ เป็น CUSTOM',
       details: 'ใน js/materials.js: ปรับการคำนวณ remainQty ให้หักค่า จุดขนส/คลง (แปลงเป็นตัวเลข) และใช้ col-tag-custom ใน renderMatColDropdownList พร้อมปรับป้ายชื่อคอลัมน์ อัปเดต Cache Busters ?v=20261030_1546',
       sourceFile: 'คำสั่งผู้ใช้งาน: "แก้วิธีคำนวณ ... - จุดขนส/คลง" และ "เมนูเลือกคอลัมน์ ให้เปลี่ยนเป็น CUSTOM"',
@@ -3874,7 +3844,7 @@
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_04', 'source')">
                     <div class="dh-node-badge" style="background:#8B5CF6;">ไฟล์ 04</div>
                     <div class="dh-node-title">ZBUDR064 (%พัสดุ/สถานะ SAP)</div>
-                    <div class="dh-node-meta">นำเข้า: 27 พ.ย. 69 • 267.2 KB</div>
+                    <div class="dh-node-meta">นำเข้า: 30 พ.ย. 69 • 267.3 KB</div>
                   </div>
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_06', 'source')">
                     <div class="dh-node-badge" style="background:#F59E0B;">ไฟล์ 06</div>
