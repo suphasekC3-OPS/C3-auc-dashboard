@@ -707,10 +707,10 @@
 
     const m07 = (window.AUC_MAT07_COMPACT && window.AUC_MAT07_COMPACT.meta) || {};
     const m08 = (window.AUC_MAT08_STOCK && window.AUC_MAT08_STOCK.meta) || {};
-    const date07Short = m07.lastModifiedShortTh || '25 พ.ย. 69';
-    const date07Full = m07.lastModifiedTh || '25 พ.ย. 2569, 11:01 น.';
-    const date08Short = m08.lastModifiedShortTh || '25 พ.ย. 69';
-    const date08Full = m08.lastModifiedTh || '25 พ.ย. 2569, 11:02 น.';
+    const date07Short = m07.lastModifiedShortTh || '30 พ.ย. 69';
+    const date07Full = m07.lastModifiedTh || '30 พ.ย. 2569, 11:24 น.';
+    const date08Short = m08.lastModifiedShortTh || '30 พ.ย. 69';
+    const date08Full = m08.lastModifiedTh || '30 พ.ย. 2569, 11:23 น.';
     const date04Short = '30 พ.ย. 69';
 
     pane.innerHTML = `
@@ -1479,12 +1479,12 @@
 
         let subDateHtml = '';
         if (col.id === 'statusSap') {
-          subDateHtml = `<div class="th-sub-date-text" style="font-size:0.69rem; color:#CBD5E1; font-weight:500; line-height:1.2; margin:1px 0 3px 0; text-align:center; white-space:nowrap;" title="ข้อมูลสถานะ SAP จากไฟล์ 04 ZBUDR064 แก้ไขล่าสุด: 30 พ.ย. 2569 เวลา 08:27 น.">แก้ไขล่าสุด: 30 พ.ย. 69</div>`;
+          subDateHtml = `<div class="th-sub-date-text" style="font-size:0.69rem; color:#CBD5E1; font-weight:500; line-height:1.2; margin:1px 0 3px 0; text-align:center; white-space:nowrap;" title="ข้อมูลสถานะ SAP จากไฟล์ 04 ZBUDR064 แก้ไขล่าสุด: 30 พ.ย. 2569 เวลา 11:13 น.">แก้ไขล่าสุด: 30 พ.ย. 69</div>`;
         } else if (col.id === 'matCode') {
           const m07Meta = (window.AUC_MAT07_COMPACT && window.AUC_MAT07_COMPACT.meta) ? window.AUC_MAT07_COMPACT.meta : {};
-          const f07Time = m07Meta.lastModifiedTimeTh || '11:01 น.';
-          const f07Full = m07Meta.lastModifiedTh || '25 พ.ย. 2569, 11:01 น.';
-          const f07Sub = m07Meta.lastModifiedShortTh ? `${m07Meta.lastModifiedShortTh} ${f07Time}` : `25 พ.ย. 69 ${f07Time}`;
+          const f07Time = m07Meta.lastModifiedTimeTh || '11:24 น.';
+          const f07Full = m07Meta.lastModifiedTh || '30 พ.ย. 2569, 11:24 น.';
+          const f07Sub = m07Meta.lastModifiedShortTh ? `${m07Meta.lastModifiedShortTh} ${f07Time}` : `30 พ.ย. 69 ${f07Time}`;
           subDateHtml = `<div class="th-sub-date-text" style="font-size:0.69rem; color:#7DD3FC; font-weight:500; line-height:1.2; margin:1px 0 3px 0; white-space:nowrap;" title="ข้อมูลพัสดุค้างเบิกจากไฟล์ 07 CN52N แก้ไขล่าสุด: ${f07Full}">ไฟล์ 07: ${f07Sub}</div>`;
         }
 
