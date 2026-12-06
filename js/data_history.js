@@ -506,9 +506,9 @@
       path: 'js/wbs.js',
       title: 'โมดูลจัดการหน้าตาราง WBS & ตัวกรอง',
       role: 'ตรรกะคำนวณตัวกรอง, ค้นหาสถานะ SAP, กราฟ Combo แท่ง+เส้นมูลค่า AUC รวม+เส้นค่าเฉลี่ย มูลค่า/งาน และจัดกลุ่มสรุปผล',
-      recordsCount: '8,561 บรรทัดคำสั่ง',
-      fileSize: '405.8 KB',
-      updatedAt: '27 พ.ย. 2569, 08:48 น.',
+      recordsCount: '8,580 บรรทัดคำสั่ง',
+      fileSize: '409.3 KB',
+      updatedAt: '6 ธ.ค. 2569, 20:55 น.',
       status: 'อัปเดตล่าสุดวันนี้',
       variable: 'window.renderWbsTab, window.toggleWbsAucLine, window.toggleWbsAvgAucLine'
     },
@@ -618,6 +618,38 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_fix_materials_badge_html',
+      timestamp: '2026-12-06 21:04:00',
+      timestampTh: '6 ธ.ค. 2569, 21:04 น.',
+      type: 'EDIT',
+      typeBadge: 'แก้ไขแท็ก HTML เมนูรายการพัสดุ',
+      badgeClass: 'badge-type-edit',
+      title: 'ลบข้อความ HTML ค้างและปรับป้าย #materialsTabTotalBadge บน Navbar ให้เป็นปกติ',
+      targetSubject: 'ปุ่มเมนูแท็บ รายการพัสดุ (#navTabBtnMaterials / #materialsTabTotalBadge) ใน index.html',
+      storageFile: 'index.html, js/data_history.js',
+      changeSummary: 'แก้ไขแท็ก <span id="materialsTabTotalBadge"> ใน index.html ที่เดิมมีบรรทัด attribute ซ้ำค้างออกมาเป็นข้อความบนแถบเมนู (style="background:#0EA5E9; ...>47,332</span>) ให้กลับเป็นแท็กที่สมบูรณ์และตั้งค่าเริ่มต้นเป็น 47,332',
+      details: '• แก้ไข index.html บริเวณ #materialsTabTotalBadge (บรรทัด 328-330): ลบบรรทัดข้อความซ้ำค้างที่หลุดออกมานอกแท็ก <span> และกำหนดค่าเริ่มต้นในแท็กให้เป็น 47,332 อย่างถูกต้อง\n• อัปเดต Cache Buster ของ data_history.js เป็น ?v=20261206_2104',
+      sourceFile: 'คำสั่งผู้ใช้งาน (แก้ไขวงเหลืองบนเมนูรายการพัสดุให้เหมือนเดิม)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
+      id: 'log_000_fix_wbs_floating_card_count',
+      timestamp: '2026-12-06 20:55:00',
+      timestampTh: '6 ธ.ค. 2569, 20:55 น.',
+      type: 'EDIT',
+      typeBadge: 'แก้ไขการนับ Checkbox การ์ดลอย WBS',
+      badgeClass: 'badge-type-edit',
+      title: 'แก้ไขฟังก์ชัน getWbsSelectedSummary() ให้คำนวณจำนวนงานและมูลค่า AUC เฉพาะตามตัวกรองปัจจุบันและไม่นับ WBS ซ้ำ',
+      targetSubject: 'การ์ดลอยสรุปผลที่เลือกใน Checkbox (#wbsTableFloatingSelection) บนแท็บตาราง WBS',
+      storageFile: 'js/wbs.js, index.html, js/data_history.js',
+      changeSummary: 'แก้ไขบั๊กกรณีเลือก 4 งานในเกณฑ์วัดข้อ 1.2 (ที่มีงาน P-TDD02.2-I-OMNS0.ONA3.B อยู่ซ้ำในข้อ 3.3 ด้วย) แล้วการ์ดลอยแสดงเป็น 5 งาน / 8.35 ลบ. ไม่ตรงกับยอดเกินเป้า (+1.79 ลบ.) โดยเปลี่ยน getWbsSelectedSummary() จากการวนอ่าน window.AUC_WBS_REMAINING_DATA ทั้งหมด 1,614 แถว มาใช้ข้อมูลหลังกรอง getFilteredWbsData(false, true, true, true) พร้อม Set กันเลข WBS ซ้ำ และใช้ยอดเดียวกันใน updateWbsFloatingSelection()',
+      details: '• สาเหตุเดิม: ฟังก์ชัน getWbsSelectedSummary() ใน js/wbs.js อ่านข้อมูล window.AUC_WBS_REMAINING_DATA ทั้งหมดโดยไม่กรองตามเกณฑ์วัด/หน่วยงานที่เลือกอยู่ และไม่กันเลข WBS ซ้ำข้ามเกณฑ์วัด ทำให้งานที่อยู่ซ้ำ 2 เกณฑ์วัด (เช่น P-TDD02.2-I-OMNS0.ONA3.B ในข้อ 1.2 + ข้อ 3.3 มูลค่า 310,843.28 บาท) ถูกนับเบิ้ลเป็น 5 งาน (8.35 ลบ.) ทั้งที่ติ๊กเลือก 4 งาน (8.04 ลบ.) และขัดแย้งกับบรรทัดล่าง บรรลุเป้า +1.79 ลบ. (8.04 - 6.25)\n• การแก้ไข:\n  1) ปรับ getWbsSelectedSummary(filteredItems) ใน js/wbs.js ให้กรองด้วย getFilteredWbsData(false, true, true, true) และใช้ seenWbs (Set) ป้องกันการนับ WBS ซ้ำ\n  2) ใน updateWbsFloatingSelection() เรียกใช้ getWbsSelectedSummary(sapFiltered) ร่วมกันทั้งส่วนคำนวณยอดเป้าหมายและส่วนแสดงจำนวนงาน/มูลค่า AUC บนการ์ดลอย\n  3) อัปเดต #dataHistoryBadge เป็น "6 ธ.ค." และ Cache Buster เป็น ?v=20261206_2055 ใน index.html',
+      sourceFile: 'คำสั่งผู้ใช้งาน (แก้ไขการ์ดลอยแสดง 5 งานเมื่อเลือก 4 งาน)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
     {
       id: 'log_000_update_f07_f08_nov30',
       timestamp: '2026-11-30 11:31:00',

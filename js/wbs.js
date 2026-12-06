@@ -2071,25 +2071,31 @@
 
   /**
    * Helper: Calculate Selected Checkbox Items Summary (จำนวนงาน และมูลค่า AUC ตามไฟล์ 06)
+   * กรองตามรายการในมุมมองปัจจุบัน (เช่น เกณฑ์วัด / กฟฟ.) และไม่นับเลข WBS ซ้ำกันระหว่างเกณฑ์วัด
    */
-  function getWbsSelectedSummary() {
+  function getWbsSelectedSummary(filteredItems) {
     const selectedSet = wbsState.selectedWbs || new Set();
-    const allData = window.AUC_WBS_REMAINING_DATA || [];
+    const sourceData = Array.isArray(filteredItems)
+      ? filteredItems
+      : (typeof getFilteredWbsData === 'function'
+        ? (getFilteredWbsData(false, true, true, true) || [])
+        : (window.AUC_WBS_REMAINING_DATA || []));
+    const seenWbs = new Set();
     let count = 0;
     let totalAuc = 0;
 
-    if (selectedSet.size > 0 && allData.length > 0) {
-      for (let i = 0; i < allData.length; i++) {
-        const item = allData[i];
-        if (item && item.wbs && selectedSet.has(item.wbs)) {
+    if (selectedSet.size > 0 && sourceData.length > 0) {
+      for (let i = 0; i < sourceData.length; i++) {
+        const item = sourceData[i];
+        if (item && item.wbs && selectedSet.has(item.wbs) && !seenWbs.has(item.wbs)) {
+          seenWbs.add(item.wbs);
           count++;
           totalAuc += (Number(item.cn41ActualCost) || 0);
         }
       }
     }
 
-    const displayCount = count || selectedSet.size;
-    return { count: displayCount, totalAuc };
+    return { count, totalAuc };
   }
 
   /**
@@ -2198,8 +2204,6 @@
         : [];
       let clsdSapCount = 0;
       let clsdSapAuc = 0;
-      let selectedCheckboxCount = 0;
-      let selectedCheckboxAuc = 0;
 
       sapFiltered.forEach(item => {
         const sap = (item.statusSap || (typeof formatSapStatusShort === 'function' ? formatSapStatusShort(item.status) : '') || '').toUpperCase().trim();
@@ -2215,11 +2219,11 @@
             clsdSapAuc += itemAuc;
           }
         }
-        if (wbsState.selectedWbs && wbsState.selectedWbs.has(item.wbs)) {
-          selectedCheckboxCount++;
-          selectedCheckboxAuc += itemAuc;
-        }
       });
+
+      const selectedSummaryForGoal = getWbsSelectedSummary(sapFiltered);
+      const selectedCheckboxCount = selectedSummaryForGoal.count;
+      const selectedCheckboxAuc = selectedSummaryForGoal.totalAuc;
 
       const closedInSap = isVal ? clsdSapAuc : clsdSapCount;
       const selectedFromCheckbox = isVal ? selectedCheckboxAuc : selectedCheckboxCount;
