@@ -5149,8 +5149,16 @@
 
   /**
    * Toggle Total AUC Line Overlay on Offices Combo Chart (Right Y-Axis: ล้านบาท)
+   * Protected by Admin PIN (225588) until unlocked in current session
    */
-  window.toggleWbsAucLine = function (forceVal) {
+  window.toggleWbsAucLine = function (forceVal, silent) {
+    if (forceVal !== false && typeof window.isWbsAucLinesAuthenticated === 'function' && !window.isWbsAucLinesAuthenticated()) {
+      if (typeof window.openAdminPinModal === 'function') {
+        window.openAdminPinModal('wbs_auc_lines', 'auc');
+      }
+      return;
+    }
+
     wbsState.showAucLine = (typeof forceVal === 'boolean') ? forceVal : !wbsState.showAucLine;
 
     const btn = document.getElementById('wbsOfficeChartAucLineBtn');
@@ -5168,7 +5176,7 @@
       renderTopOfficesChart(chartFiltered);
     }
 
-    if (window.showToast) {
+    if (!silent && window.showToast) {
       window.showToast(
         wbsState.showAucLine ? 'แสดงเส้นกราฟมูลค่า AUC รวม (แกนขวา: ล้านบาท)' : 'ซ่อนเส้นกราฟมูลค่า AUC รวม',
         'info'
@@ -5178,8 +5186,16 @@
 
   /**
    * Toggle Average AUC per Job Line Overlay on Offices Combo Chart (หน่วย: ล้านบาท/งาน)
+   * Protected by Admin PIN (225588) until unlocked in current session
    */
-  window.toggleWbsAvgAucLine = function (forceVal) {
+  window.toggleWbsAvgAucLine = function (forceVal, silent) {
+    if (forceVal !== false && typeof window.isWbsAucLinesAuthenticated === 'function' && !window.isWbsAucLinesAuthenticated()) {
+      if (typeof window.openAdminPinModal === 'function') {
+        window.openAdminPinModal('wbs_auc_lines', 'avg');
+      }
+      return;
+    }
+
     wbsState.showAvgAucLine = (typeof forceVal === 'boolean') ? forceVal : !wbsState.showAvgAucLine;
 
     const btn = document.getElementById('wbsOfficeChartAvgAucLineBtn');
@@ -5197,7 +5213,7 @@
       renderTopOfficesChart(chartFiltered);
     }
 
-    if (window.showToast) {
+    if (!silent && window.showToast) {
       window.showToast(
         wbsState.showAvgAucLine ? 'แสดงเส้นค่าเฉลี่ย มูลค่า/งาน (ล้านบาท/งาน)' : 'ซ่อนเส้นค่าเฉลี่ย มูลค่า/งาน',
         'info'
@@ -5598,18 +5614,28 @@
     if (elTecoCount) elTecoCount.textContent = sumTeco.toLocaleString('th-TH');
     if (elRelCount) elRelCount.textContent = sumRel.toLocaleString('th-TH');
 
-    // Sync AUC Line & Avg AUC/Job Line toggle buttons visual state
+    // Sync AUC Line & Avg AUC/Job Line toggle buttons visual + Admin PIN lock state
+    const isAucLinesUnlocked = (typeof window.isWbsAucLinesAuthenticated === 'function')
+      ? window.isWbsAucLinesAuthenticated()
+      : false;
+    if (!isAucLinesUnlocked) {
+      wbsState.showAucLine = false;
+      wbsState.showAvgAucLine = false;
+    }
     const aucLineBtn = document.getElementById('wbsOfficeChartAucLineBtn');
     if (aucLineBtn) {
-      const isAucLineOn = wbsState.showAucLine === true;
+      const isAucLineOn = isAucLinesUnlocked && wbsState.showAucLine === true;
       aucLineBtn.classList.toggle('active', isAucLineOn);
       aucLineBtn.setAttribute('aria-pressed', isAucLineOn ? 'true' : 'false');
     }
     const avgAucLineBtn = document.getElementById('wbsOfficeChartAvgAucLineBtn');
     if (avgAucLineBtn) {
-      const isAvgLineOn = wbsState.showAvgAucLine === true;
+      const isAvgLineOn = isAucLinesUnlocked && wbsState.showAvgAucLine === true;
       avgAucLineBtn.classList.toggle('active', isAvgLineOn);
       avgAucLineBtn.setAttribute('aria-pressed', isAvgLineOn ? 'true' : 'false');
+    }
+    if (typeof window.updateWbsAucLinesLockUI === 'function') {
+      window.updateWbsAucLinesLockUI();
     }
 
     // Bind canvas hover, click & resize events once (เอาตัวเมาเลื่อนแล้วแสดง Popup ออกไปตามคำสั่งผู้ใช้งาน)
@@ -5817,8 +5843,11 @@
     }
 
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    const showAucLine = wbsState.showAucLine === true;
-    const showAvgAucLine = wbsState.showAvgAucLine === true;
+    const isAucUnlocked = (typeof window.isWbsAucLinesAuthenticated === 'function')
+      ? window.isWbsAucLinesAuthenticated()
+      : false;
+    const showAucLine = isAucUnlocked && wbsState.showAucLine === true;
+    const showAvgAucLine = isAucUnlocked && wbsState.showAvgAucLine === true;
     const anyOverlayLine = showAucLine || showAvgAucLine;
     const bothOverlayLines = showAucLine && showAvgAucLine;
     const dpr = window.devicePixelRatio || 1;

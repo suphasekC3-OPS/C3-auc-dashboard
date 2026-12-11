@@ -505,10 +505,10 @@
     {
       path: 'js/wbs.js',
       title: 'โมดูลจัดการหน้าตาราง WBS & ตัวกรอง',
-      role: 'ตรรกะคำนวณตัวกรอง, ค้นหาสถานะ SAP, กราฟ Combo แท่ง+เส้นมูลค่า AUC รวม+เส้นค่าเฉลี่ย มูลค่า/งาน และจัดกลุ่มสรุปผล',
-      recordsCount: '8,580 บรรทัดคำสั่ง',
-      fileSize: '409.3 KB',
-      updatedAt: '11 ธ.ค. 2569, 09:31 น.',
+      role: 'ตรรกะคำนวณตัวกรอง, ค้นหาสถานะ SAP, กราฟ Combo แท่ง+เส้นมูลค่า AUC รวม+เส้นค่าเฉลี่ย มูลค่า/งาน (ล็อคด้วย Admin PIN) และจัดกลุ่มสรุปผล',
+      recordsCount: '8,609 บรรทัดคำสั่ง',
+      fileSize: '410.6 KB',
+      updatedAt: '11 ธ.ค. 2569, 15:04 น.',
       status: 'อัปเดตล่าสุดวันนี้',
       variable: 'window.renderWbsTab, window.toggleWbsAucLine, window.toggleWbsAvgAucLine'
     },
@@ -618,6 +618,22 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_add_pin_lock_wbs_auc_buttons',
+      timestamp: '2026-12-11 15:04:00',
+      timestampTh: '11 ธ.ค. 2569, 15:04 น.',
+      type: 'CONFIG',
+      typeBadge: 'เพิ่มล็อค Admin PIN (2 ปุ่มกราฟ AUC)',
+      badgeClass: 'badge-type-config',
+      title: 'เพิ่มระบบล็อค Admin PIN (รหัส 225588) ให้ปุ่ม "เส้นมูลค่า AUC" และ "เฉลี่ย มูลค่า/งาน" บนการ์ดกราฟ WBS',
+      targetSubject: 'ปุ่ม #wbsOfficeChartAucLineBtn (เส้นมูลค่า AUC) และ #wbsOfficeChartAvgAucLineBtn (เฉลี่ย มูลค่า/งาน)',
+      storageFile: 'index.html, js/app.js, js/wbs.js, css/styles.css, js/data_history.js',
+      changeSummary: 'เพิ่มการป้องกันด้วย Admin PIN (225588) ให้ทั้ง 2 ปุ่มเส้นกราฟ AUC: เริ่มต้นเปิดเว็บ/รีเฟรชจะล็อคเสมอ (แสดงไอคอนแม่กุญแจ 🔒) เมื่อคลิกปุ่มใดปุ่มหนึ่งจะเปิด Modal กรอกรหัสผ่าน Admin PIN (225588) และเมื่อกรอกถูกต้องจะปลดล็อคพร้อมเปิดใช้งานเส้นกราฟที่กดทันที รวมถึงมีปุ่ม "🔓 ล็อคกลับ" สำหรับล็อคซ่อนเส้นกลับได้ทันที',
+      details: '• js/app.js: เพิ่มระบบจัดการสถานะ _wbsAucLinesUnlockedInMemory (ค่าเริ่มต้น false ทุกครั้งที่เปิด/รีเฟรชหน้าเว็บ), ฟังก์ชัน isWbsAucLinesAuthenticated, setWbsAucLinesAuthenticated, lockWbsAucLines, toggleWbsAucLinesLock และ updateWbsAucLinesLockUI รวมถึงรองรับบริบท wbs_auc_lines ใน openAdminPinModal() และ verifyAdminPin() ด้วยรหัส 225588 พร้อมรวมอยู่ใน logoutAdmin()\n• js/wbs.js: ป้องกัน toggleWbsAucLine() และ toggleWbsAvgAucLine() ให้ตรวจสอบสิทธิ์ Admin ก่อนเปิดเส้นกราฟ, ซิงค์สถานะล็อคใน renderTopOfficesChart() และป้องกันไม่ให้ drawTopOfficesCanvas() วาดเส้น AUC เมื่อยังไม่ปลดล็อค\n• index.html & css/styles.css: เพิ่มไอคอนป้ายล็อค .wbs-auc-lock-badge (🔒) ในทั้ง 2 ปุ่ม และเพิ่มปุ่ม #btnToggleWbsAucLinesLock (🔓 ล็อคกลับ) ที่แสดงหลังปลดล็อคแล้ว รองรับทั้งธีมมืดและสว่าง พร้อมอัปเดต Cache Buster (?v=20261211_1504)',
+      sourceFile: 'คำสั่งผู้ใช้งาน (เพิ่มปุ่มล็อค 2 ปุ่ม เส้นมูลค่า AUC และ เฉลี่ย มูลค่า/งาน รหัส 225588)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
     {
       id: 'log_000_update_f06_dec11',
       timestamp: '2026-12-11 09:31:00',

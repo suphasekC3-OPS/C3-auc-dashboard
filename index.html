@@ -8,7 +8,7 @@
   <meta name="description"
     content="ระบบสารสนเทศและแดชบอร์ดติดตามงานก่อสร้างและขึ้นทะเบียนทรัพย์สิน AUC การไฟฟ้าส่วนภูมิภาค เขต 3 (ภาคกลาง)">
   <link rel="icon" type="image/svg+xml" href="assets/pea_logo.svg">
-  <link rel="stylesheet" href="css/styles.css?v=20261127_1107">
+  <link rel="stylesheet" href="css/styles.css?v=20261211_1504">
 
 </head>
 
@@ -73,8 +73,8 @@
               <span style="display:flex; flex-direction:column; align-items:flex-start; text-align:left;">
                 <span id="githubBtnTitle" style="font-size:0.84rem; font-weight:700; color:#f0f6fc;">Update to
                   Github</span>
-                <span id="githubLastUpdateText" data-epoch="1796956801013"
-                  style="font-size:0.67rem; font-weight:500; color:#FDE047; opacity:0.95;">อัปเดตล่าสุด: 11 ธ.ค. 69, 09:40 น.</span>
+                <span id="githubLastUpdateText" data-epoch="1796976361681"
+                  style="font-size:0.67rem; font-weight:500; color:#FDE047; opacity:0.95;">อัปเดตล่าสุด: 11 ธ.ค. 69, 15:06 น.</span>
               </span>
             </button>
 
@@ -1653,9 +1653,9 @@
                 <div class="wbs-chart-header-actions-area">
                   <!-- ปุ่มแอ็กชันด้านบนขวาสุด: สลับเส้นมูลค่า AUC, เลือกทุกสถานะ & ล้างข้อมูล -->
                   <div class="wbs-chart-btn-group">
-                    <button type="button" class="btn-wbs-card-auc-line" id="wbsOfficeChartAucLineBtn"
+                    <button type="button" class="btn-wbs-card-auc-line is-auc-locked" id="wbsOfficeChartAucLineBtn"
                       onclick="window.toggleWbsAucLine()" aria-pressed="false"
-                      title="เปิด/ปิด เส้นกราฟมูลค่า AUC รวมรายหน่วยงาน (จากไฟล์ 06 CN41 • แกน Y ขวา หน่วย ล้านบาท)">
+                      title="🔒 ถูกล็อค (คลิกเพื่อกรอก Admin PIN ปลดล็อคแสดงเส้นมูลค่า AUC)">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
@@ -1665,10 +1665,11 @@
                         <circle cx="2" cy="17" r="2.2" fill="currentColor"></circle>
                       </svg>
                       <span>เส้นมูลค่า AUC</span>
+                      <span class="wbs-auc-lock-badge" title="ต้องใช้รหัส Admin PIN">🔒</span>
                     </button>
-                    <button type="button" class="btn-wbs-card-avg-auc-line" id="wbsOfficeChartAvgAucLineBtn"
+                    <button type="button" class="btn-wbs-card-avg-auc-line is-auc-locked" id="wbsOfficeChartAvgAucLineBtn"
                       onclick="window.toggleWbsAvgAucLine()" aria-pressed="false"
-                      title="เปิด/ปิด เส้นกราฟค่าเฉลี่ย มูลค่า AUC ต่อ 1 งาน รายหน่วยงาน (จากไฟล์ 06 CN41 • หน่วย ล้านบาท/งาน)">
+                      title="🔒 ถูกล็อค (คลิกเพื่อกรอก Admin PIN ปลดล็อคแสดงค่าเฉลี่ย มูลค่า/งาน)">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="2 16 8 10 14 13 22 6" stroke-dasharray="3.5 2.5"></polyline>
@@ -1676,6 +1677,13 @@
                         <polygon points="22,3.4 24.4,6 22,8.6 19.6,6" fill="currentColor" stroke="none"></polygon>
                       </svg>
                       <span>เฉลี่ย มูลค่า/งาน</span>
+                      <span class="wbs-auc-lock-badge" title="ต้องใช้รหัส Admin PIN">🔒</span>
+                    </button>
+                    <button type="button" class="btn-wbs-auc-lock-toggle admin-unlocked" id="btnToggleWbsAucLinesLock"
+                      style="display:none;"
+                      title="คลิกเพื่อล็อคปุ่มเส้นมูลค่า AUC และ เฉลี่ย มูลค่า/งาน กลับ">
+                      <span class="wbs-auc-lock-btn-icon">🔓</span>
+                      <span class="wbs-auc-lock-btn-text">ล็อคกลับ</span>
                     </button>
                     <button type="button" class="btn-wbs-card-select-all" id="wbsOfficeChartSelectAllBtn"
                       onclick="window.selectAllWbsSapStatuses()"
@@ -2776,14 +2784,14 @@
   <script src="js/kpi_matrix.js?v=20261003_0930"></script>
   <script src="js/chart.js?v=20261125_0849"></script>
   <script src="js/data_wbs.js?v=20261211_0931"></script>
-  <script src="js/wbs.js?v=20261211_0931"></script>
+  <script src="js/wbs.js?v=20261211_1504"></script>
   <script src="js/data_materials_07.js?v=20261130_1131"></script>
   <script src="js/data_materials_08.js?v=20261130_1131"></script>
   <script src="js/materials.js?v=20261211_0913"></script>
   <script charset="utf-8" src="js/data_history_archive.js?v=20261105_1514"></script>
   <script src="js/office_dd.js?v=20261123_0948"></script>
-  <script charset="utf-8" src="js/data_history.js?v=20261211_0931"></script>
-  <script src="js/app.js?v=20261125_0852"></script>
+  <script charset="utf-8" src="js/data_history.js?v=20261211_1504"></script>
+  <script src="js/app.js?v=20261211_1504"></script>
   <script src="js/criteria_dropdown.js?v=20261017_2055"></script>
 </body>
 

@@ -458,6 +458,9 @@
       if (typeof window.updateNavTabsLockUI === 'function') {
         window.updateNavTabsLockUI();
       }
+      if (typeof window.updateWbsAucLinesLockUI === 'function') {
+        window.updateWbsAucLinesLockUI();
+      }
       renderAll();
     } catch (err) {
       console.error('App initialization error:', err);
@@ -1738,6 +1741,15 @@
       btnNavTabsLock.addEventListener('click', (e) => {
         e.preventDefault();
         window.toggleNavTabsLock();
+      });
+    }
+
+    // WBS Chart AUC Lines Lock Button (ปุ่มล็อค 2 ปุ่ม เส้นมูลค่า AUC & เฉลี่ย มูลค่า/งาน รหัส PIN 225588)
+    const btnWbsAucLinesLock = document.getElementById('btnToggleWbsAucLinesLock');
+    if (btnWbsAucLinesLock) {
+      btnWbsAucLinesLock.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.toggleWbsAucLinesLock();
       });
     }
 
@@ -3037,6 +3049,86 @@
     });
   };
 
+  // WBS Chart AUC Lines (2 Buttons: เส้นมูลค่า AUC & เฉลี่ย มูลค่า/งาน) Authentication State
+  // Default is ALWAYS locked (false) on initial page load / refresh until unlocked with Admin PIN (225588)
+  let _wbsAucLinesUnlockedInMemory = false;
+  try {
+    sessionStorage.removeItem('auc_wbs_auc_lines_authenticated');
+  } catch (e) {
+    console.warn('Reset wbs auc lines lock error:', e);
+  }
+
+  window.isWbsAucLinesAuthenticated = function () {
+    return _wbsAucLinesUnlockedInMemory;
+  };
+
+  window.setWbsAucLinesAuthenticated = function (auth) {
+    _wbsAucLinesUnlockedInMemory = Boolean(auth);
+    if (auth) {
+      sessionStorage.setItem('auc_wbs_auc_lines_authenticated', 'true');
+    } else {
+      sessionStorage.removeItem('auc_wbs_auc_lines_authenticated');
+    }
+    if (typeof window.updateWbsAucLinesLockUI === 'function') {
+      window.updateWbsAucLinesLockUI();
+    }
+  };
+
+  window.lockWbsAucLines = function () {
+    window.setWbsAucLinesAuthenticated(false);
+    if (typeof window.toggleWbsAucLine === 'function') window.toggleWbsAucLine(false, true);
+    if (typeof window.toggleWbsAvgAucLine === 'function') window.toggleWbsAvgAucLine(false, true);
+    if (typeof window.showToast === 'function') {
+      window.showToast('🔒 ล็อคปุ่มเส้นมูลค่า AUC และ เฉลี่ย มูลค่า/งาน เรียบร้อยแล้ว', 'info');
+    }
+  };
+
+  window.toggleWbsAucLinesLock = function () {
+    if (window.isWbsAucLinesAuthenticated()) {
+      window.lockWbsAucLines();
+    } else {
+      window.openAdminPinModal('wbs_auc_lines', 'unlock_only');
+    }
+  };
+
+  window.updateWbsAucLinesLockUI = function () {
+    const isAuth = window.isWbsAucLinesAuthenticated();
+    const btnAuc = document.getElementById('wbsOfficeChartAucLineBtn');
+    const btnAvg = document.getElementById('wbsOfficeChartAvgAucLineBtn');
+    const btnLock = document.getElementById('btnToggleWbsAucLinesLock');
+
+    if (btnAuc) {
+      btnAuc.classList.toggle('is-auc-locked', !isAuth);
+      btnAuc.classList.toggle('is-auc-unlocked', isAuth);
+      const badge = btnAuc.querySelector('.wbs-auc-lock-badge');
+      if (badge) badge.style.display = isAuth ? 'none' : 'inline-flex';
+      btnAuc.title = isAuth
+        ? 'เปิด/ปิด เส้นกราฟมูลค่า AUC รวมรายหน่วยงาน (จากไฟล์ 06 CN41 • แกน Y ขวา หน่วย ล้านบาท)'
+        : '🔒 ถูกล็อค (คลิกเพื่อกรอก Admin PIN ปลดล็อคแสดงเส้นมูลค่า AUC)';
+    }
+    if (btnAvg) {
+      btnAvg.classList.toggle('is-auc-locked', !isAuth);
+      btnAvg.classList.toggle('is-auc-unlocked', isAuth);
+      const badge = btnAvg.querySelector('.wbs-auc-lock-badge');
+      if (badge) badge.style.display = isAuth ? 'none' : 'inline-flex';
+      btnAvg.title = isAuth
+        ? 'เปิด/ปิด เส้นกราฟค่าเฉลี่ย มูลค่า AUC ต่อ 1 งาน รายหน่วยงาน (จากไฟล์ 06 CN41 • หน่วย ล้านบาท/งาน)'
+        : '🔒 ถูกล็อค (คลิกเพื่อกรอก Admin PIN ปลดล็อคแสดงค่าเฉลี่ย มูลค่า/งาน)';
+    }
+    if (btnLock) {
+      btnLock.style.display = isAuth ? 'inline-flex' : 'none';
+      btnLock.classList.toggle('admin-unlocked', isAuth);
+      btnLock.classList.toggle('is-locked', !isAuth);
+      const icon = btnLock.querySelector('.wbs-auc-lock-btn-icon');
+      const txt = btnLock.querySelector('.wbs-auc-lock-btn-text');
+      if (icon) icon.textContent = isAuth ? '🔓' : '🔒';
+      if (txt) txt.textContent = isAuth ? 'ล็อคกลับ' : 'ล็อค 2 ปุ่ม';
+      btnLock.title = isAuth
+        ? 'คลิกเพื่อล็อคปุ่มเส้นมูลค่า AUC และ เฉลี่ย มูลค่า/งาน กลับ (ซ่อนเส้นและต้องกรอก Admin PIN ใหม่)'
+        : 'คลิกเพื่อกรอก Admin PIN ปลดล็อค 2 ปุ่มเส้นกราฟ AUC';
+    }
+  };
+
   // Backwards compatibility alias
   window.isAdminAuthenticated = function () {
     return window.isTargetCardsAuthenticated();
@@ -3098,6 +3190,7 @@
     window.logoutTargetCards();
     window.logoutWbsEdit();
     window.lockNavTabs();
+    window.lockWbsAucLines();
   };
 
   window.openAdminPinModal = function (targetContext, extraData) {
@@ -3127,6 +3220,14 @@
     } else if (window.adminPinTargetContext === 'kpi_badge') {
       if (subtitle) subtitle.textContent = 'ตั้งค่าเดือนเกณฑ์ KPI ที่แสดงบนกราฟ % Closed';
       if (desc) desc.innerHTML = 'กรุณากรอกรหัสผ่านเพื่อเปิดแผงเลือกเดือนเกณฑ์ KPI ที่แสดงบนกราฟแท่ง';
+    } else if (window.adminPinTargetContext === 'wbs_auc_lines') {
+      const btnLabels = {
+        auc: 'ปุ่ม "เส้นมูลค่า AUC"',
+        avg: 'ปุ่ม "เฉลี่ย มูลค่า/งาน"'
+      };
+      const targetLabel = (extraData && btnLabels[extraData]) ? btnLabels[extraData] : 'ปุ่ม "เส้นมูลค่า AUC" และ "เฉลี่ย มูลค่า/งาน"';
+      if (subtitle) subtitle.textContent = `ปลดล็อคการแสดงผล ${targetLabel}`;
+      if (desc) desc.innerHTML = 'กรุณากรอกรหัสผ่าน <strong>Admin PIN</strong> เพื่อปลดล็อคการใช้งานปุ่ม <strong>เส้นมูลค่า AUC</strong> และ <strong>เฉลี่ย มูลค่า/งาน</strong>';
     } else if (window.adminPinTargetContext === 'nav_tabs' || window.adminPinTargetContext === 'nav_lock') {
       const tabNames = {
         'tab-analytics': 'วิเคราะห์เปรียบเทียบ & Timeline',
@@ -3176,6 +3277,8 @@
       : (enteredPin === currentPin || enteredPin === '225588');
 
     if (isPinOk) {
+      // Capture pending context extra data before closeAdminPinModal() clears it
+      const pinExtraAction = window.adminPinExtraData;
       // Success
       window.closeAdminPinModal();
 
@@ -3209,6 +3312,19 @@
             }, 150);
           }
         }
+      } else if (window.adminPinTargetContext === 'wbs_auc_lines') {
+        // Unlock the 2 AUC chart overlay buttons (Independent from target cards / WBS edit / nav tabs)
+        window.setWbsAucLinesAuthenticated(true);
+        if (typeof window.showToast === 'function') {
+          window.showToast('🔓 ปลดล็อคปุ่มเส้นมูลค่า AUC และ เฉลี่ย มูลค่า/งาน สำเร็จ!', 'success');
+        }
+        setTimeout(() => {
+          if (pinExtraAction === 'auc' && typeof window.toggleWbsAucLine === 'function') {
+            window.toggleWbsAucLine(true, true);
+          } else if (pinExtraAction === 'avg' && typeof window.toggleWbsAvgAucLine === 'function') {
+            window.toggleWbsAvgAucLine(true, true);
+          }
+        }, 60);
       } else if (window.adminPinTargetContext === 'nav_tabs' || window.adminPinTargetContext === 'nav_lock') {
         // Unlock 3 Nav Menus (Independent from WBS and Target Cards)
         window.setNavTabsAuthenticated(true);
