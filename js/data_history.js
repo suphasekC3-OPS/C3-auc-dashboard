@@ -140,7 +140,7 @@
       columns: [
         'cn41Cost05 (ต้นทุนจริง วันเริ่มบัญชี 13 พ.ย. 69)',
         'cn41CostInc (มูลค่าAUCที่เพิ่มขึ้น = ไฟล์ 06 - ไฟล์ 05)',
-        'cn41ActualCost (ต้นทุนจริง ไฟล์ 06 ล่าสุด 30 พ.ย. 69)'
+        'cn41ActualCost (ต้นทุนจริง ไฟล์ 06 ล่าสุด 11 ธ.ค. 69)'
       ],
       sampleProvider: () => (window.AUC_WBS_REMAINING_DATA || []).slice(0, 5).map(r => ({
         'WBS': r.wbs,
@@ -155,10 +155,10 @@
       groupNo: '06',
       name: '06 WBS CN41 มูลค่า AUC วันดึงข้อมูลล่าสุด.xlsx',
       category: 'SAP CN41 AUC Values (Latest)',
-      importDate: '2026-11-30 11:16:15',
-      importDateTh: '30 พ.ย. 2569, 11:16 น.',
-      lastModifiedTh: '30 พ.ย. 2569, 11:16 น. (ไฟล์ล่าสุด)',
-      sizeText: '126.4 KB',
+      importDate: '2026-12-11 09:10:41',
+      importDateTh: '11 ธ.ค. 2569, 09:10 น.',
+      lastModifiedTh: '11 ธ.ค. 2569, 09:10 น. (ไฟล์ล่าสุด)',
+      sizeText: '126.6 KB',
       recordCount: 1614,
       status: 'active',
       statusText: 'ผสานข้อมูลสำเร็จ',
@@ -166,7 +166,7 @@
       storageVar: 'window.AUC_WBS_REMAINING_DATA.cn41ActualCost',
       icon: '📑',
       badgeColor: '#F59E0B',
-      description: 'รายงาน SAP CN41 ระบุต้นทุนจริงและมูลค่า AUC สะสม (บาท) ของแต่ละโครงการ สำหรับวิเคราะห์มูลค่าสินทรัพย์ระหว่างก่อสร้าง ล่าสุด 30 พ.ย. 69 ยอดรวม 564,163,387.76 บาท (เพิ่มขึ้น +2,050,664.62 บาทจากฐาน 13 พ.ย. 69)',
+      description: 'รายงาน SAP CN41 ระบุต้นทุนจริงและมูลค่า AUC สะสม (บาท) ของแต่ละโครงการ สำหรับวิเคราะห์มูลค่าสินทรัพย์ระหว่างก่อสร้าง ล่าสุด 11 ธ.ค. 69 ยอดรวม 588,041,269.55 บาท (เพิ่มขึ้น +25,928,546.41 บาทจากฐาน 13 พ.ย. 69)',
       columns: [
         'cn41ActualCost (มูลค่า AUC บาท)', 'cn41ObjDesc (ออบเจคโครงการ)', 'cn41Level (ระดับ)',
         'cn41Currency (สกุลเงิน THB)', 'cn41Row (ลำดับแถว)'
@@ -497,8 +497,8 @@
       title: 'ฐานข้อมูลรวมงาน WBS คงเหลือ (Merged WBS Database)',
       role: 'จัดเก็บข้อมูลหลักงาน WBS (ไฟล์ 03 + 04 + 05 + 06 + Google Sheet)',
       recordsCount: '1,614 รายการ (41 คอลัมน์)',
-      fileSize: '1.88 MB',
-      updatedAt: '11 ธ.ค. 2569, 09:12 น.',
+      fileSize: '1.89 MB',
+      updatedAt: '11 ธ.ค. 2569, 09:30 น.',
       status: '100% ฐานข้อมูลอัปเดตล่าสุด',
       variable: 'window.AUC_WBS_REMAINING_DATA'
     },
@@ -508,7 +508,7 @@
       role: 'ตรรกะคำนวณตัวกรอง, ค้นหาสถานะ SAP, กราฟ Combo แท่ง+เส้นมูลค่า AUC รวม+เส้นค่าเฉลี่ย มูลค่า/งาน และจัดกลุ่มสรุปผล',
       recordsCount: '8,580 บรรทัดคำสั่ง',
       fileSize: '409.3 KB',
-      updatedAt: '11 ธ.ค. 2569, 09:13 น.',
+      updatedAt: '11 ธ.ค. 2569, 09:31 น.',
       status: 'อัปเดตล่าสุดวันนี้',
       variable: 'window.renderWbsTab, window.toggleWbsAucLine, window.toggleWbsAvgAucLine'
     },
@@ -618,6 +618,22 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_update_f06_dec11',
+      timestamp: '2026-12-11 09:31:00',
+      timestampTh: '11 ธ.ค. 2569, 09:31 น.',
+      type: 'IMPORT',
+      typeBadge: 'อัปเดตไฟล์ 06 WBS CN41 (11 ธ.ค. 69)',
+      badgeClass: 'badge-type-import',
+      title: 'นำเข้าและผสานข้อมูลไฟล์ 06 WBS CN41 มูลค่า AUC ล่าสุด วันที่ 11 ธ.ค. 2569',
+      targetSubject: 'คอลัมน์มูลค่า AUC (cn41ActualCost) และส่วนต่างเพิ่ม/ลด (cn41CostInc) ในฐานข้อมูล js/data_wbs.js พร้อมป้ายวันที่ไฟล์ 06 ทุกจุดในระบบ',
+      storageFile: 'js/data_wbs.js, js/wbs.js, index.html, js/data_history.js',
+      changeSummary: 'อัปเดตไฟล์ 06 WBS CN41 (11 ธ.ค. 2569, 09:10 น., 126.6 KB): จับคู่ WBS ครบ 1,614/1,614 งาน (100%) | มูลค่า AUC เปลี่ยนแปลง 1,068 งาน (เพิ่มขึ้น 1,049, ลดลง 19) | ยอดรวม AUC เพิ่มจาก 564.16 ลบ. -> 588.04 ลบ. (+23.88 ลบ. | เพิ่มขึ้นจากฐานไฟล์ 05 รวม +25.93 ลบ.) | CLSD F4 (287 งาน) เพิ่มมูลค่าจาก 87.55 ลบ. -> 89.05 ลบ. (+1.50 ลบ.)',
+      details: '==========================================================================\n📑 สรุปการอัปเดตไฟล์ 06 WBS CN41 มูลค่า AUC ล่าสุด | ประมวลผลเมื่อ 11 ธ.ค. 2569, 09:31 น.\n==========================================================================\n• ไฟล์ต้นทาง : 06 WBS CN41 มูลค่า AUC วันดึงข้อมูลล่าสุด.xlsx (แก้ไขล่าสุด: 11 ธ.ค. 2569, 09:10 น., ขนาด 126.6 KB, 1,611 แถว x 6 คอลัมน์)\n• ฐานข้อมูลปลายทาง : js/data_wbs.js (ขนาด 1.89 MB, สำรองเดิมที่ scratch/data_wbs.bak_before_f6_dec11.js)\n• ผลการจับคู่และเปลี่ยนแปลง (เทียบกับรอบ 30 พ.ย. 69 11:16 น.):\n  - จับคู่ WBS สำเร็จ : 1,614 / 1,614 รายการ (100%, ไม่พบตกหล่น)\n  - จำนวนงานที่มูลค่า AUC เปลี่ยนแปลง : 1,068 งาน (เพิ่มขึ้น 1,049 งาน, ลดลง 19 งาน)\n  - ยอดรวมมูลค่า AUC (ไฟล์ 06) : 564,163,387.76 -> 588,041,269.55 บาท (เพิ่มสุทธิ +23,877,881.79 บาท)\n  - ส่วนต่างเทียบฐานไฟล์ 05 (13 พ.ย. 69 = 562,112,723.14 บาท) : +2,050,664.62 -> +25,928,546.41 บาท\n• สรุปยอดปิดงานรวม (หลังอัปเดตมูลค่า AUC ไฟล์ 06):\n  - CLSD F4 (287 แถว) : 87,549,790.78 -> 89,048,032.87 บาท (+1,498,242.09 บาท)\n  - CLSD F2 (36 แถว)  : 4,658,169.17 -> 4,672,217.83 บาท (+14,048.66 บาท)\n• อัปเดตวันที่ไฟล์ 06 เป็น "11 ธ.ค. 69 / 09:10 น." ครบทุกจุด: #wbsHeaderDatesPlain, #wbsKpiAucDateText, .th-sub-date-text, .pill-file-05, DATA_SOURCE_CATALOG (src_05, src_06), SYSTEM_STORAGE_FILES, Model View และ Cache Buster (?v=20261211_0931)',
+      sourceFile: '06 WBS CN41 มูลค่า AUC วันดึงข้อมูลล่าสุด.xlsx (แก้ไขล่าสุด 11 ธ.ค. 2569, 09:10 น.)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
     {
       id: 'log_000_update_f04_dec11',
       timestamp: '2026-12-11 09:13:00',
@@ -3908,7 +3924,7 @@
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_06', 'source')">
                     <div class="dh-node-badge" style="background:#F59E0B;">ไฟล์ 06</div>
                     <div class="dh-node-title">CN41 (มูลค่า AUC บาท)</div>
-                    <div class="dh-node-meta">นำเข้า: 30 พ.ย. 69 • 126.4 KB</div>
+                    <div class="dh-node-meta">นำเข้า: 11 ธ.ค. 69 • 126.6 KB</div>
                   </div>
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_07', 'source')">
                     <div class="dh-node-badge" style="background:#0EA5E9;">ไฟล์ 07</div>
