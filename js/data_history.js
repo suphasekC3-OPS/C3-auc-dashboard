@@ -140,7 +140,7 @@
       columns: [
         'cn41Cost05 (ต้นทุนจริง วันเริ่มบัญชี 13 พ.ย. 69)',
         'cn41CostInc (มูลค่าAUCที่เพิ่มขึ้น = ไฟล์ 06 - ไฟล์ 05)',
-        'cn41ActualCost (ต้นทุนจริง ไฟล์ 06 ล่าสุด 11 ธ.ค. 69)'
+        'cn41ActualCost (ต้นทุนจริง ไฟล์ 06 ล่าสุด 14 ธ.ค. 69)'
       ],
       sampleProvider: () => (window.AUC_WBS_REMAINING_DATA || []).slice(0, 5).map(r => ({
         'WBS': r.wbs,
@@ -155,10 +155,10 @@
       groupNo: '06',
       name: '06 WBS CN41 มูลค่า AUC วันดึงข้อมูลล่าสุด.xlsx',
       category: 'SAP CN41 AUC Values (Latest)',
-      importDate: '2026-12-11 09:10:41',
-      importDateTh: '11 ธ.ค. 2569, 09:10 น.',
-      lastModifiedTh: '11 ธ.ค. 2569, 09:10 น. (ไฟล์ล่าสุด)',
-      sizeText: '126.6 KB',
+      importDate: '2026-12-14 08:23:33',
+      importDateTh: '14 ธ.ค. 2569, 08:23 น.',
+      lastModifiedTh: '14 ธ.ค. 2569, 08:23 น. (ไฟล์ล่าสุด)',
+      sizeText: '126.7 KB',
       recordCount: 1614,
       status: 'active',
       statusText: 'ผสานข้อมูลสำเร็จ',
@@ -166,7 +166,7 @@
       storageVar: 'window.AUC_WBS_REMAINING_DATA.cn41ActualCost',
       icon: '📑',
       badgeColor: '#F59E0B',
-      description: 'รายงาน SAP CN41 ระบุต้นทุนจริงและมูลค่า AUC สะสม (บาท) ของแต่ละโครงการ สำหรับวิเคราะห์มูลค่าสินทรัพย์ระหว่างก่อสร้าง ล่าสุด 11 ธ.ค. 69 ยอดรวม 588,041,269.55 บาท (เพิ่มขึ้น +25,928,546.41 บาทจากฐาน 13 พ.ย. 69)',
+      description: 'รายงาน SAP CN41 ระบุต้นทุนจริงและมูลค่า AUC สะสม (บาท) ของแต่ละโครงการ สำหรับวิเคราะห์มูลค่าสินทรัพย์ระหว่างก่อสร้าง ล่าสุด 14 ธ.ค. 69 ยอดรวม 588,047,401.83 บาท (เพิ่มขึ้น +25,934,678.69 บาทจากฐาน 13 พ.ย. 69)',
       columns: [
         'cn41ActualCost (มูลค่า AUC บาท)', 'cn41ObjDesc (ออบเจคโครงการ)', 'cn41Level (ระดับ)',
         'cn41Currency (สกุลเงิน THB)', 'cn41Row (ลำดับแถว)'
@@ -498,7 +498,7 @@
       role: 'จัดเก็บข้อมูลหลักงาน WBS (ไฟล์ 03 + 04 + 05 + 06 + Google Sheet)',
       recordsCount: '1,614 รายการ (41 คอลัมน์)',
       fileSize: '1.89 MB',
-      updatedAt: '14 ธ.ค. 2569, 08:27 น.',
+      updatedAt: '14 ธ.ค. 2569, 09:03 น.',
       status: '100% ฐานข้อมูลอัปเดตล่าสุด',
       variable: 'window.AUC_WBS_REMAINING_DATA'
     },
@@ -508,7 +508,7 @@
       role: 'ตรรกะคำนวณตัวกรอง, ค้นหาสถานะ SAP, กราฟ Combo แท่ง+เส้นมูลค่า AUC รวม+เส้นค่าเฉลี่ย มูลค่า/งาน (ล็อคด้วย Admin PIN) และจัดกลุ่มสรุปผล',
       recordsCount: '8,609 บรรทัดคำสั่ง',
       fileSize: '410.6 KB',
-      updatedAt: '14 ธ.ค. 2569, 08:27 น.',
+      updatedAt: '14 ธ.ค. 2569, 09:04 น.',
       status: 'อัปเดตล่าสุดวันนี้',
       variable: 'window.renderWbsTab, window.toggleWbsAucLine, window.toggleWbsAvgAucLine'
     },
@@ -618,6 +618,22 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_update_f06_dec14',
+      timestamp: '2026-12-14 09:04:00',
+      timestampTh: '14 ธ.ค. 2569, 09:04 น.',
+      type: 'IMPORT',
+      typeBadge: 'อัปเดตไฟล์ 06 WBS CN41 (14 ธ.ค. 69)',
+      badgeClass: 'badge-type-import',
+      title: 'นำเข้าและผสานข้อมูลไฟล์ 06 WBS CN41 มูลค่า AUC ล่าสุด วันที่ 14 ธ.ค. 2569',
+      targetSubject: 'คอลัมน์มูลค่า AUC (cn41ActualCost) และส่วนต่างเพิ่ม/ลด (cn41CostInc) ในฐานข้อมูล js/data_wbs.js พร้อมป้ายวันที่ไฟล์ 06 ทุกจุดในระบบ',
+      storageFile: 'js/data_wbs.js, js/wbs.js, index.html, js/data_history.js',
+      changeSummary: 'อัปเดตไฟล์ 06 WBS CN41 (14 ธ.ค. 2569, 08:23 น., 126.7 KB): จับคู่ WBS ครบ 1,614/1,614 งาน (100%) | มูลค่า AUC เปลี่ยนแปลง 18 งาน (เพิ่มขึ้น 15, ลดลง 3) | ยอดรวม AUC เพิ่มจาก 588.041 ลบ. -> 588.047 ลบ. (+6,132.28 บาท | เพิ่มขึ้นจากฐานไฟล์ 05 รวม +25,934,678.69 บาท) | CLSD F4 (365 แถว) = 119,994,655.84 บาท (-2,170.89 บาท) | CLSD F2 (54 แถว) = 6,251,038.45 บาท (+6,534.00 บาท)',
+      details: '==========================================================================\n📑 สรุปการอัปเดตไฟล์ 06 WBS CN41 มูลค่า AUC ล่าสุด | ประมวลผลเมื่อ 14 ธ.ค. 2569, 09:04 น.\n==========================================================================\n• ไฟล์ต้นทาง : 06 WBS CN41 มูลค่า AUC วันดึงข้อมูลล่าสุด.xlsx (แก้ไขล่าสุด: 14 ธ.ค. 2569, 08:23 น., ขนาด 126.7 KB, 1,611 แถว x 6 คอลัมน์)\n• ฐานข้อมูลปลายทาง : js/data_wbs.js (ขนาด 1.89 MB, สำรองเดิมที่ scratch/data_wbs.bak_before_f6_dec14.js)\n• ผลการจับคู่และเปลี่ยนแปลง (เทียบกับรอบ 11 ธ.ค. 69 09:10 น.):\n  - จับคู่ WBS สำเร็จ : 1,614 / 1,614 รายการ (100%, ไม่พบตกหล่น)\n  - จำนวนงานที่มูลค่า AUC เปลี่ยนแปลง : 18 งาน (เพิ่มขึ้น 15 งาน, ลดลง 3 งาน)\n  - ยอดรวมมูลค่า AUC (ไฟล์ 06) : 588,041,269.55 -> 588,047,401.83 บาท (เพิ่มสุทธิ +6,132.28 บาท)\n  - ส่วนต่างเทียบฐานไฟล์ 05 (13 พ.ย. 69 = 562,112,723.14 บาท) : +25,928,546.41 -> +25,934,678.69 บาท\n• สรุปยอดปิดงานรวม (หลังอัปเดตมูลค่า AUC ไฟล์ 06):\n  - CLSD F4 (365 แถว) : 119,996,826.73 -> 119,994,655.84 บาท (-2,170.89 บาท)\n  - CLSD F2 (54 แถว)  : 6,244,504.45 -> 6,251,038.45 บาท (+6,534.00 บาท)\n• อัปเดตวันที่ไฟล์ 06 เป็น "14 ธ.ค. 69 / 08:23 น." ครบทุกจุด: #wbsHeaderDatesPlain, #wbsKpiAucDateText, .th-sub-date-text, .pill-file-05, DATA_SOURCE_CATALOG (src_05, src_06), SYSTEM_STORAGE_FILES, Model View และ Cache Buster (?v=20261214_0904)',
+      sourceFile: '06 WBS CN41 มูลค่า AUC วันดึงข้อมูลล่าสุด.xlsx (แก้ไขล่าสุด 14 ธ.ค. 2569, 08:23 น.)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
     {
       id: 'log_000_update_f04_dec14',
       timestamp: '2026-12-14 08:27:00',
@@ -3426,43 +3442,6 @@
       type: 'EDIT',
       typeBadge: 'แก้ป๊อปอัปสถานะ SAP โดนบัง',
       badgeClass: 'badge-type-edit',
-      title: 'แก้รายการตัวกรองสถานะ SAP ถูกตารางบัง',
-      targetSubject: 'แถบตัวกรองหน้ารายการพัสดุ (.mat-sub-filter-bar)',
-      storageFile: 'css/styles.css, index.html',
-      changeSummary: 'เพิ่ม position:relative และ z-index ให้แถบตัวกรอง เพื่อให้ป๊อปอัปสถานะ SAP แสดงทับตาราง',
-      details: 'แถบใช้ backdrop-filter จึงสร้าง stacking context ทำให้ป๊อปอัปถูกการ์ดตารางที่อยู่ถัดมาทับ จึงกำหนด .mat-sub-filter-bar z-index 600 และ .mat-sf-sap-panel z-index 700',
-      sourceFile: 'คำสั่งผู้ใช้งาน: สถานะSAP โดนตารางบัง',
-      author: 'ผู้ดูแลระบบ (System Admin)',
-      impactLevel: 'ต่ำ'
-    },
-    {
-      id: 'log_000_materials_sap_filter_to_top',
-      timestamp: '2026-10-30 22:00:00',
-      timestampTh: '30 ต.ค. 2569, 22:00 น.',
-      type: 'EDIT',
-      typeBadge: 'ย้ายตัวกรองสถานะ SAP',
-      badgeClass: 'badge-type-edit',
-      title: 'ย้ายตัวกรองสถานะ SAP จากหัวตารางไปไว้แถบตัวกรองด้านบน (แทนตัวเดิม)',
-      targetSubject: 'เมนูรายการพัสดุ (ตัวกรองสถานะ SAP)',
-      storageFile: 'js/materials.js, css/styles.css, index.html',
-      changeSummary: 'เอาปุ่มกรองสถานะ SAP ออกจากหัวตาราง และแทนที่ Dropdown สถานะ SAP ด้านบนด้วยตัวเลือกหลายสถานะ (Multi-select) ชุดเดียวกัน',
-      details: 'ย้าย panel #matSapThDropdownPanel เข้าแถบ .mat-sub-filter-bar เพิ่มปุ่ม #matSfSapBtn ใช้ matState.sapStatuses ร่วมกับตาราง ตัวเลือก WBS/ข้อความวัสดุ เชื่อมโยงกับสถานะ SAP ที่เลือก และปุ่มล้างตัวกรองล้างสถานะ SAP ด้วย',
-      sourceFile: 'คำสั่งผู้ใช้งาน: สถานะ SAP ในตารางให้เอาออก ไปไว้ด้านบนแทนตัวด้านบนเดิม',
-      author: 'ผู้ดูแลระบบ (System Admin)',
-      impactLevel: 'ปานกลาง'
-    },
-    {
-      id: 'log_000_materials_hide_kpi_cards',
-      timestamp: '2026-10-30 21:50:00',
-      timestampTh: '30 ต.ค. 2569, 21:50 น.',
-      type: 'EDIT',
-      typeBadge: 'ซ่อนการ์ด KPI หน้าพัสดุ',
-      badgeClass: 'badge-type-edit',
-      title: 'เอาการ์ดสรุป KPI 4 ใบออกจากเมนูรายการพัสดุ',
-      targetSubject: 'เมนูรายการพัสดุ (#matKpiSummaryGrid)',
-      storageFile: 'js/materials.js, index.html',
-      changeSummary: 'ซ่อนการ์ดสรุป 4 ใบ (รายการพัสดุ, ค้างเบิก, ปริมาณ, รวมราคา) ตามคำสั่งผู้ใช้งาน',
-      details: 'เปลี่ยน style ของ #matKpiSummaryGrid เป็น display:none !important คง element และ id เดิมไว้เพื่อไม่ให้ฟังก์ชันอัปเดตตัวเลขใน renderMaterialsTab เกิดข้อผิดพลาด สามารถเปิดกลับได้โดยแก้ style กลับเป็น display:grid',
       title: 'แก้ข้อความภาษาไทยอ่านไม่ออกในหน้าประวัติการนำเข้า & แก้ไขข้อมูล',
       targetSubject: 'หน้าประวัติ (Model View / Timeline / Storage)',
       storageFile: 'js/data_history.js, index.html',
@@ -3913,7 +3892,7 @@
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_06', 'source')">
                     <div class="dh-node-badge" style="background:#F59E0B;">ไฟล์ 06</div>
                     <div class="dh-node-title">CN41 (มูลค่า AUC บาท)</div>
-                    <div class="dh-node-meta">นำเข้า: 11 ธ.ค. 69 • 126.6 KB</div>
+                    <div class="dh-node-meta">นำเข้า: 14 ธ.ค. 69 • 126.7 KB</div>
                   </div>
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_07', 'source')">
                     <div class="dh-node-badge" style="background:#0EA5E9;">ไฟล์ 07</div>
