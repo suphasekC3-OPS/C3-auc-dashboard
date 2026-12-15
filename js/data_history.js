@@ -95,10 +95,10 @@
       groupNo: '04',
       name: '04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx',
       category: 'SAP ZBUDR064 & Costs',
-      importDate: '2026-12-14 08:22:03',
-      importDateTh: '14 ธ.ค. 2569, 08:22 น.',
-      lastModifiedTh: '14 ธ.ค. 2569, 08:22 น. (ไฟล์ล่าสุด)',
-      sizeText: '266.2 KB',
+      importDate: '2026-12-15 08:37:56',
+      importDateTh: '15 ธ.ค. 2569, 08:37 น.',
+      lastModifiedTh: '15 ธ.ค. 2569, 08:37 น. (ไฟล์ล่าสุด)',
+      sizeText: '266.1 KB',
       recordCount: 1614,
       status: 'active',
       statusText: 'ผสานข้อมูลสำเร็จ',
@@ -183,18 +183,18 @@
       groupNo: '07',
       name: '07 พัสดุค้างเบิก CN52N.xlsx',
       category: 'SAP CN52N Pending Materials',
-      importDate: '2026-11-30 11:24:07',
-      importDateTh: '30 พ.ย. 2569, 11:24 น.',
-      lastModifiedTh: '30 พ.ย. 2569, 11:24 น. (ไฟล์ล่าสุด)',
-      sizeText: '5.63 MB',
-      recordCount: 49455,
+      importDate: '2026-12-15 09:19:13',
+      importDateTh: '15 ธ.ค. 2569, 09:19 น.',
+      lastModifiedTh: '15 ธ.ค. 2569, 09:19 น. (ไฟล์ล่าสุด)',
+      sizeText: '3.74 MB',
+      recordCount: 43511,
       status: 'active',
       statusText: 'เชื่อม WBS ไฟล์ 03 & 04 สำเร็จ 100%',
       storageFile: 'js/data_materials_07.js',
       storageVar: 'window.AUC_MAT07_COMPACT',
       icon: '📦',
       badgeColor: '#0EA5E9',
-      description: 'รายงานพัสดุค้างเบิก SAP CN52N ทั้งหมด (ชีท Sheet1) เฉพาะ Mvt 281 ทั้งหมด 49,455 รายการ (1,109 งาน WBS, 495 รหัสวัสดุ / หมวด 1* 467 รหัส, แสดงหมวด 1* 47,332 รายการ, ค้างเบิก > 0 จำนวน 4,762 รายการ) เชื่อมกับไฟล์ 03 ผ่านคอลัมน์ องค์ประกอบ WBS และเชื่อมไฟล์ 04 ผ่านคอลัมน์ ข้อกำหนดโครงการ /WBS แสดงในเมนู รายการพัสดุ',
+      description: 'รายงานพัสดุค้างเบิก SAP CN52N ทั้งหมด (ชีท Sheet1) เฉพาะ Mvt 281 ทั้งหมด 43,511 รายการ (958 งาน WBS, 489 รหัสวัสดุ / หมวด 1* 462 รหัส, แสดงหมวด 1* 41,650 รายการ, ค้างเบิก > 0 จำนวน 4,609 รายการ) เชื่อมกับไฟล์ 03 ผ่านคอลัมน์ องค์ประกอบ WBS และเชื่อมไฟล์ 04 ผ่านคอลัมน์ ข้อกำหนดโครงการ /WBS แสดงในเมนู รายการพัสดุ',
       rulesHtml: `<div style="background:rgba(15,23,42,0.85); border:1px solid rgba(14,165,233,0.35); border-radius:8px; padding:0.65rem 0.85rem; font-size:0.8rem; line-height:1.5;">
   <div style="font-weight:700; color:#38BDF8; margin-bottom:0.45rem; display:flex; align-items:center; gap:0.35rem;">
     <span>📋 เงื่อนไขสรุปการประมวลผล (แสดง / ไม่แสดง ข้อมูลในระบบ):</span>
@@ -203,7 +203,7 @@
     <div style="display:flex; align-items:flex-start; gap:0.45rem; background:rgba(16,185,129,0.12); padding:0.45rem 0.65rem; border-radius:6px; border-left:3px solid #10B981;">
       <span style="color:#10B981; font-weight:800; font-size:0.85rem; flex-shrink:0;">✅ แสดง:</span>
       <div style="color:#E2E8F0;">
-        <span style="color:#6EE7B7; font-weight:700;">• รหัสพัสดุเฉพาะหมวด 1*</span> (อุปกรณ์หลักระบบจำหน่าย/สายส่ง/หม้อแปลง 467 รหัส)<br>
+        <span style="color:#6EE7B7; font-weight:700;">• รหัสพัสดุเฉพาะหมวด 1*</span> (อุปกรณ์หลักระบบจำหน่าย/สายส่ง/หม้อแปลง 462 รหัส)<br>
         <span style="color:#6EE7B7; font-weight:700;">• เฉพาะ Movement Type 281</span> (เบิกจ่ายพัสดุเข้าโครงการ WBS ก่อสร้าง)<br>
         <span style="color:#6EE7B7; font-weight:700;">• เชื่อมโยง WBS คงเหลือไฟล์ 03</span> (และผูกงบประมาณโครงการไฟล์ 04 ZBUDR064)<br>
         <span style="color:#6EE7B7; font-weight:700;">• ปริมาณค้างเบิก:</span> คำนวณจาก (ต้องการ − เบิกจ่าย − คลัง) หากติดลบคิดเป็น 0
@@ -498,7 +498,7 @@
       role: 'จัดเก็บข้อมูลหลักงาน WBS (ไฟล์ 03 + 04 + 05 + 06 + Google Sheet)',
       recordsCount: '1,614 รายการ (41 คอลัมน์)',
       fileSize: '1.89 MB',
-      updatedAt: '14 ธ.ค. 2569, 09:03 น.',
+      updatedAt: '15 ธ.ค. 2569, 08:41 น.',
       status: '100% ฐานข้อมูลอัปเดตล่าสุด',
       variable: 'window.AUC_WBS_REMAINING_DATA'
     },
@@ -508,7 +508,7 @@
       role: 'ตรรกะคำนวณตัวกรอง, ค้นหาสถานะ SAP, กราฟ Combo แท่ง+เส้นมูลค่า AUC รวม+เส้นค่าเฉลี่ย มูลค่า/งาน (ล็อคด้วย Admin PIN) และจัดกลุ่มสรุปผล',
       recordsCount: '8,609 บรรทัดคำสั่ง',
       fileSize: '410.6 KB',
-      updatedAt: '14 ธ.ค. 2569, 09:04 น.',
+      updatedAt: '15 ธ.ค. 2569, 08:41 น.',
       status: 'อัปเดตล่าสุดวันนี้',
       variable: 'window.renderWbsTab, window.toggleWbsAucLine, window.toggleWbsAvgAucLine'
     },
@@ -516,9 +516,9 @@
       path: 'js/data_materials_07.js',
       title: 'ฐานข้อมูลรายการพัสดุค้างเบิก CN52N (ไฟล์ 07)',
       role: 'จัดเก็บข้อมูลพัสดุค้างเบิกแบบบีบอัด Dictionary (เฉพาะ Mvt 281, รหัสพัสดุ 1*, เชื่อม WBS ไฟล์ 03 และ 04)',
-      recordsCount: '49,455 รายการ (เฉพาะ Mvt 281, 14 คอลัมน์)',
-      fileSize: '2.25 MB',
-      updatedAt: '30 พ.ย. 2569, 11:30 น.',
+      recordsCount: '43,511 รายการ (เฉพาะ Mvt 281, 14 คอลัมน์)',
+      fileSize: '1.96 MB',
+      updatedAt: '15 ธ.ค. 2569, 09:25 น.',
       status: '100% ฐานข้อมูลอัปเดตล่าสุด',
       variable: 'window.AUC_MAT07_COMPACT'
     },
@@ -538,7 +538,7 @@
       role: 'เชื่อม WBS ไฟล์ 03 -> 07 (องค์ประกอบ WBS) & 04 (ข้อกำหนดโครงการ /WBS), ตัวกรอง, เลือกคอลัมน์ 49 คอลัมน์, ส่งออก CSV',
       recordsCount: '49 คอลัมน์เลือกแสดงได้',
       fileSize: '195.4 KB',
-      updatedAt: '14 ธ.ค. 2569, 08:27 น.',
+      updatedAt: '15 ธ.ค. 2569, 09:25 น.',
       status: 'อัปเดตล่าสุดวันนี้',
       variable: 'window.renderMaterialsTab'
     },
@@ -618,6 +618,38 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_update_f07_dec15',
+      timestamp: '2026-12-15 09:25:00',
+      timestampTh: '15 ธ.ค. 2569, 09:25 น.',
+      type: 'IMPORT',
+      typeBadge: 'อัปเดตไฟล์ 07 พัสดุค้างเบิก (15 ธ.ค. 69)',
+      badgeClass: 'badge-type-import',
+      title: 'นำเข้าและอัปเดตฐานข้อมูลไฟล์ 07 พัสดุค้างเบิก CN52N ล่าสุด วันที่ 15 ธ.ค. 2569',
+      targetSubject: 'ฐานข้อมูลรายการพัสดุค้างเบิก (js/data_materials_07.js), ป้ายตัวเลขเมนูรายการพัสดุ (#materialsTabTotalBadge) และวันที่ไฟล์ 07 ทุกจุดในระบบ',
+      storageFile: 'js/data_materials_07.js, js/materials.js, index.html, js/data_history.js',
+      changeSummary: 'อัปเดตไฟล์ 07 พัสดุค้างเบิก CN52N (15 ธ.ค. 2569, 09:19 น., 3.74 MB, Sheet1 จำนวน 58,508 แถว): กรองเฉพาะ Mvt 281 ได้ 43,511 รายการ (ตัด Mvt 581 ออก 14,997 แถว | 958 งาน WBS เชื่อมไฟล์ 03 ครบ 100%, รหัสพัสดุ 489 / หมวด 1* 462 รหัส) -> รายการแสดงผลหมวด 1* 41,650 รายการ (เดิม 47,332) | ค้างเบิก > 0 ลดลงเหลือ 4,609 รายการ (เดิม 4,762)',
+      details: '==========================================================================\n📦 สรุปการอัปเดตไฟล์ 07 พัสดุค้างเบิก CN52N | ประมวลผลเมื่อ 15 ธ.ค. 2569, 09:25 น.\n==========================================================================\n• ไฟล์ต้นทาง : 07 พัสดุค้างเบิก CN52N.xlsx (แก้ไขล่าสุด: 15 ธ.ค. 2569, 09:19 น., ขนาด 3.74 MB, ชีท Sheet1 จำนวน 58,509 แถว x 14 คอลัมน์)\n• ฐานข้อมูลปลายทาง : js/data_materials_07.js (ขนาด 1.96 MB, สำรองเดิมที่ scratch/data_materials_07.bak_before_dec15.js)\n• ผลประมวลผล (เทียบกับรอบ 30 พ.ย. 69 11:24 น.):\n  - แถวข้อมูลดิบทั้งหมด : 65,747 -> 58,508 แถว (-7,239 แถว)\n  - เฉพาะ Movement Type 281 : 49,455 -> 43,511 รายการ (-5,944 | ตัด Mvt 581 ออก 14,997 แถว)\n  - งาน WBS ที่มีพัสดุ : 1,109 -> 958 งาน (จับคู่ WBS ไฟล์ 03 ครบ 958/958 = 100%)\n  - รหัสพัสดุทั้งหมด / หมวด 1* : 495 / 467 -> 489 / 462 รหัส (-6 / -5)\n  - รายการแสดงบนตาราง (หมวด 1* เชื่อมไฟล์ 03) : 47,332 -> 41,650 รายการ (-5,682)\n  - รายการค้างเบิก > 0 (หมวด 1*) : 4,762 -> 4,609 รายการ (-153)\n• อัปเดต UI และวันที่แก้ไขล่าสุดครบทุกจุด : #materialsTabTotalBadge (41,650), แถบวันที่ไฟล์ 07 และหัวคอลัมน์ใน js/materials.js (15 ธ.ค. 69, 09:19 น.), DATA_SOURCE_CATALOG (src_07), SYSTEM_STORAGE_FILES, Model View และ Cache Buster (?v=20261215_0925)',
+      sourceFile: '07 พัสดุค้างเบิก CN52N.xlsx (แก้ไขล่าสุด 15 ธ.ค. 2569, 09:19 น.)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
+    {
+      id: 'log_000_update_f04_dec15',
+      timestamp: '2026-12-15 08:41:00',
+      timestampTh: '15 ธ.ค. 2569, 08:41 น.',
+      type: 'IMPORT',
+      typeBadge: 'อัปเดตไฟล์ 04 WBS (15 ธ.ค. 69)',
+      badgeClass: 'badge-type-import',
+      title: 'นำเข้าและผสานข้อมูลไฟล์ 04 WBS ZBUDR064 สถานะ SAP และ %เบิกล่าสุด วันที่ 15 ธ.ค. 2569',
+      targetSubject: 'ฐานข้อมูลงาน WBS คงเหลือ (js/data_wbs.js) และป้ายวันที่สถานะ SAP ไฟล์ 04 ทุกจุดในระบบ',
+      storageFile: 'js/data_wbs.js, js/wbs.js, js/materials.js, index.html, js/data_history.js',
+      changeSummary: 'อัปเดตไฟล์ 04 ZBUDR064 (15 ธ.ค. 2569, 08:37 น., 266.1 KB): จับคู่ WBS ครบ 1,614/1,614 งาน (100%) | สถานะ SAP ย่อเปลี่ยน 16 งาน (สถานะเต็ม 18) | CLSD F4 เพิ่มจาก 365 แถว (119.995 ลบ.) -> 366 แถว (120.010 ลบ., +1 งาน / +15,773.97 บาท) | CLSD F2 คงเดิม 54 แถว (6.251 ลบ.)',
+      details: '==========================================================================\n🟣 สรุปการอัปเดตไฟล์ 04 WBS ZBUDR064 | ประมวลผลเมื่อ 15 ธ.ค. 2569, 08:41 น.\n==========================================================================\n• ไฟล์ต้นทาง : 04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx (แก้ไขล่าสุด: 15 ธ.ค. 2569, 08:37 น., ขนาด 266.1 KB, 1,611 แถว x 23 คอลัมน์)\n• ฐานข้อมูลปลายทาง : js/data_wbs.js (ขนาด 1.89 MB, สำรองเดิมที่ scratch/data_wbs.bak_before_f4_dec15.js)\n• ผลการจับคู่และเปลี่ยนแปลง (เทียบกับรอบ 14 ธ.ค. 69 08:22 น.):\n  - จับคู่ WBS สำเร็จ : 1,614 / 1,614 รายการ (100%, ไม่พบตกหล่น)\n  - สถานะ SAP ย่อเปลี่ยน : 16 งาน (สถานะเต็ม 18 งาน) | % เบิกพัสดุเปลี่ยน 5 งาน | % เบิก คชจ. เปลี่ยน 4 งาน | คชจ.หน้างานอื่นๆ เปลี่ยน 4 งาน | งบปัจจุบัน 1 งาน\n  - CLSD F4 : เดิม 365 แถว (119,994,655.84 บาท) -> ใหม่ 366 แถว (120,010,429.81 บาท) | เพิ่ม +1 งาน (+15,773.97 บาท จาก TECO D2->CLSD F4)\n  - CLSD F2 : คงเดิม 54 แถว (6,251,038.45 บาท)\n  - การเปลี่ยนสถานะอื่นๆ : REL D1->TECO D2 (5), REL C3->REL D1 (4), TECO D2->TECO D3 (4), REL C1->REL D1 (2)\n• อัปเดตวันที่ไฟล์ 04 เป็น "15 ธ.ค. 69 / 08:37 น." ครบทุกจุด: #wbsHeaderDatesPlain, #wbsKpiSapDateText, .bar-sap-date-plain, .th-sub-date-text, .pill-file-04, js/materials.js (3 จุด), #dataHistoryBadge (15 ธ.ค.), DATA_SOURCE_CATALOG (src_04), SYSTEM_STORAGE_FILES, Model View และ Cache Buster (?v=20261215_0841)',
+      sourceFile: '04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx (แก้ไขล่าสุด 15 ธ.ค. 2569, 08:37 น.)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
     {
       id: 'log_000_update_f06_dec14',
       timestamp: '2026-12-14 09:04:00',
@@ -3887,7 +3919,7 @@
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_04', 'source')">
                     <div class="dh-node-badge" style="background:#8B5CF6;">ไฟล์ 04</div>
                     <div class="dh-node-title">ZBUDR064 (%พัสดุ/สถานะ SAP)</div>
-                    <div class="dh-node-meta">นำเข้า: 14 ธ.ค. 69 • 266.2 KB</div>
+                    <div class="dh-node-meta">นำเข้า: 15 ธ.ค. 69 • 266.1 KB</div>
                   </div>
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_06', 'source')">
                     <div class="dh-node-badge" style="background:#F59E0B;">ไฟล์ 06</div>
@@ -3897,7 +3929,7 @@
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_07', 'source')">
                     <div class="dh-node-badge" style="background:#0EA5E9;">ไฟล์ 07</div>
                     <div class="dh-node-title">CN52N พัสดุ (Mvt 281 / รหัส 1*)</div>
-                    <div class="dh-node-meta">นำเข้า: 30 พ.ย. 69 • 5.63 MB</div>
+                    <div class="dh-node-meta">นำเข้า: 15 ธ.ค. 69 • 3.74 MB</div>
                   </div>
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_08', 'source')">
                     <div class="dh-node-badge" style="background:#10B981;">ไฟล์ 08</div>
