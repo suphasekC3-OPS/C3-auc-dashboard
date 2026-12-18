@@ -241,18 +241,18 @@
       groupNo: '08',
       name: '08 พัสดุคงเหลือ MB52.xlsx',
       category: 'SAP MB52 Warehouse Stock',
-      importDate: '2026-11-30 11:23:59',
-      importDateTh: '30 พ.ย. 2569, 11:23 น.',
-      lastModifiedTh: '30 พ.ย. 2569, 11:23 น. (ไฟล์ล่าสุด)',
-      sizeText: '211.7 KB',
-      recordCount: 4041,
+      importDate: '2026-12-18 10:36:08',
+      importDateTh: '18 ธ.ค. 2569, 10:36 น.',
+      lastModifiedTh: '18 ธ.ค. 2569, 10:36 น. (ไฟล์ล่าสุด)',
+      sizeText: '210.9 KB',
+      recordCount: 4028,
       status: 'active',
       statusText: 'เชื่อมพัสดุไฟล์ 07 (รหัสพัสดุ & โรงงาน) สำเร็จ 100%',
       storageFile: 'js/data_materials_08.js',
       storageVar: 'window.AUC_MAT08_STOCK',
       icon: '🏬',
       badgeColor: '#10B981',
-      description: 'รายงานปริมาณพัสดุคงเหลือในคลังจาก SAP MB52 รวม 4,041 รายการ (419 รหัสพัสดุ, ครบ 7 โรงงาน/Plant I010-I070, 2,467 คู่พัสดุ-โรงงาน) ครบทั้งคลัง SLoc 0021 (งบ C: 1,673 แถว, รวม 693,253.349) และ SLoc 0022 (งบ I,P: 2,368 แถว, รวม 2,489,359.716) นำมาเชื่อมโยงกับไฟล์ 07 ด้วยรหัสพัสดุและโรงงาน เพื่อแสดงเปรียบเทียบในกราฟแท่งแนวนอนของเมนูรายการพัสดุ',
+      description: 'รายงานปริมาณพัสดุคงเหลือในคลังจาก SAP MB52 รวม 4,028 รายการ (418 รหัสพัสดุ, ครบ 7 โรงงาน/Plant I010-I070, 2,459 คู่พัสดุ-โรงงาน) ครบทั้งคลัง SLoc 0021 (งบ C: 1,664 แถว, รวม 701,486.149) และ SLoc 0022 (งบ I,P: 2,364 แถว, รวม 2,494,070.906) นำมาเชื่อมโยงกับไฟล์ 07 ด้วยรหัสพัสดุและโรงงาน เพื่อแสดงเปรียบเทียบในกราฟแท่งแนวนอนของเมนูรายการพัสดุ',
       rulesHtml: `<div style="background:rgba(15,23,42,0.85); border:1px solid rgba(16,185,129,0.35); border-radius:8px; padding:0.65rem 0.85rem; font-size:0.8rem; line-height:1.5;">
   <div style="font-weight:700; color:#34D399; margin-bottom:0.45rem; display:flex; align-items:center; gap:0.35rem;">
     <span>📋 กฎการเชื่อมโยงและการแสดงผลไฟล์ 08 ในกราฟ:</span>
@@ -506,9 +506,9 @@
       path: 'js/wbs.js',
       title: 'โมดูลจัดการหน้าตาราง WBS & ตัวกรอง',
       role: 'ตรรกะคำนวณตัวกรอง, ค้นหาสถานะ SAP, กราฟ Combo แท่ง+เส้นมูลค่า AUC รวม+เส้นค่าเฉลี่ย มูลค่า/งาน (ล็อคด้วย Admin PIN), ดับเบิลคลิกป้าย ❌ ยกเว้นเกณฑ์ และจัดกลุ่มสรุปผล',
-      recordsCount: '8,813 บรรทัดคำสั่ง',
-      fileSize: '423.8 KB',
-      updatedAt: '18 ธ.ค. 2569, 10:18 น.',
+      recordsCount: '8,808 บรรทัดคำสั่ง',
+      fileSize: '424.9 KB',
+      updatedAt: '18 ธ.ค. 2569, 11:02 น.',
       status: 'อัปเดตล่าสุดวันนี้',
       variable: 'window.renderWbsTab, window.toggleWbsRowExempt, window.toggleWbsAucLine'
     },
@@ -526,9 +526,9 @@
       path: 'js/data_materials_08.js',
       title: 'ฐานข้อมูลพัสดุคงเหลือในคลัง MB52 (ไฟล์ 08)',
       role: 'จัดเก็บข้อมูลสต็อกคงเหลือในคลัง แยกตามรหัสพัสดุและโรงงาน (SLoc 0021 งบ C, SLoc 0022 งบ I,P)',
-      recordsCount: '2,467 รายการจับคู่พัสดุ-โรงงาน (4,041 แถวต้นฉบับ MB52)',
-      fileSize: '198.7 KB',
-      updatedAt: '30 พ.ย. 2569, 11:28 น.',
+      recordsCount: '2,459 รายการจับคู่พัสดุ-โรงงาน (4,028 แถวต้นฉบับ MB52)',
+      fileSize: '198.0 KB',
+      updatedAt: '18 ธ.ค. 2569, 10:38 น.',
       status: '100% ฐานข้อมูลอัปเดตล่าสุด',
       variable: 'window.AUC_MAT08_STOCK'
     },
@@ -538,7 +538,7 @@
       role: 'เชื่อม WBS ไฟล์ 03 -> 07 (องค์ประกอบ WBS) & 04 (ข้อกำหนดโครงการ /WBS), ตัวกรอง, เลือกคอลัมน์ 49 คอลัมน์, ส่งออก CSV',
       recordsCount: '49 คอลัมน์เลือกแสดงได้',
       fileSize: '195.4 KB',
-      updatedAt: '18 ธ.ค. 2569, 10:02 น.',
+      updatedAt: '18 ธ.ค. 2569, 10:38 น.',
       status: 'อัปเดตล่าสุดวันนี้',
       variable: 'window.renderMaterialsTab'
     },
@@ -618,6 +618,38 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_fix_sap_achieved_month_badge',
+      timestamp: '2026-12-18 11:02:00',
+      timestampTh: '18 ธ.ค. 2569, 11:02 น.',
+      type: 'EDIT',
+      typeBadge: 'แก้ไขป้าย ✓ บรรลุเป้า แถบเลือกเดือน KPI',
+      badgeClass: 'badge-type-edit',
+      title: 'แก้ไขแถบปุ่มเลือกเดือนเป้าหมาย KPI ให้แสดง "✓ บรรลุเป้า" อัตโนมัติเมื่อยอด SAP CLSD ล่าสุดเกินเป้าแล้ว',
+      targetSubject: 'แถบปุ่มเลือกเดือนเป้าหมาย (#wbsTargetComparisonSection) และ Dropdown เดือนบนการ์ดลอย (js/wbs.js)',
+      storageFile: 'js/wbs.js, index.html, js/data_history.js',
+      changeSummary: 'แก้ไขสาเหตุที่เดือนที่มียอดปิดงาน SAP CLSD F4/F2 ทะลุเป้าแล้ว (เช่น ข้อ 2.2 งบ I,P ปี 69 เดือน พ.ย. เป้า 16.06 ลบ. แต่มียอด SAP CLSD F4 แล้ว 31.75 ลบ.) ยังแสดงเป็น "● กำลังเลือก" แทน "✓ บรรลุเป้า" โดยคำนวณสถานะบรรลุเป้าเทียบยอด SAP CLSD ล่าสุดร่วมกับฐานเดิม พร้อมข้ามไปเลือกเดือนถัดไปที่ยังไม่บรรลุ (ธ.ค.) ให้อัตโนมัติ',
+      details: '• js/wbs.js:\n  - เพิ่มฟังก์ชันช่วย computeWbsSapClosedStats() และ resolveWbsTargetMonthsState() เพื่อเช็กทั้ง m.isAchieved (ฐานเดิม) และยอดปิดจริงล่าสุดจาก SAP CLSD F4/F2 (sapClosedForMonth >= targetAmt)\n  - ปรับ getWbsSelectedTargetMonthInfo(), renderWbsTargetComparisonSection() และ setWbsKpiTargetMonth() ให้ใช้สถานะบรรลุเป้าที่คำนวณรวม SAP แล้ว ป้องกันไม่ให้เลือกเดือนที่บรรลุแล้วเป็นค่าเริ่มต้น (สลับไปเลือกเดือนถัดไปอัตโนมัติ) และแสดงป้าย "✓ บรรลุเป้า" (.is-achieved disabled) บนแถบเดือน\n• index.html: อัปเดต Cache Buster ของ js/wbs.js และ js/data_history.js เป็น ?v=20261218_1102',
+      sourceFile: 'คำสั่งผู้ใช้งาน (แก้ไข กรอบแดง งานบรรลุเป้า แต่ทำไมไม่แสดง บรรลุเป้า)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'กลาง'
+    },
+    {
+      id: 'log_000_update_f08_dec18',
+      timestamp: '2026-12-18 10:38:00',
+      timestampTh: '18 ธ.ค. 2569, 10:38 น.',
+      type: 'IMPORT',
+      typeBadge: 'อัปเดตไฟล์ 08 พัสดุคงเหลือ MB52 (18 ธ.ค. 69)',
+      badgeClass: 'badge-type-import',
+      title: 'นำเข้าและอัปเดตฐานข้อมูลพัสดุคงเหลือในคลังจากไฟล์ 08 พัสดุคงเหลือ MB52.xlsx ล่าสุด วันที่ 18 ธ.ค. 2569',
+      targetSubject: 'ฐานข้อมูลพัสดุคงเหลือในคลัง (js/data_materials_08.js) และป้ายวันที่ในเมนูรายการพัสดุ',
+      storageFile: 'js/data_materials_08.js, js/materials.js, js/data_history.js, index.html',
+      changeSummary: 'อัปเดตไฟล์ 08 พัสดุคงเหลือ MB52.xlsx (แก้ไขล่าสุด 18 ธ.ค. 2569, 10:36 น., ขนาด 210.9 KB, 4,028 แถว): รวมได้ 2,459 คู่พัสดุ-โรงงาน (418 รหัสพัสดุ, ครบ 7 โรงงาน I010-I070) | คงเหลือ SLoc 0021 (งบ C) = 701,486.149 หน่วย (1,664 แถว) | SLoc 0022 (งบ I,P) = 2,494,070.906 หน่วย (2,364 แถว)',
+      details: '==========================================================================\n🏬 สรุปการอัปเดตไฟล์ 08 พัสดุคงเหลือ MB52 | ประมวลผลเมื่อ 18 ธ.ค. 2569, 10:38 น.\n==========================================================================\n• ไฟล์ต้นทาง : 08 พัสดุคงเหลือ MB52.xlsx (แก้ไขล่าสุด: 18 ธ.ค. 2569, 10:36 น., ขนาด 210.9 KB, ชีท 1 จำนวน 4,029 แถว x 13 คอลัมน์ / ข้อมูล 4,028 แถว)\n• ฐานข้อมูลปลายทาง : js/data_materials_08.js (ขนาด 198.0 KB, สำรองเดิมที่ scratch/data_materials_08.bak_before_dec18.js)\n• สรุปข้อมูลใหม่ (เทียบกับรอบ 30 พ.ย. 69 11:23 น.):\n  - คู่พัสดุ-โรงงาน (Entries) : 2,467 -> 2,459 รายการ (-8 คู่)\n  - รหัสพัสดุไม่ซ้ำ : 419 -> 418 รหัส (-1)\n  - โรงงาน (Plant) : 7 แห่ง (I010, I020, I030, I040, I050, I060, I070)\n  - SLoc 0021 (งบ C) : 1,673 แถว (693,253.349) -> 1,664 แถว (701,486.149 หน่วย)\n  - SLoc 0022 (งบ I,P) : 2,368 แถว (2,489,359.716) -> 2,364 แถว (2,494,070.906 หน่วย)\n• อัปเดตวันที่ไฟล์ 08 เป็น "18 ธ.ค. 69 / 10:36 น." ใน window.AUC_MAT08_STOCK.meta, js/materials.js (#matChartFile08Date), DATA_SOURCE_CATALOG (src_08), SYSTEM_STORAGE_FILES, Model View และ Cache Buster (?v=20261218_1038)',
+      sourceFile: '08 พัสดุคงเหลือ MB52.xlsx (แก้ไขล่าสุด 18 ธ.ค. 2569, 10:36 น.)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
     {
       id: 'log_000_exempt_formula_ratio_display',
       timestamp: '2026-12-18 10:18:00',
@@ -4030,7 +4062,7 @@
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_08', 'source')">
                     <div class="dh-node-badge" style="background:#10B981;">ไฟล์ 08</div>
                     <div class="dh-node-title">MB52 พัสดุคงเหลือ (SLoc 0021/0022)</div>
-                    <div class="dh-node-meta">นำเข้า: 30 พ.ย. 69 • 211.7 KB</div>
+                    <div class="dh-node-meta">นำเข้า: 18 ธ.ค. 69 • 210.9 KB</div>
                   </div>
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_sheet', 'source')">
                     <div class="dh-node-badge" style="background:#10B981;">G-Sheet</div>

@@ -709,8 +709,8 @@
     const m08 = (window.AUC_MAT08_STOCK && window.AUC_MAT08_STOCK.meta) || {};
     const date07Short = m07.lastModifiedShortTh || '15 ธ.ค. 69';
     const date07Full = m07.lastModifiedTh || '15 ธ.ค. 2569, 09:19 น.';
-    const date08Short = m08.lastModifiedShortTh || '30 พ.ย. 69';
-    const date08Full = m08.lastModifiedTh || '30 พ.ย. 2569, 11:23 น.';
+    const date08Short = m08.lastModifiedShortTh || '18 ธ.ค. 69';
+    const date08Full = m08.lastModifiedTh || '18 ธ.ค. 2569, 10:36 น.';
     const date04Short = '18 ธ.ค. 69';
 
     pane.innerHTML = `

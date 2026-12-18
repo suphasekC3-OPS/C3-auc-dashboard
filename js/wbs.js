@@ -715,6 +715,7 @@
       }
       wbsState.lastFilterSignature = currentSelectionSig;
       wbsState.selectionCriteriaKey = currentCrit;
+      wbsState.kpiTargetMonthForced = false;
       wbsState.page = 1;
     }
 
@@ -2211,31 +2212,82 @@
   /**
    * Helper: Get currently selected Target Month info from KPI Simulation (ตามรูป 52 ที่กดเลือก)
    */
+  /**
+   * คำนวณยอดปิดงานสะสมจาก SAP (CLSD F4 หรือ CLSD F2 สำหรับเกณฑ์ 4)
+   */
+  function computeWbsSapClosedStats(items, currentCrit) {
+    const cStr = String(currentCrit || '').trim();
+    const isCrit4 = (cStr.includes('ข้อ 4') || cStr.includes('ข้อ4') || cStr.includes('C02.2') || cStr === 'C04');
+    const sapTargetStatus = isCrit4 ? 'CLSD F2' : 'CLSD F4';
+    let clsdSapCount = 0;
+    let clsdSapAuc = 0;
+
+    (items || []).forEach(item => {
+      const sap = (item.statusSap || (typeof formatSapStatusShort === 'function' ? formatSapStatusShort(item.status) : '') || '').toUpperCase().trim();
+      const auc = Number(item.cn41ActualCost) || 0;
+      if (isCrit4) {
+        if (sap === 'CLSD F2' || sap.includes('F2') || sap.includes('CLSD 2')) {
+          clsdSapCount++;
+          clsdSapAuc += auc;
+        }
+      } else {
+        if (sap === 'CLSD F4' || sap.includes('F4') || sap.includes('CLSD 4')) {
+          clsdSapCount++;
+          clsdSapAuc += auc;
+        }
+      }
+    });
+
+    return { isCrit4, sapTargetStatus, clsdSapCount, clsdSapAuc };
+  }
+
+  /**
+   * รวมสถานะบรรลุเป้าหมายระดับ 5 ทั้งจากฐานเดิมและยอด SAP ล่าสุด (CLSD F4/F2)
+   */
+  function resolveWbsTargetMonthsState(sapFiltered, currentCrit) {
+    const targetMonths = (typeof window.getKpiSimulationTargetMonths === 'function')
+      ? window.getKpiSimulationTargetMonths(currentCrit)
+      : [];
+    const availableRaw = (targetMonths || []).filter(m => m.hasTarget !== false);
+    const sapStats = computeWbsSapClosedStats(sapFiltered, currentCrit);
+    const availableMonths = availableRaw.map(m => {
+      const isValMonth = (m.unit === 'val');
+      const sapClosedForMonth = isValMonth ? sapStats.clsdSapAuc : sapStats.clsdSapCount;
+      const targetAmt = Math.max(0, Number(m.amt) || 0);
+      const isSapAchieved = Boolean(m.isAchieved || (targetAmt > 0 && sapClosedForMonth >= targetAmt));
+      return {
+        ...m,
+        isBaseAchieved: Boolean(m.isAchieved),
+        isAchieved: isSapAchieved,
+        sapClosedForMonth: sapClosedForMonth
+      };
+    });
+    const selectableMonths = availableMonths.filter(m => !m.isAchieved);
+    return { availableMonths, selectableMonths, sapStats };
+  }
+
   function getWbsSelectedTargetMonthInfo() {
     const globalState = window.state || {};
     const globalFilters = globalState.filters || {};
     const currentCrit = globalFilters.criteria || (document.getElementById('filterCriteria') ? document.getElementById('filterCriteria').value : 'ALL');
 
-    const targetMonths = (typeof window.getKpiSimulationTargetMonths === 'function')
-      ? window.getKpiSimulationTargetMonths(currentCrit)
+    const sapFiltered = (typeof getFilteredWbsData === 'function')
+      ? (getFilteredWbsData(false, true, true, true) || [])
       : [];
-
-    if (!targetMonths || !targetMonths.length) return null;
-
-    const availableMonths = targetMonths.filter(m => m.hasTarget !== false);
+    const { availableMonths, selectableMonths } = resolveWbsTargetMonthsState(sapFiltered, currentCrit);
     if (!availableMonths.length) return null;
 
-    const selectableMonths = availableMonths.filter(m => !m.isAchieved);
-    const isCurrentValid = wbsState.kpiTargetMonth && availableMonths.some(m => m.monthNum === wbsState.kpiTargetMonth);
+    const validPool = wbsState.kpiTargetMonthForced ? availableMonths : (selectableMonths.length ? selectableMonths : availableMonths);
+    const isCurrentValid = wbsState.kpiTargetMonth && validPool.some(m => m.monthNum === wbsState.kpiTargetMonth);
 
     if (!isCurrentValid) {
-      wbsState.kpiTargetMonth = selectableMonths.length ? selectableMonths[0].monthNum : (availableMonths[0] ? availableMonths[0].monthNum : null);
+      wbsState.kpiTargetMonth = selectableMonths.length ? selectableMonths[0].monthNum : availableMonths[availableMonths.length - 1].monthNum;
     }
 
-    const selectedMonth = availableMonths.find(m => m.monthNum === wbsState.kpiTargetMonth) || selectableMonths[0] || availableMonths[0];
+    const selectedMonth = availableMonths.find(m => m.monthNum === wbsState.kpiTargetMonth) || selectableMonths[0] || availableMonths[availableMonths.length - 1];
     if (!selectedMonth) return null;
     const segIdx = Math.max(0, availableMonths.findIndex(m => m.monthNum === selectedMonth.monthNum)) + 1;
-    return { ...selectedMonth, segIndex: segIdx };
+    return { ...selectedMonth, segIndex: segIdx, availableMonths: availableMonths };
   }
 
   /**
@@ -2282,14 +2334,11 @@
         targetMonthEl.className = `wbs-floating-target-month target-seg-${selectedMonth.segIndex || 1} target-m-${selectedMonth.monthNum || 10}`;
       }
       if (targetMonthSelectEl) {
-        const targetMonths = (typeof window.getKpiSimulationTargetMonths === 'function')
-          ? window.getKpiSimulationTargetMonths(currentCrit)
-          : [];
-        const availableMonths = (targetMonths || []).filter(m => m.hasTarget !== false);
+        const availableMonths = selectedMonth.availableMonths || [];
         let optsHtml = '';
         availableMonths.forEach((m) => {
           const isSel = (m.monthNum === selectedMonth.monthNum);
-          optsHtml += `<option value="${m.monthNum}" ${isSel ? 'selected' : ''}>${m.shortName}</option>`;
+          optsHtml += `<option value="${m.monthNum}" ${isSel ? 'selected' : ''}>${m.shortName}${m.isAchieved ? ' (✓)' : ''}</option>`;
         });
         targetMonthSelectEl.innerHTML = optsHtml;
         targetMonthSelectEl.value = String(selectedMonth.monthNum);
@@ -2312,24 +2361,7 @@
       const sapFiltered = (typeof getFilteredWbsData === 'function')
         ? (getFilteredWbsData(false, true, true, true) || [])
         : [];
-      let clsdSapCount = 0;
-      let clsdSapAuc = 0;
-
-      sapFiltered.forEach(item => {
-        const sap = (item.statusSap || (typeof formatSapStatusShort === 'function' ? formatSapStatusShort(item.status) : '') || '').toUpperCase().trim();
-        const itemAuc = Number(item.cn41ActualCost) || 0;
-        if (isCrit4) {
-          if (sap === 'CLSD F2' || sap.includes('F2') || sap.includes('CLSD 2')) {
-            clsdSapCount++;
-            clsdSapAuc += itemAuc;
-          }
-        } else {
-          if (sap === 'CLSD F4' || sap.includes('F4') || sap.includes('CLSD 4')) {
-            clsdSapCount++;
-            clsdSapAuc += itemAuc;
-          }
-        }
-      });
+      const { clsdSapCount, clsdSapAuc } = computeWbsSapClosedStats(sapFiltered, currentCrit);
 
       const selectedSummaryForGoal = getWbsSelectedSummary(sapFiltered);
       const selectedCheckboxCount = selectedSummaryForGoal.count;
@@ -2750,69 +2782,30 @@
     const container = document.getElementById('wbsTargetComparisonSection');
     if (!container) return;
 
-    // 1. Get KPI Simulation Target Months from window.getKpiSimulationTargetMonths
-    const targetMonths = (typeof window.getKpiSimulationTargetMonths === 'function')
-      ? window.getKpiSimulationTargetMonths(currentCrit)
-      : [];
-
-    if (!targetMonths || !targetMonths.length) {
+    // 1. Get KPI Simulation Target Months + SAP CLSD achievement state
+    const { availableMonths, selectableMonths, sapStats } = resolveWbsTargetMonthsState(filtered, currentCrit);
+    if (!availableMonths.length) {
       container.innerHTML = '';
       container.style.display = 'none';
       return;
     }
     container.style.display = '';
 
-    // Determine default selected month (first non-achieved month e.g. ต.ค., per requirement 2)
-    const availableMonths = targetMonths.filter(m => m.hasTarget !== false);
-    if (!availableMonths.length) {
-      container.innerHTML = '';
-      container.style.display = 'none';
-      return;
-    }
-
-    const selectableMonths = availableMonths.filter(m => !m.isAchieved);
-    const isCurrentValid = wbsState.kpiTargetMonth && availableMonths.some(m => m.monthNum === wbsState.kpiTargetMonth);
+    const validPool = wbsState.kpiTargetMonthForced ? availableMonths : (selectableMonths.length ? selectableMonths : availableMonths);
+    const isCurrentValid = wbsState.kpiTargetMonth && validPool.some(m => m.monthNum === wbsState.kpiTargetMonth);
 
     if (!isCurrentValid) {
-      wbsState.kpiTargetMonth = selectableMonths.length ? selectableMonths[0].monthNum : (availableMonths[0] ? availableMonths[0].monthNum : null);
+      wbsState.kpiTargetMonth = selectableMonths.length ? selectableMonths[0].monthNum : availableMonths[availableMonths.length - 1].monthNum;
     }
 
-    const selectedMonth = availableMonths.find(m => m.monthNum === wbsState.kpiTargetMonth) || selectableMonths[0] || availableMonths[0];
+    const selectedMonth = availableMonths.find(m => m.monthNum === wbsState.kpiTargetMonth) || selectableMonths[0] || availableMonths[availableMonths.length - 1];
 
-    // Determine Criteria Type & Target SAP Status
+    // Determine Criteria Type & Target SAP Status (from resolveWbsTargetMonthsState)
     const isVal = selectedMonth.unit === 'val';
-    const cStr = String(currentCrit || '').trim();
-    let isCrit4 = false;
-    let isCrit3 = false;
-    let sapTargetStatus = 'CLSD F4';
-
-    if (cStr.includes('ข้อ 4') || cStr.includes('ข้อ4') || cStr.includes('C02.2') || cStr === 'C04') {
-      isCrit4 = true;
-      sapTargetStatus = 'CLSD F2';
-    } else if (cStr.includes('ข้อ 3') || cStr.includes('ข้อ3') || cStr.includes('TECO') || cStr.includes('teco') || cStr === 'C03') {
-      isCrit3 = true;
-      sapTargetStatus = 'CLSD F4';
-    }
-
-    // Compute SAP status amounts from filtered (which contains all records under current criteria)
-    let clsdSapCount = 0;
-    let clsdSapAuc = 0;
-
-    (filtered || []).forEach(item => {
-      const sap = (item.statusSap || formatSapStatusShort(item.status) || '').toUpperCase().trim();
-      const auc = Number(item.cn41ActualCost) || 0;
-      if (isCrit4) {
-        if (sap === 'CLSD F2' || sap.includes('F2') || sap.includes('CLSD 2')) {
-          clsdSapCount++;
-          clsdSapAuc += auc;
-        }
-      } else {
-        if (sap === 'CLSD F4' || sap.includes('F4') || sap.includes('CLSD 4')) {
-          clsdSapCount++;
-          clsdSapAuc += auc;
-        }
-      }
-    });
+    const isCrit4 = sapStats.isCrit4;
+    const sapTargetStatus = sapStats.sapTargetStatus;
+    const clsdSapCount = sapStats.clsdSapCount;
+    const clsdSapAuc = sapStats.clsdSapAuc;
 
     // Compute Total cn41CostInc (มูลค่า AUC ที่เพิ่มขึ้น/ลดลง ตามคำสั่งผู้ใช้งาน)
     let totalCn41CostInc = 0;
@@ -2897,10 +2890,13 @@
       const isSelected = (m.monthNum === wbsState.kpiTargetMonth);
       const segClass = `m-seg-${idx + 1}`;
       if (m.isAchieved) {
-        // ข้อ 2: หากเดือนไหนบรรลุเป้าให้แสดงด้วย แต่เลือกไม่ได้
+        // ข้อ 2: หากเดือนไหนบรรลุเป้าแล้ว (ทั้งจากฐานเดิมหรือยอด SAP CLSD ล่าสุด) ให้แสดงป้าย ✓ บรรลุเป้า และเลือกไม่ได้
+        const achievedTitle = m.isBaseAchieved
+          ? `เดือน ${m.shortName}: เป้า KPI ${m.kpiPct} (บรรลุเป้าหมายระดับ 5 แล้ว)`
+          : `เดือน ${m.shortName}: เป้า KPI ${m.kpiPct} (บรรลุเป้า ${m.amtStr} จาก SAP ${sapTargetStatus} แล้ว)`;
         return `
-          <button type="button" class="btn-wbs-kpi-month ${segClass} is-achieved" disabled
-            title="เดือน ${m.shortName}: เป้า KPI ${m.kpiPct} (บรรลุเป้าหมายระดับ 5 แล้ว)">
+          <button type="button" class="btn-wbs-kpi-month ${segClass} is-achieved${isSelected ? ' active' : ''}" disabled
+            title="${achievedTitle}">
             <span class="btn-wbs-kpi-inner">
               <span class="m-title">${m.shortName}</span>
               <span class="m-kpi-badge">เป้า KPI: ${m.kpiPct}</span>
@@ -3938,14 +3934,13 @@
     const globalState = window.state || {};
     const globalFilters = globalState.filters || {};
     const currentCrit = globalFilters.criteria || (document.getElementById('filterCriteria') ? document.getElementById('filterCriteria').value : 'ALL');
-    const targetMonths = (typeof window.getKpiSimulationTargetMonths === 'function')
-      ? window.getKpiSimulationTargetMonths(currentCrit)
-      : [];
-    const targetM = (targetMonths || []).find(m => m.monthNum === mNum);
+    const sapFiltered = getFilteredWbsData(false, true, true, true);
+    const { availableMonths } = resolveWbsTargetMonthsState(sapFiltered, currentCrit);
+    const targetM = (availableMonths || []).find(m => m.monthNum === mNum);
     if (!forceSelect && targetM && targetM.isAchieved) return; // Month already achieved, cannot select from button unless forced
 
     wbsState.kpiTargetMonth = mNum;
-    const sapFiltered = getFilteredWbsData(false, true, true, true);
+    wbsState.kpiTargetMonthForced = Boolean(forceSelect && targetM && targetM.isAchieved);
     const excludedSap = getExcludedSapForCriteria(currentCrit);
     renderWbsTargetComparisonSection(sapFiltered, currentCrit, excludedSap);
     if (typeof updateWbsFloatingSelection === 'function') {
