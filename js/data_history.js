@@ -95,10 +95,10 @@
       groupNo: '04',
       name: '04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx',
       category: 'SAP ZBUDR064 & Costs',
-      importDate: '2026-12-15 08:37:56',
-      importDateTh: '15 ธ.ค. 2569, 08:37 น.',
-      lastModifiedTh: '15 ธ.ค. 2569, 08:37 น. (ไฟล์ล่าสุด)',
-      sizeText: '266.1 KB',
+      importDate: '2026-12-17 11:50:18',
+      importDateTh: '17 ธ.ค. 2569, 11:50 น.',
+      lastModifiedTh: '17 ธ.ค. 2569, 11:50 น. (ไฟล์ล่าสุด)',
+      sizeText: '266.0 KB',
       recordCount: 1614,
       status: 'active',
       statusText: 'ผสานข้อมูลสำเร็จ',
@@ -498,19 +498,19 @@
       role: 'จัดเก็บข้อมูลหลักงาน WBS (ไฟล์ 03 + 04 + 05 + 06 + Google Sheet)',
       recordsCount: '1,614 รายการ (41 คอลัมน์)',
       fileSize: '1.89 MB',
-      updatedAt: '15 ธ.ค. 2569, 08:41 น.',
+      updatedAt: '18 ธ.ค. 2569, 09:13 น.',
       status: '100% ฐานข้อมูลอัปเดตล่าสุด',
       variable: 'window.AUC_WBS_REMAINING_DATA'
     },
     {
       path: 'js/wbs.js',
       title: 'โมดูลจัดการหน้าตาราง WBS & ตัวกรอง',
-      role: 'ตรรกะคำนวณตัวกรอง, ค้นหาสถานะ SAP, กราฟ Combo แท่ง+เส้นมูลค่า AUC รวม+เส้นค่าเฉลี่ย มูลค่า/งาน (ล็อคด้วย Admin PIN) และจัดกลุ่มสรุปผล',
-      recordsCount: '8,609 บรรทัดคำสั่ง',
-      fileSize: '410.6 KB',
-      updatedAt: '15 ธ.ค. 2569, 08:41 น.',
+      role: 'ตรรกะคำนวณตัวกรอง, ค้นหาสถานะ SAP, กราฟ Combo แท่ง+เส้นมูลค่า AUC รวม+เส้นค่าเฉลี่ย มูลค่า/งาน (ล็อคด้วย Admin PIN), ดับเบิลคลิกป้าย ❌ ยกเว้นเกณฑ์ และจัดกลุ่มสรุปผล',
+      recordsCount: '8,727 บรรทัดคำสั่ง',
+      fileSize: '417.4 KB',
+      updatedAt: '18 ธ.ค. 2569, 09:16 น.',
       status: 'อัปเดตล่าสุดวันนี้',
-      variable: 'window.renderWbsTab, window.toggleWbsAucLine, window.toggleWbsAvgAucLine'
+      variable: 'window.renderWbsTab, window.toggleWbsRowExempt, window.toggleWbsAucLine'
     },
     {
       path: 'js/data_materials_07.js',
@@ -538,7 +538,7 @@
       role: 'เชื่อม WBS ไฟล์ 03 -> 07 (องค์ประกอบ WBS) & 04 (ข้อกำหนดโครงการ /WBS), ตัวกรอง, เลือกคอลัมน์ 49 คอลัมน์, ส่งออก CSV',
       recordsCount: '49 คอลัมน์เลือกแสดงได้',
       fileSize: '195.4 KB',
-      updatedAt: '15 ธ.ค. 2569, 09:25 น.',
+      updatedAt: '18 ธ.ค. 2569, 09:13 น.',
       status: 'อัปเดตล่าสุดวันนี้',
       variable: 'window.renderMaterialsTab'
     },
@@ -618,6 +618,86 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_plain_checkmark_wbs_badges',
+      timestamp: '2026-12-18 09:16:00',
+      timestampTh: '18 ธ.ค. 2569, 09:16 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับสัญลักษณ์ติ๊กถูกไม่มีกรอบสี่เหลี่ยม',
+      badgeClass: 'badge-type-edit',
+      title: 'ถอดกรอบสี่เหลี่ยมรอบสัญลักษณ์ติ๊กถูก (☑ -> ✓) บนป้ายตัวเลขปุ่ม "🎯 การ์ดเป้าหมาย" และปุ่ม "ล้างตัวเลือกทั้งหมดในตารางนี้"',
+      targetSubject: 'ป้ายนับจำนวนบนแถบเครื่องมือตาราง WBS (#wbsFloatingMiniCount และ #wbsClearTableSelCount .is-cb)',
+      storageFile: 'js/wbs.js, index.html, js/data_history.js',
+      changeSummary: 'เปลี่ยนไอคอนหน้าตัวเลขจาก ☑ (มีกรอบสี่เหลี่ยม) เป็น ✓ (ติ๊กถูกอย่างเดียวไม่มีกรอบสี่เหลี่ยม) ทั้งบนปุ่ม "🎯 การ์ดเป้าหมาย" และปุ่ม "ล้างตัวเลือกทั้งหมดในตารางนี้"',
+      details: '• js/wbs.js: แก้ไข #wbsFloatingMiniCount และ .wbs-clear-sel-count-badge.is-cb จาก "☑ <จำนวน>" เป็น "✓ <จำนวน>"\n• index.html: อัปเดต Cache Buster ของ js/wbs.js และ js/data_history.js เป็น ?v=20261218_0916',
+      sourceFile: 'คำสั่งผู้ใช้งาน (กรอบแดง ปุ่มติ๊กถูก เอากรอบสี่เหลี่ยมออก คงเหลือเฉพาะติ๊กถูกอย่างเดียว)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
+      id: 'log_000_update_f04_dec18',
+      timestamp: '2026-12-18 09:13:00',
+      timestampTh: '18 ธ.ค. 2569, 09:13 น.',
+      type: 'IMPORT',
+      typeBadge: 'อัปเดตไฟล์ 04 WBS (17 ธ.ค. 69)',
+      badgeClass: 'badge-type-import',
+      title: 'นำเข้าและผสานข้อมูลไฟล์ 04 WBS ZBUDR064 สถานะ SAP และ %เบิกล่าสุด (ไฟล์วันที่ 17 ธ.ค. 2569)',
+      targetSubject: 'ฐานข้อมูลงาน WBS คงเหลือ (js/data_wbs.js) และป้ายวันที่สถานะ SAP ไฟล์ 04 ทุกจุดในระบบ',
+      storageFile: 'js/data_wbs.js, js/wbs.js, js/materials.js, index.html, js/data_history.js',
+      changeSummary: 'อัปเดตไฟล์ 04 ZBUDR064 (แก้ไขล่าสุด: 17 ธ.ค. 2569, 11:50 น., 266.0 KB): จับคู่ WBS ครบ 1,614/1,614 งาน (100%) | สถานะ SAP ย่อเปลี่ยน 40 งาน (สถานะเต็ม 46) | CLSD F4 เพิ่มจาก 366 แถว (120.010 ลบ.) -> 379 แถว (122.915 ลบ., +13 งาน / +2,904,536.69 บาท) | CLSD F2 เปลี่ยนจาก 54 แถว (6.251 ลบ.) -> 52 แถว (5.695 ลบ., -2 งาน เป็น CLSD F4)',
+      details: '==========================================================================\n🟣 สรุปการอัปเดตไฟล์ 04 WBS ZBUDR064 | ประมวลผลเมื่อ 18 ธ.ค. 2569, 09:13 น.\n==========================================================================\n• ไฟล์ต้นทาง : 04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx (แก้ไขล่าสุด: 17 ธ.ค. 2569, 11:50 น., ขนาด 266.0 KB, 1,611 แถว x 23 คอลัมน์)\n• ฐานข้อมูลปลายทาง : js/data_wbs.js (ขนาด 1.89 MB, สำรองเดิมที่ scratch/data_wbs.bak_before_f4_dec18.js)\n• ผลการจับคู่และเปลี่ยนแปลง (เทียบกับรอบ 15 ธ.ค. 69 08:37 น.):\n  - จับคู่ WBS สำเร็จ : 1,614 / 1,614 รายการ (100%, ไม่พบตกหล่น)\n  - สถานะ SAP ย่อเปลี่ยน : 40 งาน (สถานะเต็ม 46 งาน) | % เบิกพัสดุเปลี่ยน 7 งาน | % เบิก คชจ. เปลี่ยน 18 งาน | คชจ.หน้างานอื่นๆ เปลี่ยน 16 งาน\n  - CLSD F4 : เดิม 366 แถว (120,010,429.81 บาท) -> ใหม่ 379 แถว (122,914,966.50 บาท) | เพิ่ม +13 งาน (+2,904,536.69 บาท)\n  - CLSD F2 : เดิม 54 แถว (6,251,038.45 บาท) -> ใหม่ 52 แถว (5,695,088.29 บาท) | ลด -2 งาน (-555,950.16 บาท เนื่องจากเลื่อนเป็น CLSD F4)\n  - การเปลี่ยนสถานะหลัก : REL D1->TECO D2 (7), TECO D2->CLSD F4 (7), REL C1->TECO D2 (5), TECO D2->TECO D3 (4), TECO D2->TECO F1 (3), TECO F2->CLSD F4 (2), CLSD F2->CLSD F4 (2), REL C1->TECO D3 (2), REL C1->REL D1 (2), TECO D3->TECO F1 (2)\n• อัปเดตวันที่ไฟล์ 04 เป็น "17 ธ.ค. 69 / 11:50 น." ครบทุกจุด: #wbsHeaderDatesPlain, #wbsKpiSapDateText, .bar-sap-date-plain, .th-sub-date-text, .pill-file-04, js/materials.js (3 จุด), #dataHistoryBadge (18 ธ.ค.), DATA_SOURCE_CATALOG (src_04), SYSTEM_STORAGE_FILES, Model View และ Cache Buster (?v=20261218_0913)',
+      sourceFile: '04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx (แก้ไขล่าสุด 17 ธ.ค. 2569, 11:50 น.)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
+    {
+      id: 'log_000_add_checkmark_floating_mini_count',
+      timestamp: '2026-12-18 09:07:00',
+      timestampTh: '18 ธ.ค. 2569, 09:07 น.',
+      type: 'EDIT',
+      typeBadge: 'เพิ่มสัญลักษณ์ติ๊กถูกบนปุ่มการ์ดเป้าหมาย',
+      badgeClass: 'badge-type-edit',
+      title: 'เพิ่มสัญลักษณ์ติ๊กถูก (☑) หน้าตัวเลขจำนวนงานที่เลือกบนปุ่ม "🎯 การ์ดเป้าหมาย"',
+      targetSubject: 'ปุ่มย่อ/แสดงการ์ดเป้าหมายบนแถบเครื่องมือตาราง WBS (#wbsFloatingMiniCount)',
+      storageFile: 'js/wbs.js, css/styles.css, index.html, js/data_history.js',
+      changeSummary: 'เพิ่มสัญลักษณ์ ☑ ด้านหน้าตัวเลขจำนวนงานที่ติ๊ก Checkbox บนป้ายสีแดงของปุ่ม "🎯 การ์ดเป้าหมาย" ให้สอดคล้องกับรูปแบบ ☑ บนปุ่ม "ล้างตัวเลือกทั้งหมดในตารางนี้"',
+      details: '• js/wbs.js: ปรับการแสดงผล #wbsFloatingMiniCount เป็น "☑ <จำนวน>" และใช้ inline-flex เพื่อจัดกึ่งกลางแนวตั้ง\n• css/styles.css: เพิ่ม display: inline-flex; align-items: center; gap: 4px; line-height: 1.15; ให้ .wbs-floating-mini-pill .mini-badge\n• index.html: อัปเดต Cache Buster ของ css/styles.css, js/wbs.js และ js/data_history.js เป็น ?v=20261218_0907',
+      sourceFile: 'คำสั่งผู้ใช้งาน (ให้เพิ่มปุ่มติ๊กถูกหน้าตัวเลขที่กรอบแดง)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
+      id: 'log_000_sync_wbs_exempt_clear_rules',
+      timestamp: '2026-12-18 09:05:00',
+      timestampTh: '18 ธ.ค. 2569, 09:05 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับเงื่อนไขล้าง ❌ ยกเว้นเกณฑ์ ให้ตรงกับ Checkbox',
+      badgeClass: 'badge-type-edit',
+      title: 'กำหนดให้ปุ่มดับเบิลคลิก ❌ ยกเว้นเกณฑ์ ใช้เงื่อนไขการล้างข้อมูลเหมือน Checkbox ปกติทุกประการ',
+      targetSubject: 'ฟังก์ชันล้างสถานะ Checkbox & ป้าย ❌ ยกเว้นเกณฑ์ ในหน้า WBS คงเหลือ (js/wbs.js)',
+      storageFile: 'js/wbs.js, index.html, js/data_history.js',
+      changeSummary: 'อัปเดตให้ wbsState.exemptWbs (ดับเบิลคลิก ❌ ยกเว้นเกณฑ์) ถูกล้างข้อมูลตามเงื่อนไขเดียวกับ Checkbox ปกติครบทั้ง 5 กรณี: เปลี่ยนตัวกรองหลักด้านบน/การ์ด/แถบกราฟ (ยกเว้น 2 ตัวกรองหัวตารางและเรียงลำดับ), ปุ่ม "ล้าง" บนการ์ดลอย, ปุ่ม "ล้างตัวเลือกทั้งหมดในตารางนี้", ปุ่ม "รีเซ็ตตัวกรอง" ด้านบน และปุ่ม "ล้างตัวกรองทั้งหมด"',
+      details: '• js/wbs.js:\n  - renderWbsTab(): เพิ่มการล้าง wbsState.exemptWbs เมื่อ selectionInitialized === false หรือ lastFilterSignature !== currentSelectionSig (คงรายการไว้เมื่อปรับตัวกรองสถานะ SAP / แผนปิดงาน บนหัวตาราง หรือกดเรียงลำดับ)\n  - clearWbsCheckboxSelection(): รองรับการล้าง wbsState.exemptWbs ร่วมกับ wbsState.selectedWbs และแสดงจำนวนงานทั้งสองส่วนใน Toast แจ้งเตือน\n  - updateWbsFloatingSelection(): เปิดใช้งานปุ่ม "ล้าง" (#wbsFloatingSelClearBtn) เมื่อ count > 0 || exemptCnt > 0\n  - resetWbsAllFilters(): เพิ่มการล้าง wbsState.exemptWbs เมื่อกดปุ่มรีเซ็ตตัวกรองแถบบน\n• index.html: อัปเดต Cache Buster ของ js/wbs.js และ js/data_history.js เป็น ?v=20261218_0905',
+      sourceFile: 'คำสั่งผู้ใช้งาน (ปุ่มเลือกดับเบิลคลิกให้ใช้เงื่อนไขล้างข้อมูลเหมือนกับคลิกเลือก)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
+      id: 'log_000_add_wbs_exempt_dblclick_marker',
+      timestamp: '2026-12-18 08:52:00',
+      timestampTh: '18 ธ.ค. 2569, 08:52 น.',
+      type: 'EDIT',
+      typeBadge: 'เพิ่มป้าย ❌ ยกเว้นเกณฑ์ บน Checkbox WBS',
+      badgeClass: 'badge-type-edit',
+      title: 'เพิ่มฟีเจอร์ดับเบิลคลิกช่อง Checkbox เพื่อแสดงสัญลักษณ์กากบาทสีแดง (✕) และป้าย "ยกเว้นเกณฑ์" บนขวาช่อง',
+      targetSubject: 'คอลัมน์สถานะ SAP (statusSap) ในตาราง WBS คงเหลือ (js/wbs.js และ css/styles.css)',
+      storageFile: 'js/wbs.js, css/styles.css, index.html, js/data_history.js',
+      changeSummary: 'เพิ่มระบบตั้งค่าชั่วคราว (จำในหน่วยความจำรอบที่เปิดอยู่ รีเฟรช F5 แล้วรีเซ็ตกลับเป็น Checkbox ปกติ) โดยดับเบิลคลิกที่ช่อง Checkbox เพื่อสลับเป็นกากบาทสีแดง (✕) พร้อมป้าย "ยกเว้นเกณฑ์" ที่มุมบนขวาของช่อง (เฉพาะการแสดงผล ยังไม่เปลี่ยนแปลงสูตรคำนวณ %)',
+      details: '• js/wbs.js: เพิ่ม wbsState.exemptWbs (Set ในหน่วยความจำ), buildWbsCbSlotInnerHtml() และ toggleWbsRowExempt(wbs) สำหรับสลับสถานะกากบาทสีแดง (✕) + ป้าย "ยกเว้นเกณฑ์" ด้วยการดับเบิลคลิกที่ช่อง Checkbox (.wbs-cb-slot)\n  - ป้องกันไม่ให้ปุ่ม Master Checkbox หัวตาราง / selectWbsPresetCriteria ติ๊กทับแถวที่ตั้งเป็น ❌ ยกเว้นเกณฑ์\n  - เพิ่มป้ายนับจำนวน ✕ ในปุ่มล้างตัวเลือกตาราง (#wbsClearTableSelCount) และรองรับการล้างใน clearAllWbsSelection() / clearAllWbsTableSelections()\n  - ไม่เปลี่ยนแปลงสูตรคำนวณ % ใดๆ ตามคำสั่งผู้ใช้งาน\n• css/styles.css: เพิ่มสไตล์ .wbs-cb-slot, .wbs-cb-exempt-box (กากบาทสีแดง ✕), .wbs-cb-exempt-tag (ป้าย "ยกเว้นเกณฑ์" มุมบนขวาของช่อง), tr.wbs-row-exempt และ .wbs-clear-sel-count-badge.is-exempt รองรับทั้งธีมมืดและสว่าง\n• index.html: อัปเดต #dataHistoryBadge เป็น 18 ธ.ค. และ Cache Buster เป็น ?v=20261218_0852',
+      sourceFile: 'คำสั่งผู้ใช้งาน (ดับเบิลคลิก Checkbox แสดงกากบาทสีแดง + ยกเว้นเกณฑ์ บนขวาช่อง แบบชั่วคราว)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
     {
       id: 'log_000_update_f07_dec15',
       timestamp: '2026-12-15 09:25:00',
@@ -3334,38 +3414,6 @@
       targetSubject: 'เมนูรายการพัสดุ (การเรียงลำดับตาราง #matDataTable คอลัมน์ remainQty)',
       storageFile: 'js/materials.js, js/data_history.js, index.html',
       changeSummary: 'ตั้งค่าเริ่มต้น (Default) ให้ตารางรายการพัสดุเรียงลำดับตามปริมาณค้างเบิกจากมากไปน้อย (descending) เสมอ',
-      details: '1) ปรับค่าเริ่มต้น matState.sortCol เป็น "remainQty" และ matState.sortAsc เป็น false เพื่อให้รายการพัสดุที่มีปริมาณค้างเบิกสูงสุดแสดงอยู่ด้านบนสุดเสมอ 2) อัปเดตส่วนหัวคอลัมน์ "ปริมาณค้างเบิก" ให้แสดงลูกศรชี้ลง (▼) แสดงสถานะเรียงลำดับจากมากไปน้อย 3) ปรับให้ฟังก์ชันรีเซ็ตและสลับคอลัมน์ตัวเลขเริ่มต้นเรียงจากมากไปน้อย',
-      sourceFile: 'คำสั่งผู้ใช้งาน: default ให้แสดงปริมาณค้างเบิกสูงสุด ด้านบนสุดเสมอ (ภาพ media_1793432765632_96a5d732.jpg)',
-      author: 'ผู้ดูแลระบบ (System Admin)',
-      impactLevel: 'ต่ำ'
-    },
-    {
-      id: 'log_000_materials_remove_subfilter_opt_count',
-      timestamp: '2026-10-31 15:00:00',
-      timestampTh: '31 ต.ค. 2569, 15:00 น.',
-      type: 'EDIT',
-      typeBadge: 'นำป้ายสถิติตัวกรองออก',
-      badgeClass: 'badge-type-edit',
-      title: 'นำข้อความสรุปจำนวนตัวเลือก WBS และพัสดุออกจากแถบตัวกรองเรืองแสงสีม่วง',
-      targetSubject: 'เมนูรายการพัสดุ (แถบตัวกรองเรืองแสง #matSubFilterBar ส่วน #matSubFilterOptCount)',
-      storageFile: 'js/materials.js, js/data_history.js, index.html',
-      changeSummary: 'นำข้อความแสดงสถิติจำนวน "WBS N • วัสดุ N" ทางขวาสุดของแถบตัวกรองเรืองแสงสีม่วงออกตามคำสั่งผู้ใช้งาน',
-      details: '1) นำองค์ประกอบ <span id="matSubFilterOptCount"> ออกจากแถบตัวกรองเรืองแสงสีม่วง (#matSubFilterBar) เพื่อให้ส่วนท้ายของแถบมีความสะอาด เรียบร้อย และไม่แสดงข้อความสถิติที่ซ้ำซ้อน 2) ลบฟังก์ชันการอัปเดตข้อความสถิติตัวเลือกดังกล่าวใน refreshMatSubFilterOptions()',
-      sourceFile: 'คำสั่งผู้ใช้งาน: วงแดงเอาออก (ภาพ media_1793432356330_72074cbb.jpg)',
-      author: 'ผู้ดูแลระบบ (System Admin)',
-      impactLevel: 'ต่ำ'
-    },
-    {
-      id: 'log_000_materials_sap_filter_remove_counts_and_fix_show_all',
-      timestamp: '2026-10-31 14:55:00',
-      timestampTh: '31 ต.ค. 2569, 14:55 น.',
-      type: 'EDIT',
-      typeBadge: 'ปรับปรุงตัวกรองสถานะ SAP',
-      badgeClass: 'badge-type-edit',
-      title: 'นำจำนวนตัวเลขออกจากตัวกรองสถานะ SAP และปรับให้ปุ่มแสดงทั้งหมดทำงานได้สมบูรณ์',
-      targetSubject: 'เมนูรายการพัสดุ (Dropdown ตัวกรองสถานะ SAP #matSapThDropdownPanel)',
-      storageFile: 'js/materials.js, js/data_history.js, index.html',
-      changeSummary: 'นำตัวเลขจำนวนรายการทั้งหมดและจำนวนของแต่ละสถานะ SAP ออก พร้อมปรับให้ตัวเลือก "แสดงทั้งหมด" มี Checkbox แสดงสถานะการเลือกและคลิกใช้งานได้จริง',
       details: '1) นำตัวเลขจำนวนรวมด้านบน (เช่น 65,275) และตัวเลขจำนวนรายการด้านขวาของแต่ละสถานะ SAP (เช่น 37,944, 16,984 ฯลฯ) ออกตามคำสั่งผู้ใช้งาน 2) ปรับตัวเลือก "แสดงทั้งหมด" เป็นรายการแรกพร้อม Checkbox และไฮไลต์สีทอง เมื่ออยู่ในสถานะไม่กรองจะติ๊กถูกอัตโนมัติ 3) ปรับปรุงให้คลิกเลือก "แสดงทั้งหมด" เพื่อรีเซ็ตสถานะและแสดงผลรายการพัสดุทั้งหมดได้ทันที ทั้งจากรายการแรกและปุ่มด้านล่าง 4) เชื่อมโยงการอัปเดตป้ายปุ่มด้านบนเป็น "ทั้งหมด" หรือชื่อสถานะที่เลือกแบบ Real-time',
       sourceFile: 'คำสั่งผู้ใช้งาน: เอาจำนวนออก และแสดงทั้งหมดให้ใช้ได้จริง (ภาพ media_1793432289560_6545a59d.jpg)',
       author: 'ผู้ดูแลระบบ (System Admin)',
@@ -3919,7 +3967,7 @@
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_04', 'source')">
                     <div class="dh-node-badge" style="background:#8B5CF6;">ไฟล์ 04</div>
                     <div class="dh-node-title">ZBUDR064 (%พัสดุ/สถานะ SAP)</div>
-                    <div class="dh-node-meta">นำเข้า: 15 ธ.ค. 69 • 266.1 KB</div>
+                    <div class="dh-node-meta">นำเข้า: 17 ธ.ค. 69 • 266.0 KB</div>
                   </div>
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_06', 'source')">
                     <div class="dh-node-badge" style="background:#F59E0B;">ไฟล์ 06</div>

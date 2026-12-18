@@ -266,6 +266,7 @@
     tableSapStatuses: new Set(),
     tablePlanCloseStatuses: new Set(),
     selectedWbs: new Set(),
+    exemptWbs: new Set(), // รายการงานที่ดับเบิลคลิกตั้งค่า "ยกเว้นเกณฑ์" ชั่วคราวในรอบที่เปิดอยู่ (รีเฟรช F5 จะรีเซ็ต)
     selectionCriteriaKey: '',
     selectionInitialized: false,
     lastFilterSignature: '',
@@ -701,12 +702,16 @@
     const currentFullSig = getWbsFilterSignature(true);
     if (!wbsState.selectionInitialized) {
       if (wbsState.selectedWbs) wbsState.selectedWbs.clear();
+      if (wbsState.exemptWbs) wbsState.exemptWbs.clear();
       wbsState.selectionInitialized = true;
       wbsState.lastFilterSignature = currentSelectionSig;
       wbsState.selectionCriteriaKey = currentCrit;
     } else if (wbsState.lastFilterSignature !== currentSelectionSig) {
       if (wbsState.selectedWbs && wbsState.selectedWbs.size > 0) {
         wbsState.selectedWbs.clear();
+      }
+      if (wbsState.exemptWbs && wbsState.exemptWbs.size > 0) {
+        wbsState.exemptWbs.clear();
       }
       wbsState.lastFilterSignature = currentSelectionSig;
       wbsState.selectionCriteriaKey = currentCrit;
@@ -807,8 +812,8 @@
       <span class="wbs-pill pill-file pill-file-03" onclick="if(window.openDhModelModal)window.openDhModelModal('src_03')" title="วันที่/เวลา แก้ไขไฟล์: 25 พ.ย. 2569, 09:25 น. (ไฟล์ 03 WBSงานคงเหลือเดือนล่าสุด.xlsx)">
         📋 <strong>03 WBSงานคงเหลือเดือนล่าสุด.xlsx:</strong> 25 พ.ย. 2569, 09:25 น.
       </span>
-      <span class="wbs-pill pill-file pill-file-04" onclick="if(window.openDhModelModal)window.openDhModelModal('src_04')" title="วันที่/เวลา แก้ไขไฟล์: 15 ธ.ค. 2569, 08:37 น. (ไฟล์ 04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx)">
-        ⚡ <strong>04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx:</strong> 15 ธ.ค. 2569, 08:37 น.
+      <span class="wbs-pill pill-file pill-file-04" onclick="if(window.openDhModelModal)window.openDhModelModal('src_04')" title="วันที่/เวลา แก้ไขไฟล์: 17 ธ.ค. 2569, 11:50 น. (ไฟล์ 04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx)">
+        ⚡ <strong>04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx:</strong> 17 ธ.ค. 2569, 11:50 น.
       </span>
       <span class="wbs-pill pill-file pill-file-05" onclick="if(window.openDhModelModal)window.openDhModelModal('src_06')" title="วันที่/เวลา แก้ไขไฟล์: 14 ธ.ค. 2569, 08:23 น. (ไฟล์ 06 WBS CN41 มูลค่า AUC วันดึงข้อมูลล่าสุด.xlsx)">
         📑 <strong>06 WBS CN41 มูลค่า AUC วันดึงข้อมูลล่าสุด:</strong> 14 ธ.ค. 2569, 08:23 น.
@@ -1274,6 +1279,10 @@
    * Toggle Individual WBS Row Checkbox
    */
   window.toggleWbsRowCheckbox = function (wbs, isChecked) {
+    if (wbsState.exemptWbs && wbsState.exemptWbs.has(wbs)) {
+      wbsState.selectedWbs.delete(wbs);
+      return;
+    }
     if (isChecked) {
       wbsState.selectedWbs.add(wbs);
     } else {
@@ -1310,7 +1319,7 @@
       for (let i = 0; i < filtered.length; i++) {
         const item = filtered[i];
         const sap = item.statusSap || formatSapStatusShort(item.status);
-        if (!isWbsItemExcludedFromCheckbox(sap, currentCrit)) {
+        if (!isWbsItemExcludedFromCheckbox(sap, currentCrit) && !(wbsState.exemptWbs && wbsState.exemptWbs.has(item.wbs))) {
           hasCheckable = true;
           if (!wbsState.selectedWbs.has(item.wbs)) {
             allChecked = false;
@@ -1319,6 +1328,94 @@
         }
       }
       masterCb.checked = hasCheckable && allChecked;
+    }
+  };
+
+  /**
+   * Build inner HTML for a WBS row checkbox slot (Normal Checkbox OR Red X "ยกเว้นเกณฑ์")
+   */
+  function buildWbsCbSlotInnerHtml(wbsCodeRaw, isExempt, isChecked) {
+    const wbsAttr = escapeHtml(wbsCodeRaw);
+    const safeJsArg = escapeHtml(wbsCodeRaw).replace(/'/g, "\\'");
+    if (isExempt) {
+      return `<span class="wbs-cb-exempt-box" role="button" tabindex="0" title="ตั้งค่า 'ยกเว้นเกณฑ์' ชั่วคราว (ดับเบิลคลิกเพื่อยกเลิก กลับเป็นช่อง Checkbox ปกติ)">✕</span><span class="wbs-cb-exempt-tag">ยกเว้นเกณฑ์</span>`;
+    }
+    return `<input type="checkbox" class="wbs-sap-row-cb" style="accent-color: #0284C7 !important;" data-wbs="${wbsAttr}" ${isChecked ? 'checked' : ''} onchange="window.toggleWbsRowCheckbox('${safeJsArg}', this.checked)" title="${isChecked ? 'คลิกเพื่อยกเลิกการเลือกงานนี้ | ดับเบิลคลิกเพื่อตั้งเป็น ❌ ยกเว้นเกณฑ์' : 'คลิกเพื่อเลือกงานนี้ | ดับเบิลคลิกเพื่อตั้งเป็น ❌ ยกเว้นเกณฑ์'}">`;
+  }
+
+  /**
+   * Toggle "ยกเว้นเกณฑ์" Visual Marker on Double-Click (Temporary in-memory; resets on F5 refresh)
+   * แสดงสัญลักษณ์กากบาทสีแดง (✕) และป้าย "ยกเว้นเกณฑ์" บนขวาช่อง Checkbox (ยังไม่เปลี่ยนสูตรคำนวณ %)
+   */
+  window.toggleWbsRowExempt = function (wbs) {
+    if (!wbs) return;
+    if (!wbsState.exemptWbs) wbsState.exemptWbs = new Set();
+
+    const willExempt = !wbsState.exemptWbs.has(wbs);
+    let selectionChanged = false;
+    if (willExempt) {
+      wbsState.exemptWbs.add(wbs);
+      if (wbsState.selectedWbs && wbsState.selectedWbs.has(wbs)) {
+        wbsState.selectedWbs.delete(wbs);
+        selectionChanged = true;
+      }
+    } else {
+      wbsState.exemptWbs.delete(wbs);
+      if (wbsState.selectedWbs && wbsState.selectedWbs.has(wbs)) {
+        wbsState.selectedWbs.delete(wbs);
+        selectionChanged = true;
+      }
+    }
+
+    document.querySelectorAll(`.wbs-cb-slot[data-wbs="${CSS.escape(wbs)}"]`).forEach(slot => {
+      const tr = slot.closest('tr');
+      if (tr) {
+        tr.classList.toggle('wbs-row-exempt', willExempt);
+        if (willExempt) tr.classList.remove('wbs-row-checked');
+      }
+      slot.classList.toggle('is-exempt', willExempt);
+      slot.innerHTML = buildWbsCbSlotInnerHtml(wbs, willExempt, false);
+    });
+
+    const filtered = getFilteredWbsData(false, false);
+    const sapFiltered = getFilteredWbsData(false, true, true, true);
+    const globalState = window.state || {};
+    const globalFilters = globalState.filters || {};
+    const currentCrit = globalFilters.criteria || (document.getElementById('filterCriteria') ? document.getElementById('filterCriteria').value : 'ALL');
+    const excludedSap = getExcludedSapForCriteria(currentCrit);
+
+    if (selectionChanged) {
+      renderWbsSelectedSummaryCard(sapFiltered, currentCrit, excludedSap);
+      renderWbsTargetComparisonSection(sapFiltered, currentCrit, excludedSap);
+      renderWbsSapSummary(sapFiltered, wbsState.sapStatus);
+    }
+    updateWbsFloatingSelection();
+
+    const masterCb = document.getElementById('wbsMasterHeaderCb');
+    if (masterCb && filtered.length > 0) {
+      let hasCheckable = false;
+      let allChecked = true;
+      for (let i = 0; i < filtered.length; i++) {
+        const item = filtered[i];
+        const sap = item.statusSap || formatSapStatusShort(item.status);
+        if (!isWbsItemExcludedFromCheckbox(sap, currentCrit) && !(wbsState.exemptWbs && wbsState.exemptWbs.has(item.wbs))) {
+          hasCheckable = true;
+          if (!wbsState.selectedWbs.has(item.wbs)) {
+            allChecked = false;
+            break;
+          }
+        }
+      }
+      masterCb.checked = hasCheckable && allChecked;
+    }
+
+    if (window.showToast) {
+      window.showToast(
+        willExempt
+          ? `ตั้งค่า ❌ ยกเว้นเกณฑ์ (${wbs}) แล้ว — ดับเบิลคลิกซ้ำเพื่อยกเลิก`
+          : `ยกเลิก ❌ ยกเว้นเกณฑ์ (${wbs}) กลับเป็นช่อง Checkbox ปกติแล้ว`,
+        'info'
+      );
     }
   };
 
@@ -1335,7 +1432,7 @@
     if (isChecked) {
       filtered.forEach(i => {
         const sap = i.statusSap || formatSapStatusShort(i.status);
-        if (!isWbsItemExcludedFromCheckbox(sap, currentCrit)) {
+        if (!isWbsItemExcludedFromCheckbox(sap, currentCrit) && !(wbsState.exemptWbs && wbsState.exemptWbs.has(i.wbs))) {
           wbsState.selectedWbs.add(i.wbs);
         }
       });
@@ -1363,7 +1460,7 @@
     let count = 0;
     filtered.forEach(item => {
       const sap = item.statusSap || formatSapStatusShort(item.status);
-      if (!isWbsItemExcludedFromCheckbox(sap, currentCrit)) {
+      if (!isWbsItemExcludedFromCheckbox(sap, currentCrit) && !(wbsState.exemptWbs && wbsState.exemptWbs.has(item.wbs))) {
         wbsState.selectedWbs.add(item.wbs);
         count++;
       }
@@ -1939,8 +2036,9 @@
    * ล้างทั้งสถานะการ์ด กราฟแท่ง และรายการ Checkbox ที่เลือกทั้งหมดตามคำสั่งผู้ใช้งาน
    */
   window.clearAllWbsSelection = function () {
-    // 1. ล้างการเลือก Checkbox งาน WBS ทั้งหมด
+    // 1. ล้างการเลือก Checkbox งาน WBS และสถานะยกเว้นเกณฑ์ทั้งหมด
     wbsState.selectedWbs.clear();
+    if (wbsState.exemptWbs) wbsState.exemptWbs.clear();
 
     // 2. ล้างการเลือกสถานะการ์ด SAP และตัวกรองสถานะ SAP ในตารางทั้งหมด (คืนค่าเป็นการแสดงผลทุกสถานะ)
     if (wbsState.selectedSapStatuses) {
@@ -1978,10 +2076,12 @@
    */
   window.clearWbsCheckboxSelection = function () {
     const prevCount = wbsState.selectedWbs ? wbsState.selectedWbs.size : 0;
-    if (!wbsState.selectedWbs || wbsState.selectedWbs.size === 0) return;
+    const prevExemptCount = wbsState.exemptWbs ? wbsState.exemptWbs.size : 0;
+    if (prevCount === 0 && prevExemptCount === 0) return;
 
-    // 1. ล้างเฉพาะ Set ของ WBS ที่ถูก Checkbox
-    wbsState.selectedWbs.clear();
+    // 1. ล้าง Set ของ WBS ที่ถูก Checkbox และรายการยกเว้นเกณฑ์ (Double Click)
+    if (wbsState.selectedWbs) wbsState.selectedWbs.clear();
+    if (wbsState.exemptWbs) wbsState.exemptWbs.clear();
 
     // 2. ปลดเครื่องหมาย Master Checkbox ที่หัวตาราง
     const masterCb = document.getElementById('wbsMasterHeaderCb');
@@ -1997,7 +2097,10 @@
     updateWbsFloatingSelection();
 
     if (window.showToast) {
-      window.showToast(`ล้างรายการที่เลือกจาก Checkbox เรียบร้อยแล้ว (${prevCount.toLocaleString('th-TH')} งาน)`, 'info');
+      const parts = [];
+      if (prevCount > 0) parts.push(`เลือก ${prevCount.toLocaleString('th-TH')} งาน`);
+      if (prevExemptCount > 0) parts.push(`ยกเว้นเกณฑ์ ${prevExemptCount.toLocaleString('th-TH')} งาน`);
+      window.showToast(`ล้างรายการที่เลือกจาก Checkbox เรียบร้อยแล้ว (${parts.join(', ')})`, 'info');
     }
   };
 
@@ -2015,11 +2118,16 @@
   window.clearAllWbsTableSelections = function () {
     let clearedItems = [];
 
-    // 1. ล้าง Checkbox รายแถว
+    // 1. ล้าง Checkbox รายแถว และสถานะยกเว้นเกณฑ์ชั่วคราว
     const prevCbCount = wbsState.selectedWbs ? wbsState.selectedWbs.size : 0;
     if (wbsState.selectedWbs && wbsState.selectedWbs.size > 0) {
       wbsState.selectedWbs.clear();
       clearedItems.push(`ปลด Checkbox ${prevCbCount.toLocaleString('th-TH')} รายการ`);
+    }
+    const prevExCount = wbsState.exemptWbs ? wbsState.exemptWbs.size : 0;
+    if (wbsState.exemptWbs && wbsState.exemptWbs.size > 0) {
+      wbsState.exemptWbs.clear();
+      clearedItems.push(`ยกเลิกยกเว้นเกณฑ์ ${prevExCount.toLocaleString('th-TH')} รายการ`);
     }
 
     // 2. ปลด Master Checkbox หัวตาราง
@@ -2290,15 +2398,16 @@
       aucUnitEl.textContent = 'ลบ.';
     }
 
+    const exemptCnt = wbsState.exemptWbs ? wbsState.exemptWbs.size : 0;
     if (clearBtn) {
-      clearBtn.disabled = (count === 0);
+      clearBtn.disabled = (count === 0 && exemptCnt === 0);
     }
 
     const miniCountEl = document.getElementById('wbsFloatingMiniCount');
     if (miniCountEl) {
       if (count > 0) {
-        miniCountEl.textContent = count.toLocaleString('th-TH');
-        miniCountEl.style.display = 'inline-block';
+        miniCountEl.textContent = `✓ ${count.toLocaleString('th-TH')}`;
+        miniCountEl.style.display = 'inline-flex';
       } else {
         miniCountEl.textContent = '0';
         miniCountEl.style.display = 'none';
@@ -2306,14 +2415,14 @@
     }
 
     // อัปเดตตัวเลขจำนวนที่เลือกบนปุ่ม "ล้างตัวเลือกทั้งหมดในตารางนี้" (#btnClearWbsTableSelections)
-    // แสดงครบทั้ง 2 ปุ่มตัวกรองหัวตาราง (สถานะ SAP, แผนปิดงาน) และจำนวนที่ติ๊ก Checkbox
+    // แสดงครบทั้ง ปุ่มตัวกรองหัวตาราง (สถานะ SAP, แผนปิดงาน), จำนวนที่ติ๊ก Checkbox และรายการยกเว้นเกณฑ์
     const tableClearCountEl = document.getElementById('wbsClearTableSelCount');
     const tableClearBtn = document.getElementById('btnClearWbsTableSelections');
     const sapFilterList = wbsState.tableSapStatuses ? Array.from(wbsState.tableSapStatuses) : [];
     const planFilterList = wbsState.tablePlanCloseStatuses ? Array.from(wbsState.tablePlanCloseStatuses) : [];
     const sapFilterCnt = sapFilterList.length;
     const planFilterCnt = planFilterList.length;
-    const hasAnyTableSel = (count > 0 || sapFilterCnt > 0 || planFilterCnt > 0);
+    const hasAnyTableSel = (count > 0 || sapFilterCnt > 0 || planFilterCnt > 0 || exemptCnt > 0);
 
     if (tableClearCountEl) {
       if (!hasAnyTableSel) {
@@ -2321,7 +2430,10 @@
       } else {
         const badges = [];
         if (count > 0) {
-          badges.push(`<span class="wbs-clear-sel-count-badge is-cb">☑ ${count.toLocaleString('th-TH')}</span>`);
+          badges.push(`<span class="wbs-clear-sel-count-badge is-cb">✓ ${count.toLocaleString('th-TH')}</span>`);
+        }
+        if (exemptCnt > 0) {
+          badges.push(`<span class="wbs-clear-sel-count-badge is-exempt">✕ ${exemptCnt.toLocaleString('th-TH')}</span>`);
         }
         if (sapFilterCnt > 0) {
           badges.push(`<span class="wbs-clear-sel-count-badge is-sap">SAP ${sapFilterCnt}</span>`);
@@ -2335,6 +2447,7 @@
     if (tableClearBtn) {
       tableClearBtn.classList.toggle('has-selection', hasAnyTableSel);
       const tipParts = [`Checkbox: ${count.toLocaleString('th-TH')} งาน`];
+      if (exemptCnt > 0) tipParts.push(`ยกเว้นเกณฑ์: ${exemptCnt.toLocaleString('th-TH')} งาน`);
       if (sapFilterCnt > 0) tipParts.push(`สถานะ SAP (${sapFilterCnt}): ${sapFilterList.join(', ')}`);
       if (planFilterCnt > 0) {
         const planNames = planFilterList.map(p => p === 'EMPTY' ? 'ยังไม่ระบุงวดบัญชี' : p);
@@ -2832,7 +2945,7 @@
                   <span class="exec-summary-title">ภาพรวมมูลค่า & งาน AUC</span>
                 </div>
                 <div class="wbs-kpi-card-dates-stack" style="display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 5px; margin-left: auto; width: 100%; white-space: nowrap;">
-                  <span class="wbs-sap-date-plain-text" id="wbsKpiSapDateText" onclick="if(window.openDhModelModal)window.openDhModelModal('src_04')" title="ข้อมูลสถานะ SAP จากไฟล์ 04 ZBUDR064 แก้ไขล่าสุด: 15 ธ.ค. 2569 เวลา 08:37 น. (คลิกเพื่อดูผัง Model View)">สถานะ SAP Update 15/12/69 08:37 น.</span>
+                  <span class="wbs-sap-date-plain-text" id="wbsKpiSapDateText" onclick="if(window.openDhModelModal)window.openDhModelModal('src_04')" title="ข้อมูลสถานะ SAP จากไฟล์ 04 ZBUDR064 แก้ไขล่าสุด: 17 ธ.ค. 2569 เวลา 11:50 น. (คลิกเพื่อดูผัง Model View)">สถานะ SAP Update 17/12/69 11:50 น.</span>
                   <span class="wbs-kpi-date-sep" aria-hidden="true">|</span>
                   <span class="wbs-sap-date-plain-text" id="wbsKpiAucDateText" onclick="if(window.openDhModelModal)window.openDhModelModal('src_06')" title="ข้อมูลมูลค่า AUC จากไฟล์ 06 CN41 แก้ไขล่าสุด: 14 ธ.ค. 2569 เวลา 08:23 น. (คลิกเพื่อดูผัง Model View)">มูลค่า AUC Update 14/12/69 08:23 น.</span>
                 </div>
@@ -3069,7 +3182,7 @@
                     <div class="bar-header-left">
                       <span class="bar-tag tag-progress">⚡ กราฟล่าง (ยอดดำเนินการ)</span>
                       <span class="bar-month-pill">${selectedMonth.shortName} 69</span>
-                      <span class="bar-sap-date-plain" onclick="if(window.openDhModelModal)window.openDhModelModal('src_04')" style="cursor:pointer;" title="ข้อมูลสถานะ SAP จากไฟล์ 04 ZBUDR064 แก้ไขล่าสุด: 15 ธ.ค. 2569 เวลา 08:37 น. (คลิกเพื่อดูผัง Model View)">สถานะ SAP แก้ไขล่าสุด: 15 ธ.ค. 69</span>
+                      <span class="bar-sap-date-plain" onclick="if(window.openDhModelModal)window.openDhModelModal('src_04')" style="cursor:pointer;" title="ข้อมูลสถานะ SAP จากไฟล์ 04 ZBUDR064 แก้ไขล่าสุด: 17 ธ.ค. 2569 เวลา 11:50 น. (คลิกเพื่อดูผัง Model View)">สถานะ SAP แก้ไขล่าสุด: 17 ธ.ค. 69</span>
                     </div>
                     <div class="bar-header-right">
                       <!-- CLSD F4 / F2: ขนาดอักษรเท่ากับจำนวนเงิน -->
@@ -4344,7 +4457,7 @@
                 <span class="sort-indicator" style="font-size:0.75rem; margin-left:2px; color:var(--pea-gold-400);">${sortArrow}</span>
               </div>
             </div>
-            ${col.id === 'statusSap' ? `<div class="th-sub-date-text" style="font-size: 0.70rem; color: #CBD5E1; font-weight: 500; line-height: 1.2; margin: 1px 0 3px 0; text-align: center; white-space: nowrap;" title="วันที่แก้ไขล่าสุดของไฟล์ 04 ZBUDR064: 15 ธ.ค. 2569 เวลา 08:37 น.">แก้ไขล่าสุด: 15 ธ.ค. 69</div>` : ''}
+            ${col.id === 'statusSap' ? `<div class="th-sub-date-text" style="font-size: 0.70rem; color: #CBD5E1; font-weight: 500; line-height: 1.2; margin: 1px 0 3px 0; text-align: center; white-space: nowrap;" title="วันที่แก้ไขล่าสุดของไฟล์ 04 ZBUDR064: 17 ธ.ค. 2569 เวลา 11:50 น.">แก้ไขล่าสุด: 17 ธ.ค. 69</div>` : ''}
             ${col.id === 'cn41Cost05' ? `<div class="th-sub-date-text" style="font-size: 0.70rem; color: #CBD5E1; font-weight: 500; line-height: 1.2; margin: 1px 0 3px 0; text-align: center; white-space: nowrap;" title="วันที่แก้ไขล่าสุดของไฟล์ 05 CN41: 13 พ.ย. 2569">แก้ไขล่าสุด: 13 พ.ย. 69</div>` : ''}
             ${col.id === 'cn41ActualCost' ? `<div class="th-sub-date-text" style="font-size: 0.70rem; color: #CBD5E1; font-weight: 500; line-height: 1.2; margin: 1px 0 3px 0; text-align: center; white-space: nowrap;" title="วันที่แก้ไขล่าสุดของไฟล์ 06 CN41: 14 ธ.ค. 2569 เวลา 08:23 น.">แก้ไขล่าสุด: 14 ธ.ค. 69</div>` : ''}
             ${(col.id === 'planClose' || col.id === 'note') ? `<div class="th-sub-date-text wbs-th-sync-time" style="font-size: 0.70rem; color: #CBD5E1; font-weight: 500; line-height: 1.2; margin: 1px 0 3px 0; text-align: center; white-space: nowrap;" title="เวลาซิงค์ข้อมูลล่าสุดจาก Google Sheet: ${getGoogleSheetFullSyncTimeText()}">${getGoogleSheetSyncTimeText()}</div>` : ''}
@@ -4367,7 +4480,7 @@
 
       const checkable = currentData.filter(i => {
         const sap = i.statusSap || formatSapStatusShort(i.status);
-        return !isWbsItemExcludedFromCheckbox(sap, currentCrit);
+        return !isWbsItemExcludedFromCheckbox(sap, currentCrit) && !(wbsState.exemptWbs && wbsState.exemptWbs.has(i.wbs));
       });
       masterCb.checked = checkable.length > 0 && checkable.every(i => wbsState.selectedWbs.has(i.wbs));
     }
@@ -4697,8 +4810,9 @@
           const engName = item.engineer || '-';
           const engInitial = engName.replace(/^(นาย|นางสาว|นาง|ว่าที่\s*ร\.ต\.|ดร\.)\s*/, '').charAt(0) || 'ช';
 
-          const isRowChecked = wbsState.selectedWbs && wbsState.selectedWbs.has(item.wbs);
-          let rowHtml = `<tr class="${isRowChecked ? 'wbs-row-checked' : ''}" data-wbs="${safeWbsAttr}">`;
+          const isExemptRow = wbsState.exemptWbs && wbsState.exemptWbs.has(item.wbs);
+          const isRowChecked = !isExemptRow && wbsState.selectedWbs && wbsState.selectedWbs.has(item.wbs);
+          let rowHtml = `<tr class="${isRowChecked ? 'wbs-row-checked' : ''}${isExemptRow ? ' wbs-row-exempt' : ''}" data-wbs="${safeWbsAttr}">`;
         activeCols.forEach(col => {
           switch (col.id) {
             case 'id':
@@ -4735,12 +4849,15 @@
               const sapVal = item.statusSap || formatSapStatusShort(item.status);
               const badgeClass = getSapBadgeClass(sapVal);
               const isExcluded = isWbsItemExcludedFromCheckbox(sapVal, currentCrit);
-              const isChecked = !isExcluded && wbsState.selectedWbs && wbsState.selectedWbs.has(item.wbs);
+              const isExempt = !isExcluded && wbsState.exemptWbs && wbsState.exemptWbs.has(item.wbs);
+              const isChecked = !isExcluded && !isExempt && wbsState.selectedWbs && wbsState.selectedWbs.has(item.wbs);
               rowHtml += `<td style="text-align: center;">
                 <div class="wbs-sap-cell-wrap">
                   <span class="badge-sap-short ${badgeClass}" title="สถานะ SAP เต็ม: ${escapeHtml(item.status || sapVal)}${isExcluded ? ` (ยกเว้นสถานะ ${escapeHtml(sapVal)} - ไม่แสดง Checkbox)` : ''}">${escapeHtml(sapVal || '-')}</span>
                   ${!isExcluded ? `
-                    <input type="checkbox" class="wbs-sap-row-cb" style="accent-color: #0284C7 !important;" data-wbs="${escapeHtml(item.wbs)}" ${isChecked ? 'checked' : ''} onchange="window.toggleWbsRowCheckbox('${escapeHtml(item.wbs)}', this.checked)" title="${isChecked ? 'คลิกเพื่อยกเลิกการเลือกงานนี้' : 'คลิกเพื่อเลือกงานนี้'}">
+                    <span class="wbs-cb-slot${isExempt ? ' is-exempt' : ''}" data-wbs="${escapeHtml(item.wbs)}" ondblclick="event.stopPropagation(); window.toggleWbsRowExempt('${safeWbsAttr}')">
+                      ${buildWbsCbSlotInnerHtml(item.wbs, isExempt, isChecked)}
+                    </span>
                   ` : ''}
                 </div>
               </td>`;
@@ -7782,6 +7899,7 @@
       if (wbsState.tableSapStatuses) wbsState.tableSapStatuses.clear();
       if (wbsState.tablePlanCloseStatuses) wbsState.tablePlanCloseStatuses.clear();
       if (wbsState.selectedWbs) wbsState.selectedWbs.clear();
+      if (wbsState.exemptWbs) wbsState.exemptWbs.clear();
       wbsState.selectionCriteriaKey = '';
       wbsState.lastFilterSignature = '';
       wbsState.page = 1;
