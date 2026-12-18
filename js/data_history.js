@@ -508,7 +508,7 @@
       role: 'ตรรกะคำนวณตัวกรอง, ค้นหาสถานะ SAP, กราฟ Combo แท่ง+เส้นมูลค่า AUC รวม+เส้นค่าเฉลี่ย มูลค่า/งาน (ล็อคด้วย Admin PIN), ดับเบิลคลิกป้าย ❌ ยกเว้นเกณฑ์ และจัดกลุ่มสรุปผล',
       recordsCount: '8,813 บรรทัดคำสั่ง',
       fileSize: '423.8 KB',
-      updatedAt: '18 ธ.ค. 2569, 10:02 น.',
+      updatedAt: '18 ธ.ค. 2569, 10:18 น.',
       status: 'อัปเดตล่าสุดวันนี้',
       variable: 'window.renderWbsTab, window.toggleWbsRowExempt, window.toggleWbsAucLine'
     },
@@ -618,6 +618,22 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_exempt_formula_ratio_display',
+      timestamp: '2026-12-18 10:18:00',
+      timestampTh: '18 ธ.ค. 2569, 10:18 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับการแสดงผลสูตรยกเว้นเกณฑ์เป็น ตัวตั้ง ÷ ตัวหาร',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับรูปแบบแถว "ยกเว้นเกณฑ์" ในกล่องสูตรคำนวณ (การ์ดที่ 3-4) ให้แสดงแบบ ตัวตั้ง ÷ ตัวหาร เหมือนแถว %+SAP',
+      targetSubject: 'กล่องสูตรคำนวณ % ปิดงานมูลค่า AUC (#wbsKpiValFormulaBox) และ % ปิดจำนวนงาน (#wbsKpiJobFormulaBox)',
+      storageFile: 'js/wbs.js, index.html, js/data_history.js',
+      changeSummary: 'เปลี่ยนข้อความกลางในแถว "ยกเว้นเกณฑ์" จาก "(-ยอด (เหลือ ตัวหาร))" เป็น "-ยอด ÷ ตัวหาร (หักยกเว้น)" (เช่น -1.16 ÷ 2,341.30 ลบ. และ -3 ÷ 10,184 งาน) โดยคงค่าผลต่าง % ที่เพิ่มขึ้นทางขวา (= +0.04% / +0.03%) ตามที่ผู้ใช้งานเลือก',
+      details: '• js/wbs.js: ปรับ exemptValRowHtml และ exemptJobRowHtml ให้แสดงในรูปแบบ "-ยอดยกเว้น ÷ ตัวหารสุทธิ ลบ./งาน (หักยกเว้น)" จัดคอลัมน์ตรงกับ %เดิม / %+SAP / %ใหม่\n• index.html: อัปเดต Cache Buster ของ js/wbs.js และ js/data_history.js เป็น ?v=20261218_1018',
+      sourceFile: 'คำสั่งผู้ใช้งาน (แก้ไขแสดง ตัวตั้ง/ตัวหาร แทน ได้ไหม -> เลือกรูปแบบ -ยอดยกเว้น ÷ ตัวหาร คงค่า % ที่เพิ่มขึ้น)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
     {
       id: 'log_000_update_f04_dec18_1002',
       timestamp: '2026-12-18 10:02:00',

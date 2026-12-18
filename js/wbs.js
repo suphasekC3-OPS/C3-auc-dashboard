@@ -3858,7 +3858,7 @@
       const exemptValRowHtml = exemptCount > 0 ? `
         <div class="formula-grid-row is-exempt" title="หักยกเว้นเกณฑ์ ${fmtInt(exemptCount)} งาน (${fmtBaht(exemptAuc)} บาท) จาก ${fmtBaht(rawNetTotalVal)} บาท คงเหลือตัวหาร ${fmtBaht(netTotalVal)} บาท (ผลทำให้ % เพิ่มขึ้น +${exemptBoostPctVal.toFixed(2)}%)">
           <span class="formula-tag tag-exempt">ยกเว้นเกณฑ์</span>
-          <span class="formula-expr">-${fmtMb(exemptAuc)} (เหลือ ${fmtMb(netTotalVal)} ลบ.)</span>
+          <span class="formula-expr">-${fmtMb(exemptAuc)} ÷ ${fmtMb(netTotalVal)} ลบ. <span class="formula-denom-tag is-upd">${updValTag}</span></span>
           <span class="formula-res res-exempt">= +${exemptBoostPctVal.toFixed(2)}%</span>
         </div>` : '';
 
@@ -3905,7 +3905,7 @@
       const exemptJobRowHtml = exemptCount > 0 ? `
         <div class="formula-grid-row is-exempt" title="หักยกเว้นเกณฑ์ ${fmtInt(exemptCount)} งาน จาก ${fmtInt(rawNetTotalJobs)} งาน คงเหลือตัวหาร ${fmtInt(netTotalJobs)} งาน (ผลทำให้ % เพิ่มขึ้น +${exemptBoostPctJobs.toFixed(2)}%)">
           <span class="formula-tag tag-exempt">ยกเว้นเกณฑ์</span>
-          <span class="formula-expr">-${fmtInt(exemptCount)} (เหลือ ${fmtInt(netTotalJobs)} งาน)</span>
+          <span class="formula-expr">-${fmtInt(exemptCount)} ÷ ${fmtInt(netTotalJobs)} งาน <span class="formula-denom-tag ${denomClass}">${updJobTag}</span></span>
           <span class="formula-res res-exempt">= +${exemptBoostPctJobs.toFixed(2)}%</span>
         </div>` : '';
 
