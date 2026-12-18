@@ -812,8 +812,8 @@
       <span class="wbs-pill pill-file pill-file-03" onclick="if(window.openDhModelModal)window.openDhModelModal('src_03')" title="วันที่/เวลา แก้ไขไฟล์: 25 พ.ย. 2569, 09:25 น. (ไฟล์ 03 WBSงานคงเหลือเดือนล่าสุด.xlsx)">
         📋 <strong>03 WBSงานคงเหลือเดือนล่าสุด.xlsx:</strong> 25 พ.ย. 2569, 09:25 น.
       </span>
-      <span class="wbs-pill pill-file pill-file-04" onclick="if(window.openDhModelModal)window.openDhModelModal('src_04')" title="วันที่/เวลา แก้ไขไฟล์: 17 ธ.ค. 2569, 11:50 น. (ไฟล์ 04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx)">
-        ⚡ <strong>04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx:</strong> 17 ธ.ค. 2569, 11:50 น.
+      <span class="wbs-pill pill-file pill-file-04" onclick="if(window.openDhModelModal)window.openDhModelModal('src_04')" title="วันที่/เวลา แก้ไขไฟล์: 18 ธ.ค. 2569, 09:43 น. (ไฟล์ 04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx)">
+        ⚡ <strong>04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx:</strong> 18 ธ.ค. 2569, 09:43 น.
       </span>
       <span class="wbs-pill pill-file pill-file-05" onclick="if(window.openDhModelModal)window.openDhModelModal('src_06')" title="วันที่/เวลา แก้ไขไฟล์: 14 ธ.ค. 2569, 08:23 น. (ไฟล์ 06 WBS CN41 มูลค่า AUC วันดึงข้อมูลล่าสุด.xlsx)">
         📑 <strong>06 WBS CN41 มูลค่า AUC วันดึงข้อมูลล่าสุด:</strong> 14 ธ.ค. 2569, 08:23 น.
@@ -1388,6 +1388,8 @@
       renderWbsSelectedSummaryCard(sapFiltered, currentCrit, excludedSap);
       renderWbsTargetComparisonSection(sapFiltered, currentCrit, excludedSap);
       renderWbsSapSummary(sapFiltered, wbsState.sapStatus);
+    } else if (typeof window.syncWbsSideKpiCard === 'function') {
+      window.syncWbsSideKpiCard();
     }
     updateWbsFloatingSelection();
 
@@ -2945,7 +2947,7 @@
                   <span class="exec-summary-title">ภาพรวมมูลค่า & งาน AUC</span>
                 </div>
                 <div class="wbs-kpi-card-dates-stack" style="display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 5px; margin-left: auto; width: 100%; white-space: nowrap;">
-                  <span class="wbs-sap-date-plain-text" id="wbsKpiSapDateText" onclick="if(window.openDhModelModal)window.openDhModelModal('src_04')" title="ข้อมูลสถานะ SAP จากไฟล์ 04 ZBUDR064 แก้ไขล่าสุด: 17 ธ.ค. 2569 เวลา 11:50 น. (คลิกเพื่อดูผัง Model View)">สถานะ SAP Update 17/12/69 11:50 น.</span>
+                  <span class="wbs-sap-date-plain-text" id="wbsKpiSapDateText" onclick="if(window.openDhModelModal)window.openDhModelModal('src_04')" title="ข้อมูลสถานะ SAP จากไฟล์ 04 ZBUDR064 แก้ไขล่าสุด: 18 ธ.ค. 2569 เวลา 09:43 น. (คลิกเพื่อดูผัง Model View)">สถานะ SAP Update 18/12/69 09:43 น.</span>
                   <span class="wbs-kpi-date-sep" aria-hidden="true">|</span>
                   <span class="wbs-sap-date-plain-text" id="wbsKpiAucDateText" onclick="if(window.openDhModelModal)window.openDhModelModal('src_06')" title="ข้อมูลมูลค่า AUC จากไฟล์ 06 CN41 แก้ไขล่าสุด: 14 ธ.ค. 2569 เวลา 08:23 น. (คลิกเพื่อดูผัง Model View)">มูลค่า AUC Update 14/12/69 08:23 น.</span>
                 </div>
@@ -2970,14 +2972,19 @@
                 </div>
                 <span class="wbs-val-mb-pill" id="wbsKpiTotalValMb">(0.00 ลบ.)</span>
               </div>
-              <!-- แท่งกราฟภาพรวม (ส่วนเพิ่ม/ลด สีต่างออกไป) -->
-              <div class="wbs-segment-track" id="wbsTotalSegmentTrack" title="แท่งกราฟภาพรวมมูลค่า (แสดงส่วนเพิ่ม/ลดด้วยสีต่างออกไป)">
+              <!-- แท่งกราฟภาพรวม (ส่วนเพิ่ม/ลด และส่วนยกเว้นเกณฑ์สีแดง) -->
+              <div class="wbs-segment-track" id="wbsTotalSegmentTrack" title="แท่งกราฟภาพรวมมูลค่า (แสดงส่วนเพิ่ม/ลดและส่วนยกเว้นเกณฑ์)">
                 <div class="wbs-seg-bar wbs-seg-base-total" id="wbsTotalSegBase" style="width: 96%;" title="มูลค่าเดิมก่อนปรับปรุง"></div>
                 <div class="wbs-seg-bar wbs-seg-inc-total" id="wbsTotalSegInc" style="width: 4%;" title="ส่วนเพิ่ม/ลด"></div>
+                <div class="wbs-seg-bar wbs-seg-exempt-total" id="wbsTotalSegExempt" style="width: 0%; display: none;" title="ส่วนที่ยกเว้นเกณฑ์"></div>
               </div>
               <div class="wbs-box-sub">
                 <span id="wbsKpiTotalBaseSubText" style="color: #FFFFFF; font-weight: 700;">เดิม 0.00 ลบ.</span>
                 <span id="wbsKpiTotalIncSubText" style="color: #F59E0B; font-weight: 700;">ส่วนต่าง: 0.00 ลบ.</span>
+              </div>
+              <div class="wbs-box-sub-row row-exempt-summary" id="wbsKpiTotalExemptRow" style="display: none;">
+                <span id="wbsKpiTotalExemptDetail">✕ - ยกเว้นเกณฑ์: -0.00 ลบ.</span>
+                <span id="wbsKpiTotalExemptJobs">(-0 งาน)</span>
               </div>
             </div>
 
@@ -3047,9 +3054,9 @@
                     </div>
                   </div>
                 </div>
-                <div class="exec-progress-val-row" style="display: flex; justify-content: space-between; align-items: baseline;">
+                <div class="exec-progress-val-row" style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px 10px; flex-wrap: wrap;">
                   <span class="wbs-pct-breakdown-tag" id="wbsKpiPctValSubText"></span>
-                  <span class="exec-progress-big-val text-gold" id="wbsKpiPctVal">0.00%</span>
+                  <span class="exec-progress-big-val text-gold" id="wbsKpiPctVal" style="margin-left: auto;">0.00%</span>
                 </div>
                 <div class="progress-track track-gold-pattern">
                   <div class="progress-fill-composite" id="wbsBarMainComposite" style="width: 0%;">
@@ -3080,9 +3087,9 @@
                     <span>% ปิดจำนวนงาน</span>
                   </div>
                 </div>
-                <div class="exec-progress-val-row" style="display: flex; justify-content: space-between; align-items: baseline;">
+                <div class="exec-progress-val-row" style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px 10px; flex-wrap: wrap;">
                   <span class="wbs-pct-breakdown-tag" id="wbsKpiJobPctSubText"></span>
-                  <span class="exec-progress-big-val text-gold" id="wbsKpiJobPctClosed">0.00%</span>
+                  <span class="exec-progress-big-val text-gold" id="wbsKpiJobPctClosed" style="margin-left: auto;">0.00%</span>
                 </div>
                 <div class="progress-track track-gold-pattern">
                   <div class="progress-fill-composite" id="wbsBarJobComposite" style="width: 0%;">
@@ -3182,7 +3189,7 @@
                     <div class="bar-header-left">
                       <span class="bar-tag tag-progress">⚡ กราฟล่าง (ยอดดำเนินการ)</span>
                       <span class="bar-month-pill">${selectedMonth.shortName} 69</span>
-                      <span class="bar-sap-date-plain" onclick="if(window.openDhModelModal)window.openDhModelModal('src_04')" style="cursor:pointer;" title="ข้อมูลสถานะ SAP จากไฟล์ 04 ZBUDR064 แก้ไขล่าสุด: 17 ธ.ค. 2569 เวลา 11:50 น. (คลิกเพื่อดูผัง Model View)">สถานะ SAP แก้ไขล่าสุด: 17 ธ.ค. 69</span>
+                      <span class="bar-sap-date-plain" onclick="if(window.openDhModelModal)window.openDhModelModal('src_04')" style="cursor:pointer;" title="ข้อมูลสถานะ SAP จากไฟล์ 04 ZBUDR064 แก้ไขล่าสุด: 18 ธ.ค. 2569 เวลา 09:43 น. (คลิกเพื่อดูผัง Model View)">สถานะ SAP แก้ไขล่าสุด: 18 ธ.ค. 69</span>
                     </div>
                     <div class="bar-header-right">
                       <!-- CLSD F4 / F2: ขนาดอักษรเท่ากับจำนวนเงิน -->
@@ -3406,12 +3413,23 @@
     const isCrit4 = (cStr.includes('ข้อ 4') || cStr.includes('ข้อ4') || cStr.includes('C02.2') || cStr === 'C04');
     const sapTargetStatus = isCrit4 ? 'CLSD F2' : 'CLSD F4';
 
+    const hasExemptSet = (typeof wbsState !== 'undefined' && wbsState.exemptWbs && wbsState.exemptWbs.size > 0);
+    let exemptCount = 0;
+    let exemptAuc = 0;
+
     filteredItems.forEach(i => {
       const inc = Number(i.cn41CostInc);
       if (!isNaN(inc)) totalCostInc += inc;
 
-      const sap = (i.statusSap || (typeof formatSapStatusShort === 'function' ? formatSapStatusShort(i.status) : '') || '').toUpperCase().trim();
       const auc = Number(i.cn41ActualCost) || 0;
+      const isExempt = hasExemptSet && wbsState.exemptWbs.has(i.wbs);
+      if (isExempt) {
+        exemptCount++;
+        exemptAuc += auc;
+        return;
+      }
+
+      const sap = (i.statusSap || (typeof formatSapStatusShort === 'function' ? formatSapStatusShort(i.status) : '') || '').toUpperCase().trim();
       if (isCrit4) {
         if (sap === 'CLSD F2' || sap.includes('F2') || sap.includes('CLSD 2')) {
           clsdSapCount++;
@@ -3430,6 +3448,7 @@
     let selectedCheckboxAuc = 0;
     if (typeof wbsState !== 'undefined' && wbsState.selectedWbs && wbsState.selectedWbs.size > 0) {
       filteredItems.forEach(i => {
+        if (hasExemptSet && wbsState.exemptWbs.has(i.wbs)) return;
         if (wbsState.selectedWbs.has(i.wbs)) {
           selectedCheckboxCount++;
           selectedCheckboxAuc += (Number(i.cn41ActualCost) || 0);
@@ -3437,10 +3456,12 @@
       });
     }
 
-    // 5. นำมารวมกันตามคำสั่งผู้ใช้งาน (การ์ดใหม่):
-    // วงกลม 1: ภาพรวมมูลค่า + มูลค่าที่เพิ่มขึ้น/ลดลง
-    const netTotalVal = baseTotalVal + totalCostInc;
-    const netTotalJobs = baseTotalJobs || filteredItems.length;
+    // 5. นำมารวมกันตามคำสั่งผู้ใช้งาน (การ์ดใหม่ + หักยกเว้นเกณฑ์):
+    // วงกลม 1: ภาพรวมมูลค่า + มูลค่าที่เพิ่มขึ้น/ลดลง - มูลค่ายกเว้นเกณฑ์
+    const rawNetTotalVal = baseTotalVal + totalCostInc;
+    const rawNetTotalJobs = baseTotalJobs || filteredItems.length;
+    const netTotalVal = Math.max(0, rawNetTotalVal - exemptAuc);
+    const netTotalJobs = Math.max(0, rawNetTotalJobs - exemptCount);
 
     // วงกลม 2: ปิดงานแล้ว + SAP CLSD + ส่วนที่เลือก (Checkbox)
     const netClosedVal = baseClosedVal + clsdSapAuc + selectedCheckboxAuc;
@@ -3458,31 +3479,50 @@
     const selectedIncPctVal = netTotalVal > 0 ? (selectedCheckboxAuc / netTotalVal) * 100 : 0;
     const selectedIncPctJobs = netTotalJobs > 0 ? (selectedCheckboxCount / netTotalJobs) * 100 : 0;
 
-    // เปอร์เซ็นต์ความสำเร็จสุทธิใหม่ (Net Percentage)
+    // เปอร์เซ็นต์ความสำเร็จสุทธิใหม่ (Net Percentage) และส่วนเพิ่มจากยกเว้นเกณฑ์
+    const rawPctVal = rawNetTotalVal > 0 ? (netClosedVal / rawNetTotalVal) * 100 : 0;
+    const rawPctJobs = rawNetTotalJobs > 0 ? (netClosedJobs / rawNetTotalJobs) * 100 : 0;
     const netPctVal = netTotalVal > 0 ? (netClosedVal / netTotalVal) * 100 : 0;
     const netPctJobs = netTotalJobs > 0 ? (netClosedJobs / netTotalJobs) * 100 : 0;
+    const exemptBoostPctVal = Math.max(0, netPctVal - rawPctVal);
+    const exemptBoostPctJobs = Math.max(0, netPctJobs - rawPctJobs);
 
     // 6. แสดงผลในการ์ดใหม่ (#wbsExecutiveDonutKpiCard)
-    // 6.1 ส่วนภาพรวมมูลค่า (ทำแบบแท่งกราฟ มีอักษร มูลค่า / งาน และส่วนเพิ่ม/ลด สีต่างออกไป)
+    // 6.1 ส่วนภาพรวมมูลค่า (ทำแบบแท่งกราฟ มีอักษร มูลค่า / งาน, ส่วนเพิ่ม/ลด และแถบสรุป - ยกเว้นเกณฑ์ สีแดง)
     const wbsTotalVal = document.getElementById('wbsKpiTotalVal');
     const wbsTotalValMb = document.getElementById('wbsKpiTotalValMb');
-    const wbsTotalJobs = document.getElementById('wbsKpiTotalJobsSub');
+    const wbsTotalJobsBadge = document.getElementById('wbsKpiTotalJobsSubBadge');
     const totalBaseSub = document.getElementById('wbsKpiTotalBaseSubText');
     const totalIncSub = document.getElementById('wbsKpiTotalIncSubText');
     const totalSegBase = document.getElementById('wbsTotalSegBase');
     const totalSegInc = document.getElementById('wbsTotalSegInc');
+    const totalSegExempt = document.getElementById('wbsTotalSegExempt');
+    const totalExemptRow = document.getElementById('wbsKpiTotalExemptRow');
+    const totalExemptDetail = document.getElementById('wbsKpiTotalExemptDetail');
+    const totalExemptJobs = document.getElementById('wbsKpiTotalExemptJobs');
 
     const s = totalCostInc > 0 ? '+' : '';
     const incColor = totalCostInc > 0 ? '#10B981' : (totalCostInc < 0 ? '#F59E0B' : '#94A3B8');
+    const fmtMb = (v) => (v / 1e6).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtBaht = (v) => Number(v || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtInt = (v) => Number(v || 0).toLocaleString('th-TH');
 
     if (wbsTotalVal) {
       wbsTotalVal.textContent = `${netTotalVal.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ฿`;
     }
     if (wbsTotalValMb) {
-      wbsTotalValMb.textContent = `(${(netTotalVal / 1e6).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ลบ.)`;
+      if (exemptAuc > 0) {
+        wbsTotalValMb.innerHTML = `<span>(${(netTotalVal / 1e6).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ลบ.)</span> <span class="val-exempt-pill" style="color:#F87171; font-weight:800; font-size:0.72rem; padding:1px 4px; background:rgba(239,68,68,0.18); border-radius:4px;">(-${(exemptAuc / 1e6).toFixed(2)})</span>`;
+      } else {
+        wbsTotalValMb.textContent = `(${(netTotalVal / 1e6).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ลบ.)`;
+      }
     }
-    if (wbsTotalJobs) {
-      wbsTotalJobs.textContent = netTotalJobs.toLocaleString('th-TH');
+    if (wbsTotalJobsBadge) {
+      if (exemptCount > 0) {
+        wbsTotalJobsBadge.innerHTML = `<span>งาน: <strong id="wbsKpiTotalJobsSub">${netTotalJobs.toLocaleString('th-TH')}</strong> <span class="badge-exempt-pill" style="color:#F87171; font-weight:800; font-size:0.72rem; padding:1px 4px; background:rgba(239,68,68,0.18); border-radius:4px;">(-${exemptCount.toLocaleString('th-TH')})</span></span>`;
+      } else {
+        wbsTotalJobsBadge.innerHTML = `<span>งาน: <strong id="wbsKpiTotalJobsSub">${netTotalJobs.toLocaleString('th-TH')}</strong> งาน</span>`;
+      }
     }
     if (totalBaseSub) {
       totalBaseSub.textContent = `เดิม ${(baseTotalVal / 1e6).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ลบ.`;
@@ -3495,12 +3535,38 @@
       totalIncSub.title = `ส่วนต่างจริง: ${s}${totalCostInc.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ฿`;
     }
     if (totalSegBase && totalSegInc) {
-      totalSegBase.style.width = 'calc(100% - 24px)';
+      const hasExSeg = (exemptAuc > 0 && rawNetTotalVal > 0);
+      const exWidthPx = hasExSeg ? Math.min(48, Math.max(16, Math.round((exemptAuc / rawNetTotalVal) * 260))) : 0;
+      totalSegBase.style.width = hasExSeg ? `calc(100% - ${24 + exWidthPx}px)` : 'calc(100% - 24px)';
       totalSegInc.style.width = '24px';
       totalSegInc.style.background = totalCostInc < 0
         ? 'linear-gradient(90deg, #F59E0B, #EF4444)'
         : 'linear-gradient(90deg, #10B981, #00FF88)';
       totalSegInc.title = `ส่วนเพิ่ม/ลด: ${s}${(totalCostInc / 1e6).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ลบ. (${s}${totalCostInc.toLocaleString('th-TH', { minimumFractionDigits: 2 })} ฿)`;
+      if (totalSegExempt) {
+        if (hasExSeg || exemptCount > 0) {
+          totalSegExempt.style.display = 'block';
+          totalSegExempt.style.width = `${Math.max(14, exWidthPx)}px`;
+          totalSegExempt.title = `ยกเว้นเกณฑ์: -${(exemptAuc / 1e6).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ลบ. (-${exemptCount.toLocaleString('th-TH')} งาน)`;
+        } else {
+          totalSegExempt.style.display = 'none';
+          totalSegExempt.style.width = '0%';
+        }
+      }
+    }
+    if (totalExemptRow) {
+      if (exemptCount > 0) {
+        totalExemptRow.style.display = 'flex';
+        if (totalExemptDetail) {
+          totalExemptDetail.innerHTML = `✕ - ยกเว้นเกณฑ์: <strong>-${(exemptAuc / 1e6).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ลบ.</strong>`;
+          totalExemptDetail.title = `หักออก ${exemptAuc.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} บาท (${exemptCount.toLocaleString('th-TH')} งาน)`;
+        }
+        if (totalExemptJobs) {
+          totalExemptJobs.textContent = `(-${exemptCount.toLocaleString('th-TH')} งาน)`;
+        }
+      } else {
+        totalExemptRow.style.display = 'none';
+      }
     }
 
     // 6.2 ส่วนมูลค่าปิดงาน (แสดง ส่วนที่เลือก เป็นสีฟ้า ทั้งมูลค่าและจำนวนงาน ตามคำสั่งผู้ใช้งาน)
@@ -3626,6 +3692,9 @@
       if (selectedCheckboxAuc > 0) {
         subHtml += ` | <span style="color:#00E5FF; font-weight:800; text-shadow:0 0 8px rgba(0,229,255,0.7);">+ที่เลือก ${selectedIncPctVal.toFixed(2)}%</span>`;
       }
+      if (exemptCount > 0) {
+        subHtml += ` | <span style="color:#F87171; font-weight:800;">-ยกเว้น ${fmtMb(exemptAuc)} ลบ. (+${exemptBoostPctVal.toFixed(2)}%)</span>`;
+      }
       wbsPctValSubText.innerHTML = subHtml;
       wbsPctValSubText.style.color = '#FFFFFF';
       wbsPctValSubText.style.fontWeight = '700';
@@ -3683,6 +3752,9 @@
       }
       if (selectedCheckboxCount > 0) {
         subHtml += ` | <span style="color:#00E5FF; font-weight:800; text-shadow:0 0 8px rgba(0,229,255,0.7);">+ที่เลือก ${selectedIncPctJobs.toFixed(2)}%</span>`;
+      }
+      if (exemptCount > 0) {
+        subHtml += ` | <span style="color:#F87171; font-weight:800;">-ยกเว้น ${exemptCount.toLocaleString('th-TH')} งาน (+${exemptBoostPctJobs.toFixed(2)}%)</span>`;
       }
       wbsJobPctSubText.innerHTML = subHtml;
       wbsJobPctSubText.style.color = '#FFFFFF';
@@ -3765,9 +3837,6 @@
     // 6.5 อัปเดตกล่องแสดงวิธีคำนวณ % ปิดงานมูลค่า AUC และ % ปิดจำนวนงาน (สูตร 3 รายการ: %เดิม, %+SAP, %ใหม่ เปิด-ปิดได้ด้วยปุ่ม #btnToggleWbsKpiFormula)
     const valFormulaBox = document.getElementById('wbsKpiValFormulaBox');
     const jobFormulaBox = document.getElementById('wbsKpiJobFormulaBox');
-    const fmtMb = (v) => (v / 1e6).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const fmtBaht = (v) => Number(v || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const fmtInt = (v) => Number(v || 0).toLocaleString('th-TH');
     const showFormulaNow = (() => {
       try { return localStorage.getItem('AUC_WBS_KPI_SHOW_FORMULA_V1') === '1'; } catch (_) { return false; }
     })();
@@ -3777,13 +3846,20 @@
       const sapPlusPct = sapIncPctVal > 0 ? `+${sapIncPctVal.toFixed(2)}%` : `${sapIncPctVal.toFixed(2)}%`;
       const selPlusAmt = selectedCheckboxAuc > 0 ? `+${fmtMb(selectedCheckboxAuc)}` : fmtMb(selectedCheckboxAuc);
       const selPlusPct = selectedIncPctVal > 0 ? `+${selectedIncPctVal.toFixed(2)}%` : `${selectedIncPctVal.toFixed(2)}%`;
-      const updValTag = Math.abs(netTotalVal - baseTotalVal) >= 0.01 ? '(update)' : '(รวมเดิม)';
+      const updValTag = exemptCount > 0 ? '(หักยกเว้น)' : (Math.abs(netTotalVal - baseTotalVal) >= 0.01 ? '(update)' : '(รวมเดิม)');
 
       const selRowHtml = selectedCheckboxCount > 0 ? `
         <div class="formula-grid-row is-sel" title="ส่วนที่เลือก (Checkbox): ${fmtBaht(selectedCheckboxAuc)} ÷ ${fmtBaht(netTotalVal)} บาท = ${selPlusPct}">
           <span class="formula-tag tag-sel">%+ที่เลือก</span>
           <span class="formula-expr">${selPlusAmt} ÷ ${fmtMb(netTotalVal)} ลบ. <span class="formula-denom-tag is-upd">${updValTag}</span></span>
           <span class="formula-res res-sel">= ${selPlusPct}</span>
+        </div>` : '';
+
+      const exemptValRowHtml = exemptCount > 0 ? `
+        <div class="formula-grid-row is-exempt" title="หักยกเว้นเกณฑ์ ${fmtInt(exemptCount)} งาน (${fmtBaht(exemptAuc)} บาท) จาก ${fmtBaht(rawNetTotalVal)} บาท คงเหลือตัวหาร ${fmtBaht(netTotalVal)} บาท (ผลทำให้ % เพิ่มขึ้น +${exemptBoostPctVal.toFixed(2)}%)">
+          <span class="formula-tag tag-exempt">ยกเว้นเกณฑ์</span>
+          <span class="formula-expr">-${fmtMb(exemptAuc)} (เหลือ ${fmtMb(netTotalVal)} ลบ.)</span>
+          <span class="formula-res res-exempt">= +${exemptBoostPctVal.toFixed(2)}%</span>
         </div>` : '';
 
       valFormulaBox.innerHTML = `
@@ -3799,6 +3875,7 @@
             <span class="formula-res res-sap">= ${sapPlusPct}</span>
           </div>
           ${selRowHtml}
+          ${exemptValRowHtml}
           <div class="formula-grid-row is-new" title="สุทธิใหม่: ${fmtBaht(netClosedVal)} ÷ ${fmtBaht(netTotalVal)} บาท = ${netPctVal.toFixed(2)}%">
             <span class="formula-tag tag-new">%ใหม่</span>
             <span class="formula-expr">${fmtMb(netClosedVal)} ÷ ${fmtMb(netTotalVal)} ลบ. <span class="formula-denom-tag is-upd">${updValTag}</span></span>
@@ -3814,14 +3891,22 @@
       const sapPlusJobPct = sapIncPctJobs > 0 ? `+${sapIncPctJobs.toFixed(2)}%` : `${sapIncPctJobs.toFixed(2)}%`;
       const selPlusJobs = selectedCheckboxCount > 0 ? `+${fmtInt(selectedCheckboxCount)}` : fmtInt(selectedCheckboxCount);
       const selPlusJobPct = selectedIncPctJobs > 0 ? `+${selectedIncPctJobs.toFixed(2)}%` : `${selectedIncPctJobs.toFixed(2)}%`;
-      const jobBaseCount = baseTotalJobs || netTotalJobs;
-      const updJobTag = netTotalJobs !== jobBaseCount ? '(update)' : '(รวมเดิม)';
+      const jobBaseCount = baseTotalJobs || rawNetTotalJobs;
+      const updJobTag = exemptCount > 0 ? '(หักยกเว้น)' : (netTotalJobs !== jobBaseCount ? '(update)' : '(รวมเดิม)');
+      const denomClass = (exemptCount > 0 || netTotalJobs !== jobBaseCount) ? 'is-upd' : 'is-base';
 
       const selJobRowHtml = selectedCheckboxCount > 0 ? `
         <div class="formula-grid-row is-sel">
           <span class="formula-tag tag-sel">%+ที่เลือก</span>
-          <span class="formula-expr">${selPlusJobs} ÷ ${fmtInt(netTotalJobs)} งาน <span class="formula-denom-tag ${netTotalJobs !== jobBaseCount ? 'is-upd' : 'is-base'}">${updJobTag}</span></span>
+          <span class="formula-expr">${selPlusJobs} ÷ ${fmtInt(netTotalJobs)} งาน <span class="formula-denom-tag ${denomClass}">${updJobTag}</span></span>
           <span class="formula-res res-sel">= ${selPlusJobPct}</span>
+        </div>` : '';
+
+      const exemptJobRowHtml = exemptCount > 0 ? `
+        <div class="formula-grid-row is-exempt" title="หักยกเว้นเกณฑ์ ${fmtInt(exemptCount)} งาน จาก ${fmtInt(rawNetTotalJobs)} งาน คงเหลือตัวหาร ${fmtInt(netTotalJobs)} งาน (ผลทำให้ % เพิ่มขึ้น +${exemptBoostPctJobs.toFixed(2)}%)">
+          <span class="formula-tag tag-exempt">ยกเว้นเกณฑ์</span>
+          <span class="formula-expr">-${fmtInt(exemptCount)} (เหลือ ${fmtInt(netTotalJobs)} งาน)</span>
+          <span class="formula-res res-exempt">= +${exemptBoostPctJobs.toFixed(2)}%</span>
         </div>` : '';
 
       jobFormulaBox.innerHTML = `
@@ -3833,13 +3918,14 @@
           </div>
           <div class="formula-grid-row is-sap">
             <span class="formula-tag tag-sap">%+SAP</span>
-            <span class="formula-expr">${sapPlusJobs} ÷ ${fmtInt(netTotalJobs)} งาน <span class="formula-denom-tag ${netTotalJobs !== jobBaseCount ? 'is-upd' : 'is-base'}">${updJobTag}</span></span>
+            <span class="formula-expr">${sapPlusJobs} ÷ ${fmtInt(netTotalJobs)} งาน <span class="formula-denom-tag ${denomClass}">${updJobTag}</span></span>
             <span class="formula-res res-sap">= ${sapPlusJobPct}</span>
           </div>
           ${selJobRowHtml}
+          ${exemptJobRowHtml}
           <div class="formula-grid-row is-new">
             <span class="formula-tag tag-new">%ใหม่</span>
-            <span class="formula-expr">${fmtInt(netClosedJobs)} ÷ ${fmtInt(netTotalJobs)} งาน <span class="formula-denom-tag ${netTotalJobs !== jobBaseCount ? 'is-upd' : 'is-base'}">${updJobTag}</span></span>
+            <span class="formula-expr">${fmtInt(netClosedJobs)} ÷ ${fmtInt(netTotalJobs)} งาน <span class="formula-denom-tag ${denomClass}">${updJobTag}</span></span>
             <span class="formula-res res-new">= ${netPctJobs.toFixed(2)}%</span>
           </div>
         </div>
@@ -4457,7 +4543,7 @@
                 <span class="sort-indicator" style="font-size:0.75rem; margin-left:2px; color:var(--pea-gold-400);">${sortArrow}</span>
               </div>
             </div>
-            ${col.id === 'statusSap' ? `<div class="th-sub-date-text" style="font-size: 0.70rem; color: #CBD5E1; font-weight: 500; line-height: 1.2; margin: 1px 0 3px 0; text-align: center; white-space: nowrap;" title="วันที่แก้ไขล่าสุดของไฟล์ 04 ZBUDR064: 17 ธ.ค. 2569 เวลา 11:50 น.">แก้ไขล่าสุด: 17 ธ.ค. 69</div>` : ''}
+            ${col.id === 'statusSap' ? `<div class="th-sub-date-text" style="font-size: 0.70rem; color: #CBD5E1; font-weight: 500; line-height: 1.2; margin: 1px 0 3px 0; text-align: center; white-space: nowrap;" title="วันที่แก้ไขล่าสุดของไฟล์ 04 ZBUDR064: 18 ธ.ค. 2569 เวลา 09:43 น.">แก้ไขล่าสุด: 18 ธ.ค. 69</div>` : ''}
             ${col.id === 'cn41Cost05' ? `<div class="th-sub-date-text" style="font-size: 0.70rem; color: #CBD5E1; font-weight: 500; line-height: 1.2; margin: 1px 0 3px 0; text-align: center; white-space: nowrap;" title="วันที่แก้ไขล่าสุดของไฟล์ 05 CN41: 13 พ.ย. 2569">แก้ไขล่าสุด: 13 พ.ย. 69</div>` : ''}
             ${col.id === 'cn41ActualCost' ? `<div class="th-sub-date-text" style="font-size: 0.70rem; color: #CBD5E1; font-weight: 500; line-height: 1.2; margin: 1px 0 3px 0; text-align: center; white-space: nowrap;" title="วันที่แก้ไขล่าสุดของไฟล์ 06 CN41: 14 ธ.ค. 2569 เวลา 08:23 น.">แก้ไขล่าสุด: 14 ธ.ค. 69</div>` : ''}
             ${(col.id === 'planClose' || col.id === 'note') ? `<div class="th-sub-date-text wbs-th-sync-time" style="font-size: 0.70rem; color: #CBD5E1; font-weight: 500; line-height: 1.2; margin: 1px 0 3px 0; text-align: center; white-space: nowrap;" title="เวลาซิงค์ข้อมูลล่าสุดจาก Google Sheet: ${getGoogleSheetFullSyncTimeText()}">${getGoogleSheetSyncTimeText()}</div>` : ''}
