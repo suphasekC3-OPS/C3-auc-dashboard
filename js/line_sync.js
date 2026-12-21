@@ -375,36 +375,6 @@
     }
   };
 
-  window.testLineBotGasConnection = async function () {
-    if (isGitHubPagesReadonlyHost()) return;
-    const urlInput = document.getElementById('lineBotGasUrlInput');
-    const url = urlInput ? urlInput.value.trim() : getSavedLineUrl();
-    const metaEl = document.getElementById('lineBotModalSyncMeta');
-    if (!url) {
-      if (metaEl) metaEl.innerHTML = '<span style="color:#FBBF24;">⚠️ กรุณาวาง URL ของ Google Apps Script ก่อนครับ</span>';
-      return;
-    }
-    try { localStorage.setItem(STORAGE_LINE_URL_KEY, url); } catch (_) { }
-    if (metaEl) metaEl.innerHTML = '<span style="color:#93C5FD;">⏳ กำลังทดสอบการเชื่อมต่อ...</span>';
-    try {
-      const resp = await fetch(url, { method: 'GET' });
-      const data = await resp.json();
-      if (data && data.status === 'ok') {
-        const tokenBadge = data.tokenConfigured
-          ? '<span style="color:#34D399;">ใส่ Token แล้ว ✅</span>'
-          : '<span style="color:#F87171;">ยังไม่ใส่ Token ใน Code.gs ⚠️</span>';
-        const quotaStr = (data.quota && data.quota.limit) ? ` • โควตา ${data.quota.used}/${data.quota.limit}` : '';
-        const grpStr = (data.groupCount > 0) ? ` • ${data.groupCount} กลุ่ม` : '';
-        metaEl.innerHTML = `✅ เชื่อมต่อสำเร็จ! (${tokenBadge} • ${data.officeCount || 0} หน่วย${grpStr}${quotaStr} • SAP: ${data.sapDate || '-'})`;
-        updateHeaderLineButtonStatus();
-      } else {
-        metaEl.innerHTML = '<span style="color:#F87171;">⚠️ ตอบกลับผิดรูปแบบ กรุณาตรวจการ Deploy เป็น Web App (สิทธิ์: ทุกคน)</span>';
-      }
-    } catch (e) {
-      metaEl.innerHTML = `<span style="color:#F87171;">❌ ทดสอบไม่ผ่าน: ${e.message} (ตรวจ URL และสิทธิ์ "ทุกคน / Anyone")</span>`;
-    }
-  };
-
   function getLineBotGasCodeTemplate() {
     return `/**
  * PEA กฟก.3 AUC Dashboard -> LINE Official Account Bot (Google Apps Script)
@@ -840,7 +810,7 @@ function jsonOut_(obj) {
               <span style="font-size:1.3rem;">💬</span>
               <div>
                 <div style="font-weight:800; font-size:1rem;">เชื่อมต่อ & ซิงก์ข้อมูลเข้า LINE Bot (กฟก.3)</div>
-                <div style="font-size:0.74rem; color:#A7F3D0;">ส่งยอดเป้าหมาย ธ.ค. + SAP ล่าสุด + ตั้งค่า +5% ปัจจุบัน เข้าบอท LINE ทันที</div>
+                <div style="font-size:0.74rem; color:#A7F3D0;">ส่งยอดเป้าหมาย ธ.ค. + SAP ล่าสุด</div>
               </div>
             </div>
             <button type="button" onclick="window.closeLineBotSyncModal()" style="background:rgba(0,0,0,0.28); border:1px solid rgba(255,255,255,0.2); color:#FFF; width:30px; height:30px; border-radius:8px; cursor:pointer; font-weight:700;">✕</button>
@@ -862,8 +832,13 @@ function jsonOut_(obj) {
 
             <div style="display:flex; flex-direction:column; gap:8px;">
               <label style="font-weight:700; color:#6EE7B7; font-size:0.8rem;">🔗 Google Apps Script Web App URL:</label>
-              <input id="lineBotGasUrlInput" type="url" placeholder="https://script.google.com/macros/s/...../exec"
-                style="width:100%; box-sizing:border-box; padding:9px 12px; border-radius:8px; border:1px solid rgba(6,199,85,0.45); background:#0B1020; color:#FFF; font-size:0.82rem;" />
+              <div style="display:flex; align-items:center; gap:6px;">
+                <input id="lineBotGasUrlInput" type="url" readonly placeholder="https://script.google.com/macros/s/...../exec"
+                  style="flex:1; min-width:0; box-sizing:border-box; padding:9px 12px; border-radius:8px; border:1px solid rgba(148,163,184,0.28); background:rgba(11,16,32,0.72); color:#CBD5E1; font-size:0.82rem; cursor:default;" />
+                <button type="button" id="btnEditLineGasUrl" onclick="window.toggleLineFieldEdit('lineBotGasUrlInput', 'btnEditLineGasUrl')"
+                  title="คลิกเพื่อแก้ไข URL"
+                  style="flex-shrink:0; width:26px; height:26px; padding:0; border-radius:6px; border:1px solid rgba(251,191,36,0.38); background:rgba(251,191,36,0.12); color:#FDE047; cursor:pointer; font-size:0.72rem; line-height:1; display:inline-flex; align-items:center; justify-content:center;">✏️</button>
+              </div>
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:8px; background:rgba(6,199,85,0.08); border:1px solid rgba(6,199,85,0.28);">
                 <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-size:0.78rem; color:#D1FAE5; font-weight:600;">
                   <input type="checkbox" id="lineBotNotifyChk" />
@@ -879,26 +854,23 @@ function jsonOut_(obj) {
                 <div id="lineBotModalSyncMeta" style="font-size:0.78rem; color:#94A3B8; min-height:18px; flex:1;"></div>
                 <div style="display:inline-flex; align-items:center; gap:6px; font-size:0.76rem; color:#94A3B8;">
                   <span>รหัสซิงก์:</span>
-                  <input id="lineBotSyncKeyInput" type="text" style="width:140px; padding:4px 8px; border-radius:6px; border:1px solid rgba(148,163,184,0.3); background:#0B1020; color:#E2E8F0; font-size:0.76rem;" />
+                  <input id="lineBotSyncKeyInput" type="text" readonly style="width:140px; padding:4px 8px; border-radius:6px; border:1px solid rgba(148,163,184,0.28); background:rgba(11,16,32,0.72); color:#CBD5E1; font-size:0.76rem; cursor:default;" />
+                  <button type="button" id="btnEditLineSyncKey" onclick="window.toggleLineFieldEdit('lineBotSyncKeyInput', 'btnEditLineSyncKey')"
+                    title="คลิกเพื่อแก้ไขรหัสซิงก์"
+                    style="flex-shrink:0; width:21px; height:21px; padding:0; border-radius:5px; border:1px solid rgba(251,191,36,0.38); background:rgba(251,191,36,0.12); color:#FDE047; cursor:pointer; font-size:0.65rem; line-height:1; display:inline-flex; align-items:center; justify-content:center;">✏️</button>
                 </div>
               </div>
             </div>
 
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.08);">
-              <button type="button" onclick="window.testLineBotGasConnection()"
-                style="padding:8px 12px; border-radius:8px; border:1px solid rgba(56,189,248,0.45); background:rgba(14,165,233,0.14); color:#7DD3FC; font-weight:700; cursor:pointer; font-size:0.8rem;">
-                🔍 ทดสอบการเชื่อมต่อ
+            <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:8px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.08);">
+              <button type="button" onclick="window.saveLineBotSettingsOnly()"
+                style="padding:8px 12px; border-radius:8px; border:1px solid rgba(148,163,184,0.35); background:rgba(255,255,255,0.06); color:#E2E8F0; font-weight:600; cursor:pointer; font-size:0.8rem;">
+                💾 บันทึก URL
               </button>
-              <div style="display:flex; gap:8px;">
-                <button type="button" onclick="window.saveLineBotSettingsOnly()"
-                  style="padding:8px 12px; border-radius:8px; border:1px solid rgba(148,163,184,0.35); background:rgba(255,255,255,0.06); color:#E2E8F0; font-weight:600; cursor:pointer; font-size:0.8rem;">
-                  💾 บันทึก URL
-                </button>
-                <button type="button" id="btnDoLineBotSyncNow" onclick="window.saveAndSyncLineBotNow()"
-                  style="padding:8px 16px; border-radius:8px; border:none; background:linear-gradient(135deg, #06C755 0%, #059669 100%); color:#FFFFFF; font-weight:800; cursor:pointer; font-size:0.82rem;">
-                  🚀 ส่งข้อมูลล่าสุดเข้า LINE Bot
-                </button>
-              </div>
+              <button type="button" id="btnDoLineBotSyncNow" onclick="window.saveAndSyncLineBotNow()"
+                style="padding:8px 16px; border-radius:8px; border:none; background:linear-gradient(135deg, #06C755 0%, #059669 100%); color:#FFFFFF; font-weight:800; cursor:pointer; font-size:0.82rem;">
+                🚀 ส่งข้อมูลล่าสุดเข้า LINE Bot
+              </button>
             </div>
           </div>
         </div>
@@ -917,6 +889,8 @@ function jsonOut_(obj) {
 
     if (urlInput) urlInput.value = getSavedLineUrl();
     if (keyInput) keyInput.value = getSavedSyncKey();
+    setLineFieldEditable('lineBotGasUrlInput', 'btnEditLineGasUrl', false);
+    setLineFieldEditable('lineBotSyncKeyInput', 'btnEditLineSyncKey', false);
     if (notifyChk) notifyChk.checked = isNotifyLineEnabled();
     if (modeSel) modeSel.value = getNotifyLineMode();
     if (metaEl) {
@@ -937,6 +911,47 @@ function jsonOut_(obj) {
     if (modal) modal.style.display = 'none';
   };
 
+  function setLineFieldEditable(inputId, btnId, editable) {
+    const inp = document.getElementById(inputId);
+    const btn = document.getElementById(btnId);
+    if (!inp) return;
+    inp.readOnly = !editable;
+    if (editable) {
+      inp.style.background = '#0B1020';
+      inp.style.borderColor = '#FBBF24';
+      inp.style.color = '#FFFFFF';
+      inp.style.cursor = 'text';
+      if (btn) {
+        btn.textContent = '🔒';
+        btn.title = 'ล็อคช่อง (แสดงอย่างเดียว)';
+        btn.style.background = 'rgba(16,185,129,0.18)';
+        btn.style.borderColor = 'rgba(52,211,153,0.5)';
+        btn.style.color = '#6EE7B7';
+      }
+      inp.focus();
+      inp.select();
+    } else {
+      inp.style.background = 'rgba(11,16,32,0.72)';
+      inp.style.borderColor = 'rgba(148,163,184,0.28)';
+      inp.style.color = '#CBD5E1';
+      inp.style.cursor = 'default';
+      if (btn) {
+        btn.textContent = '✏️';
+        btn.title = 'คลิกเพื่อแก้ไขข้อมูล';
+        btn.style.background = 'rgba(251,191,36,0.12)';
+        btn.style.borderColor = 'rgba(251,191,36,0.38)';
+        btn.style.color = '#FDE047';
+      }
+    }
+  }
+
+  window.toggleLineFieldEdit = function (inputId, btnId) {
+    if (isGitHubPagesReadonlyHost()) return;
+    const inp = document.getElementById(inputId);
+    if (!inp) return;
+    setLineFieldEditable(inputId, btnId, Boolean(inp.readOnly));
+  };
+
   function persistLineModalInputs() {
     const urlInput = document.getElementById('lineBotGasUrlInput');
     const keyInput = document.getElementById('lineBotSyncKeyInput');
@@ -948,6 +963,8 @@ function jsonOut_(obj) {
       if (notifyChk) localStorage.setItem(STORAGE_LINE_NOTIFY_KEY, notifyChk.checked ? '1' : '0');
       if (modeSel) localStorage.setItem(STORAGE_LINE_NOTIFY_MODE_KEY, modeSel.value);
     } catch (_) { }
+    setLineFieldEditable('lineBotGasUrlInput', 'btnEditLineGasUrl', false);
+    setLineFieldEditable('lineBotSyncKeyInput', 'btnEditLineSyncKey', false);
     updateHeaderLineButtonStatus();
   }
 
