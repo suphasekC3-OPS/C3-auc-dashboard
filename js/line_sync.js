@@ -9,6 +9,8 @@
   const STORAGE_LINE_URL_KEY = 'AUC_LINE_BOT_GAS_URL_V1';
   const STORAGE_LINE_KEY_KEY = 'AUC_LINE_BOT_SYNC_KEY_V1';
   const STORAGE_LINE_LAST_SYNC_KEY = 'AUC_LINE_BOT_LAST_SYNC_V1';
+  const STORAGE_LINE_NOTIFY_KEY = 'AUC_LINE_BOT_NOTIFY_LINE_V1';
+  const STORAGE_LINE_NOTIFY_MODE_KEY = 'AUC_LINE_BOT_NOTIFY_MODE_V1';
   const DEFAULT_SYNC_SECRET = 'PEA_C3_AUC_2569';
 
   const PROVINCE_OFFICE_ORDER = {
@@ -205,6 +207,17 @@
     } catch (_) { return DEFAULT_SYNC_SECRET; }
   }
 
+  function isNotifyLineEnabled() {
+    try {
+      const val = localStorage.getItem(STORAGE_LINE_NOTIFY_KEY);
+      return val === null ? true : val === '1';
+    } catch (_) { return true; }
+  }
+
+  function getNotifyLineMode() {
+    try { return localStorage.getItem(STORAGE_LINE_NOTIFY_MODE_KEY) || 'all'; } catch (_) { return 'all'; }
+  }
+
   function updateHeaderLineButtonStatus() {
     const sub = document.getElementById('lineBotLastSyncText');
     if (!sub) return;
@@ -240,9 +253,15 @@
     try {
       const dataPayload = window.buildLineBotSyncPayload();
       dataPayload.gasUrl = url;
+      const notifyChk = document.getElementById('lineBotNotifyChk');
+      const modeSel = document.getElementById('lineBotNotifyModeSelect');
+      const notifyLine = notifyChk ? notifyChk.checked : isNotifyLineEnabled();
+      const notifyMode = modeSel ? modeSel.value : getNotifyLineMode();
       const bodyStr = JSON.stringify({
         action: 'sync_auc_data',
         syncKey: getSavedSyncKey(),
+        notifyLine: notifyLine,
+        notifyMode: notifyMode,
         data: dataPayload
       });
 
@@ -290,11 +309,18 @@
         updateHeaderLineButtonStatus();
         const modalMeta = document.getElementById('lineBotModalSyncMeta');
         const tokenWarn = (res.tokenConfigured === false) ? ' <span style="color:#FBBF24;">(⚠️ อย่าลืมใส่ Channel Access Token ใน Code.gs)</span>' : '';
+        const nr = res.notifyResult;
+        const notifyNote = nr && nr.sent
+          ? ` • 📢 ส่งเข้า LINE แล้ว${nr.groupsSent > 0 ? ' (' + nr.groupsSent + ' กลุ่ม)' : ''}`
+          : (notifyLine && nr && !nr.sent ? ' • ⚠️ ยังไม่พบผู้รับ/กลุ่ม (ลองเปิดบอทหรือดึงเข้ากลุ่มก่อน)' : '');
+        const quotaNote = (res.quota && res.quota.limit)
+          ? ` • โควตาเดือนนี้ ${res.quota.used}/${res.quota.limit}`
+          : '';
         if (modalMeta) {
-          modalMeta.innerHTML = `<span style="color:#34D399; font-weight:700;">✅ ซิงก์สำเร็จ (${officeCount} หน่วยงาน • SAP ${res.sapDate || dataPayload.sapDate}) เมื่อ ${nowStr}</span>${tokenWarn}`;
+          modalMeta.innerHTML = `<span style="color:#34D399; font-weight:700;">✅ ซิงก์สำเร็จ (${officeCount} หน่วยงาน • SAP ${res.sapDate || dataPayload.sapDate}) เมื่อ ${nowStr}${notifyNote}${quotaNote}</span>${tokenWarn}`;
         }
         if (window.showToast) {
-          window.showToast(`💬 ซิงก์ข้อมูลเข้า LINE Bot สำเร็จ (${officeCount} หน่วยงาน | ${nowStr})`, 'success');
+          window.showToast(`💬 ${notifyLine ? 'ซิงก์ & ส่งการ์ดเข้า LINE สำเร็จ' : 'ซิงก์ข้อมูลเข้า LINE Bot สำเร็จ'} (${officeCount} หน่วยงาน | ${nowStr})`, 'success');
         }
         return true;
       } else {
@@ -335,7 +361,9 @@
         const tokenBadge = data.tokenConfigured
           ? '<span style="color:#34D399;">ใส่ Token แล้ว ✅</span>'
           : '<span style="color:#F87171;">ยังไม่ใส่ Token ใน Code.gs ⚠️</span>';
-        metaEl.innerHTML = `✅ เชื่อมต่อสำเร็จ! (${tokenBadge} • ข้อมูลในบอท: ${data.officeCount || 0} หน่วย • SAP: ${data.sapDate || '-'})`;
+        const quotaStr = (data.quota && data.quota.limit) ? ` • โควตา ${data.quota.used}/${data.quota.limit}` : '';
+        const grpStr = (data.groupCount > 0) ? ` • ${data.groupCount} กลุ่ม` : '';
+        metaEl.innerHTML = `✅ เชื่อมต่อสำเร็จ! (${tokenBadge} • ${data.officeCount || 0} หน่วย${grpStr}${quotaStr} • SAP: ${data.sapDate || '-'})`;
         updateHeaderLineButtonStatus();
       } else {
         metaEl.innerHTML = '<span style="color:#F87171;">⚠️ ตอบกลับผิดรูปแบบ กรุณาตรวจการ Deploy เป็น Web App (สิทธิ์: ทุกคน)</span>';
@@ -354,6 +382,7 @@ var SYNC_SECRET_KEY = 'PEA_C3_AUC_2569';
 var DASHBOARD_WEB_URL = 'https://suphasekc3-ops.github.io/C3-auc-dashboard/';
 var LINE_VIEW_URL = 'https://suphasekc3-ops.github.io/C3-auc-dashboard/line_view.html';
 var DATA_PROP_PREFIX = 'AUC_LINE_DATA_V1';
+var GROUPS_PROP_KEY = 'AUC_LINE_GROUPS_V1';
 
 function doGet(e) {
   var saved = loadAucData_();
@@ -377,6 +406,8 @@ function doGet(e) {
     tokenConfigured: isTokenConfigured_(),
     hasData: officeCount > 0,
     officeCount: officeCount,
+    groupCount: loadJoinedGroups_().length,
+    quota: getLineQuotaInfo_(),
     sapDate: (saved && saved.sapDate) ? saved.sapDate : '-',
     syncedAt: (saved && saved.syncedAt) ? saved.syncedAt : '-'
   });
@@ -393,10 +424,32 @@ function doPost(e) {
     if (!body.data || !body.data.provinces || !body.data.offices) return jsonOut_({ status: 'error', message: 'ข้อมูลไม่ครบ' });
     body.data.syncedAt = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'dd/MM/yyyy HH:mm:ss');
     saveAucData_(body.data);
+    var notifyResult = { sent: false, broadcastOk: false, groupsSent: 0, errors: [] };
+    if (body.notifyLine && isTokenConfigured_()) {
+      var cardMsg = buildSinglePageLauncherFlex_(body.data, '', '', true);
+      var mode = String(body.notifyMode || 'all');
+      if (mode === 'all' || mode === 'broadcast') {
+        var bRes = broadcastLine_([cardMsg]);
+        notifyResult.broadcastOk = bRes.ok;
+        if (!bRes.ok && bRes.error) notifyResult.errors.push('Broadcast: ' + bRes.error);
+      }
+      if (mode === 'all' || mode === 'groups') {
+        var groups = loadJoinedGroups_();
+        for (var g = 0; g < groups.length; g++) {
+          var pRes = pushLine_(groups[g], [cardMsg]);
+          if (pRes.ok) notifyResult.groupsSent++;
+          else if (pRes.error) notifyResult.errors.push('Group: ' + pRes.error);
+        }
+      }
+      notifyResult.sent = notifyResult.broadcastOk || notifyResult.groupsSent > 0;
+    }
     return jsonOut_({
       status: 'ok',
       message: 'อัปเดตข้อมูลเข้า LINE Bot เรียบร้อยแล้ว',
       officeCount: Object.keys(body.data.offices).length,
+      groupCount: loadJoinedGroups_().length,
+      notifyResult: notifyResult,
+      quota: getLineQuotaInfo_(),
       sapDate: body.data.sapDate || '-',
       syncedAt: body.data.syncedAt
     });
@@ -415,46 +468,53 @@ function isTokenConfigured_() {
 }
 
 function handleLineEvent_(ev, aucData) {
-  if (!ev || !ev.replyToken) return;
+  if (!ev) return;
+  if (ev.source && (ev.source.groupId || ev.source.roomId)) {
+    var targetId = ev.source.groupId || ev.source.roomId;
+    if (ev.type === 'leave') { removeJoinedGroup_(targetId); return; }
+    saveJoinedGroup_(targetId);
+  }
+  if (!ev.replyToken) return;
   if (!aucData || !aucData.provinces || !aucData.offices) {
     if (ev.type === 'message' || ev.type === 'postback' || ev.type === 'follow') {
       replyLine_(ev.replyToken, [{ type: 'text', text: 'ยังไม่มีข้อมูลในระบบบอทครับ กรุณากดปุ่ม "LINE Bot" -> "ส่งข้อมูลล่าสุดเข้า LINE Bot" บนหน้า Dashboard ก่อนนะครับ' }]);
     }
     return;
   }
-  if (ev.type === 'follow' || ev.type === 'join') { replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, '', '')]); return; }
+  if (ev.type === 'follow' || ev.type === 'join') { replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, '', '', false)]); return; }
   if (ev.type === 'postback' && ev.postback && ev.postback.data) {
     var params = parseQueryString_(ev.postback.data);
-    replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, params.prov || '', params.office || '')]);
+    replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, params.prov || '', params.office || '', false)]);
     return;
   }
   if (ev.type === 'message' && ev.message && ev.message.type === 'text') {
     var txt = String(ev.message.text || '').trim();
     var lower = txt.toLowerCase();
-    if (aucData.offices[txt]) { replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, aucData.offices[txt].prov, txt)]); return; }
+    if (aucData.offices[txt]) { replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, aucData.offices[txt].prov, txt, false)]); return; }
     var officeNames = Object.keys(aucData.offices), matched = [];
     for (var i = 0; i < officeNames.length; i++) {
       var oName = officeNames[i], shortO = oName.replace(/^กฟ[จส]\\./, '');
       if (txt === shortO || (txt.length >= 3 && oName.indexOf(txt) !== -1)) matched.push(oName);
     }
-    if (matched.length === 1) { replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, aucData.offices[matched[0]].prov, matched[0])]); return; }
+    if (matched.length === 1) { replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, aucData.offices[matched[0]].prov, matched[0], false)]); return; }
     var provNames = Object.keys(aucData.provinces);
     for (var p = 0; p < provNames.length; p++) {
       if (txt === provNames[p] || (txt.length >= 3 && provNames[p].indexOf(txt) !== -1)) {
-        replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, provNames[p], '')]); return;
+        replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, provNames[p], '', false)]); return;
       }
     }
     var triggers = ['ดูงาน', 'กฟฟ', 'auc', 'สรุป', 'เมนู', 'menu', 'จังหวัด', 'เช็คยอด', 'เป้า', 'หน้าเดียว'];
     var isTrigger = triggers.some(function (t) { return lower.indexOf(t) !== -1; });
     if (isTrigger || (ev.source && ev.source.type === 'user')) {
-      replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, '', '')]);
+      replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, '', '', false)]);
     }
   }
 }
 
-function buildSinglePageLauncherFlex_(aucData, optProv, optOffice) {
+function buildSinglePageLauncherFlex_(aucData, optProv, optOffice, isPushUpdate) {
   var officeCount = (aucData && aucData.offices) ? Object.keys(aucData.offices).length : 0;
   var sapDateText = (aucData && aucData.sapDate) ? aucData.sapDate : 'ล่าสุด';
+  var syncedAtText = (aucData && aucData.syncedAt) ? aucData.syncedAt : '';
   var gasUrl = (aucData && aucData.gasUrl) ? aucData.gasUrl : '';
   if (!gasUrl) { try { gasUrl = ScriptApp.getService().getUrl() || ''; } catch (_) {} }
   var q = [];
@@ -462,6 +522,8 @@ function buildSinglePageLauncherFlex_(aucData, optProv, optOffice) {
   if (optProv) q.push('prov=' + encodeURIComponent(optProv));
   if (optOffice) q.push('office=' + encodeURIComponent(optOffice));
   var targetUri = LINE_VIEW_URL + (q.length ? ('?' + q.join('&')) : '');
+  var headerTitle = isPushUpdate ? '📢 อัปเดตข้อมูลงาน AUC ล่าสุด' : '⚡ PEA กฟก.3 • ติดตามงาน AUC';
+  var headerSub = 'ข้อมูล SAP ' + sapDateText + (syncedAtText ? (' • ส่งเมื่อ ' + syncedAtText) : (' • ครบ ' + officeCount + ' หน่วยงาน'));
   var scopeDesc = optOffice
     ? ('พร้อมเปิดดูข้อมูล: ' + optOffice + ' (และสลับดูทุก กฟฟ. ได้ในหน้าเดียวกัน)')
     : (optProv
@@ -469,12 +531,12 @@ function buildSinglePageLauncherFlex_(aucData, optProv, optOffice) {
       : ('ดูครบทั้ง 5 พื้นที่ • ' + officeCount + ' กอง/กฟฟ. • 8 เกณฑ์วัด ในหน้าเดียว ไม่ส่งข้อความซ้ำในแชท'));
   return {
     type: 'flex',
-    altText: 'เปิดดูงาน AUC (กฟก.3) ทุก กฟฟ. ในหน้าเดียว | SAP ' + sapDateText,
+    altText: (isPushUpdate ? '📢 อัปเดตข้อมูลงาน AUC กฟก.3 | ' : 'เปิดดูงาน AUC กฟก.3 ทุก กฟฟ. ในหน้าเดียว | ') + 'SAP ' + sapDateText,
     contents: {
       type: 'bubble', size: 'kilo',
       header: { type: 'box', layout: 'vertical', backgroundColor: '#4C1D95', paddingAll: '14px', contents: [
-        { type: 'text', text: '⚡ PEA กฟก.3 • ติดตามงาน AUC', color: '#FFFFFF', weight: 'bold', size: 'md', wrap: true },
-        { type: 'text', text: 'ข้อมูล SAP ' + sapDateText + ' • ครบ ' + officeCount + ' หน่วยงาน', color: '#DDD6FE', size: 'xs', margin: 'xs', wrap: true }
+        { type: 'text', text: headerTitle, color: '#FFFFFF', weight: 'bold', size: 'md', wrap: true },
+        { type: 'text', text: headerSub, color: '#DDD6FE', size: 'xs', margin: 'xs', wrap: true }
       ]},
       body: { type: 'box', layout: 'vertical', spacing: 'md', paddingAll: '14px', contents: [
         { type: 'text', text: scopeDesc, size: 'xs', color: '#334155', wrap: true },
@@ -612,6 +674,71 @@ function replyLine_(replyToken, messages) {
   });
 }
 
+function broadcastLine_(messages) {
+  if (!isTokenConfigured_()) return { ok: false, error: 'Missing token' };
+  try {
+    var resp = UrlFetchApp.fetch('https://api.line.me/v2/bot/message/broadcast', {
+      method: 'post', contentType: 'application/json',
+      headers: { Authorization: 'Bearer ' + LINE_CHANNEL_ACCESS_TOKEN },
+      payload: JSON.stringify({ messages: messages }),
+      muteHttpExceptions: true
+    });
+    var code = resp.getResponseCode();
+    return { ok: (code >= 200 && code < 300), code: code, error: (code >= 300 ? resp.getContentText() : '') };
+  } catch (e) { return { ok: false, error: e.message }; }
+}
+
+function pushLine_(toId, messages) {
+  if (!isTokenConfigured_() || !toId) return { ok: false, error: 'Missing token/target' };
+  try {
+    var resp = UrlFetchApp.fetch('https://api.line.me/v2/bot/message/push', {
+      method: 'post', contentType: 'application/json',
+      headers: { Authorization: 'Bearer ' + LINE_CHANNEL_ACCESS_TOKEN },
+      payload: JSON.stringify({ to: toId, messages: messages }),
+      muteHttpExceptions: true
+    });
+    var code = resp.getResponseCode();
+    return { ok: (code >= 200 && code < 300), code: code, error: (code >= 300 ? resp.getContentText() : '') };
+  } catch (e) { return { ok: false, error: e.message }; }
+}
+
+function loadJoinedGroups_() {
+  try {
+    var raw = PropertiesService.getScriptProperties().getProperty(GROUPS_PROP_KEY);
+    if (!raw) return [];
+    var arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+
+function saveJoinedGroup_(groupId) {
+  if (!groupId) return;
+  var list = loadJoinedGroups_();
+  if (list.indexOf(groupId) === -1) {
+    list.push(groupId);
+    PropertiesService.getScriptProperties().setProperty(GROUPS_PROP_KEY, JSON.stringify(list));
+  }
+}
+
+function removeJoinedGroup_(groupId) {
+  if (!groupId) return;
+  var list = loadJoinedGroups_().filter(function (id) { return id !== groupId; });
+  PropertiesService.getScriptProperties().setProperty(GROUPS_PROP_KEY, JSON.stringify(list));
+}
+
+function getLineQuotaInfo_() {
+  if (!isTokenConfigured_()) return null;
+  try {
+    var opts = { method: 'get', headers: { Authorization: 'Bearer ' + LINE_CHANNEL_ACCESS_TOKEN }, muteHttpExceptions: true };
+    var qJson = JSON.parse(UrlFetchApp.fetch('https://api.line.me/v2/bot/message/quota', opts).getContentText() || '{}');
+    var cJson = JSON.parse(UrlFetchApp.fetch('https://api.line.me/v2/bot/message/quota/consumption', opts).getContentText() || '{}');
+    return {
+      limit: (qJson.type === 'limited' && qJson.value) ? Number(qJson.value) : null,
+      used: (cJson.totalUsage !== undefined) ? Number(cJson.totalUsage) : 0
+    };
+  } catch (e) { return null; }
+}
+
 function parseQueryString_(qs) {
   var out = {}, parts = String(qs || '').split('&');
   for (var i = 0; i < parts.length; i++) {
@@ -703,6 +830,17 @@ function jsonOut_(obj) {
               <label style="font-weight:700; color:#6EE7B7; font-size:0.8rem;">🔗 Google Apps Script Web App URL:</label>
               <input id="lineBotGasUrlInput" type="url" placeholder="https://script.google.com/macros/s/...../exec"
                 style="width:100%; box-sizing:border-box; padding:9px 12px; border-radius:8px; border:1px solid rgba(6,199,85,0.45); background:#0B1020; color:#FFF; font-size:0.82rem;" />
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:8px; background:rgba(6,199,85,0.08); border:1px solid rgba(6,199,85,0.28);">
+                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-size:0.78rem; color:#D1FAE5; font-weight:600;">
+                  <input type="checkbox" id="lineBotNotifyChk" />
+                  <span>📢 ส่งการ์ดเข้า LINE ทันทีเมื่อกดปุ่มส่งข้อมูล</span>
+                </label>
+                <select id="lineBotNotifyModeSelect" style="padding:4px 8px; border-radius:6px; border:1px solid rgba(6,199,85,0.35); background:#0B1020; color:#E2E8F0; font-size:0.75rem;">
+                  <option value="all">เพื่อนบอท + กลุ่มที่เชิญ</option>
+                  <option value="groups">เฉพาะกลุ่มที่เชิญ</option>
+                  <option value="broadcast">เฉพาะเพื่อนบอท</option>
+                </select>
+              </div>
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
                 <div id="lineBotModalSyncMeta" style="font-size:0.78rem; color:#94A3B8; min-height:18px; flex:1;"></div>
                 <div style="display:inline-flex; align-items:center; gap:6px; font-size:0.76rem; color:#94A3B8;">
@@ -739,10 +877,14 @@ function jsonOut_(obj) {
 
     const urlInput = document.getElementById('lineBotGasUrlInput');
     const keyInput = document.getElementById('lineBotSyncKeyInput');
+    const notifyChk = document.getElementById('lineBotNotifyChk');
+    const modeSel = document.getElementById('lineBotNotifyModeSelect');
     const metaEl = document.getElementById('lineBotModalSyncMeta');
 
     if (urlInput) urlInput.value = getSavedLineUrl();
     if (keyInput) keyInput.value = getSavedSyncKey();
+    if (notifyChk) notifyChk.checked = isNotifyLineEnabled();
+    if (modeSel) modeSel.value = getNotifyLineMode();
     if (metaEl) {
       let lastSync = '';
       try { lastSync = localStorage.getItem(STORAGE_LINE_LAST_SYNC_KEY) || ''; } catch (_) { }
@@ -764,9 +906,13 @@ function jsonOut_(obj) {
   function persistLineModalInputs() {
     const urlInput = document.getElementById('lineBotGasUrlInput');
     const keyInput = document.getElementById('lineBotSyncKeyInput');
+    const notifyChk = document.getElementById('lineBotNotifyChk');
+    const modeSel = document.getElementById('lineBotNotifyModeSelect');
     try {
       if (urlInput) localStorage.setItem(STORAGE_LINE_URL_KEY, urlInput.value.trim());
       if (keyInput) localStorage.setItem(STORAGE_LINE_KEY_KEY, keyInput.value.trim() || DEFAULT_SYNC_SECRET);
+      if (notifyChk) localStorage.setItem(STORAGE_LINE_NOTIFY_KEY, notifyChk.checked ? '1' : '0');
+      if (modeSel) localStorage.setItem(STORAGE_LINE_NOTIFY_MODE_KEY, modeSel.value);
     } catch (_) { }
     updateHeaderLineButtonStatus();
   }

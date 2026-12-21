@@ -619,6 +619,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_push_from_dashboard_button',
+      timestamp: '2026-12-21 09:20:00',
+      timestampTh: '21 ธ.ค. 2569, 09:20 น.',
+      type: 'CONFIG',
+      typeBadge: 'กดปุ่มส่งข้อมูลจาก Dashboard -> แจ้งการ์ดเข้า LINE ทันที',
+      badgeClass: 'badge-type-config',
+      title: 'เพิ่มระบบส่งการ์ด "เปิดดูทุก กฟฟ. ในหน้าเดียว" เข้า LINE ทันทีเมื่อกดปุ่มส่งข้อมูลบน Dashboard (ไม่ต้องพิมพ์ ดูงาน)',
+      targetSubject: 'โมดูล js/line_sync.js และ Google Apps Script scratch/line_bot_Code.gs',
+      storageFile: 'js/line_sync.js, scratch/line_bot_Code.gs, index.html, js/data_history.js',
+      changeSummary: 'เพิ่มตัวเลือก #lineBotNotifyChk และ #lineBotNotifyModeSelect ในหน้าต่าง LINE Bot เพื่อให้กด "🚀 ส่งข้อมูลล่าสุดเข้า LINE Bot" แล้วส่งการ์ดเปิดดูหน้าเดียวเข้าแชทเพื่อนบอท (Broadcast) และกลุ่มที่เชิญบอท (Push) ทันที พร้อมบันทึก Group ID อัตโนมัติและแสดงโควตาข้อความ LINE รายเดือน',
+      details: '• scratch/line_bot_Code.gs & js/line_sync.js: เพิ่ม broadcastLine_(), pushLine_(), saveJoinedGroup_()/loadJoinedGroups_(), getLineQuotaInfo_() และรองรับ body.notifyLine / body.notifyMode ใน doPost(e)\n• js/line_sync.js: เพิ่ม Checkbox #lineBotNotifyChk ("📢 ส่งการ์ดเข้า LINE ทันทีเมื่อกดปุ่มส่งข้อมูล") และ Dropdown เลือกผู้รับ (เพื่อนบอท+กลุ่ม / เฉพาะกลุ่ม / เฉพาะเพื่อน)\n• index.html: อัปเดต Cache Buster js/data_history.js และ js/line_sync.js เป็น ?v=20261221_0920',
+      sourceFile: 'คำสั่งผู้ใช้งาน (แก้ไขจากการพิมพ์ ดูงาน เป็นกดปุ่มส่ง LINE ใน Dashboard แล้วไปแสดงแทน)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
+    {
       id: 'log_000_include_line_view_in_github_sync',
       timestamp: '2026-12-21 09:00:00',
       timestampTh: '21 ธ.ค. 2569, 09:00 น.',
