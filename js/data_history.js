@@ -619,6 +619,38 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_bot_btn_readonly_on_github',
+      timestamp: '2026-12-21 11:20:00',
+      timestampTh: '21 ธ.ค. 2569, 11:20 น.',
+      type: 'CONFIG',
+      typeBadge: 'ล็อคปุ่ม LINE Bot หน้าเว็บสาธารณะเป็นแสดงอย่างเดียว',
+      badgeClass: 'badge-type-config',
+      title: 'ตั้งค่าปุ่ม 💬 LINE Bot บน GitHub Pages เป็นโหมดแสดงสถานะอย่างเดียว (กดได้เฉพาะเครื่องผู้ดูแลระบบเบื้องหลัง)',
+      targetSubject: 'ปุ่ม #btnLineBotSync บน https://suphasekc3-ops.github.io/C3-auc-dashboard/ (js/line_sync.js และ css/styles.css)',
+      storageFile: 'js/line_sync.js, css/styles.css, index.html, js/data_history.js',
+      changeSummary: 'เพิ่มฟังก์ชัน isGitHubPagesReadonlyHost() และ applyLineBotReadonlyLock() ใน js/line_sync.js (มาตรฐานเดียวกับ #btnUpdateGithubDesktop) เมื่อเปิดผ่าน github.io จะถอด onclick, ตั้ง data-readonly="true", aria-disabled="true" และบล็อกการเปิดหน้าต่างตั้งค่า/ซิงก์ทั้งหมด ส่วนเครื่องเบื้องหลัง (localhost / file://) ยังกดใช้งานได้ตามปกติ',
+      details: '• js/line_sync.js: เพิ่ม isGitHubPagesReadonlyHost(), applyLineBotReadonlyLock() และตรวจสิทธิ์ก่อนรัน openLineBotSyncModal(), syncDataToLineBot(), testLineBotGasConnection(), copyLineBotGasCode(), saveLineBotSettingsOnly(), saveAndSyncLineBotNow() พร้อมปรับข้อความสาธารณะเป็น "พร้อมใช้งาน (แสดงอย่างเดียว)" หากไม่มีแคช localStorage\n• css/styles.css: เพิ่ม #btnLineBotSync[data-readonly="true"] (cursor: default, ปิด hover lift/shadow)\n• index.html: อัปเดต Cache Buster css/styles.css, js/data_history.js และ js/line_sync.js เป็น ?v=20261221_1120',
+      sourceFile: 'คำสั่งผู้ใช้งาน (แก้ไขหน้า dashboard วงแดง line bot ให้แสดงอย่างเดียว กดอะไรไม่ได้ ให้กดได้เฉพาะเบื้องหลังเท่านั้น)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
+    {
+      id: 'log_000_line_trigger_word_report',
+      timestamp: '2026-12-21 09:46:00',
+      timestampTh: '21 ธ.ค. 2569, 09:46 น.',
+      type: 'CONFIG',
+      typeBadge: 'เปลี่ยนคำสั่งบอท LINE จาก ดูงาน เป็น รายงาน',
+      badgeClass: 'badge-type-config',
+      title: 'เปลี่ยนคำสั่งเรียกเปิดเมนู LINE Bot จาก "ดูงาน" เป็น "รายงาน"',
+      targetSubject: 'คำสั่ง triggers ใน scratch/line_bot_Code.gs และเทมเพลตใน js/line_sync.js',
+      storageFile: 'scratch/line_bot_Code.gs, js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'เปลี่ยนคำสั่งหลักใน triggers จาก "ดูงาน" เป็น "รายงาน" (พร้อมปรับข้อความ altText เป็น "เปิดรายงาน AUC กฟก.3...") ในทั้ง scratch/line_bot_Code.gs และ js/line_sync.js',
+      details: '• scratch/line_bot_Code.gs & js/line_sync.js: แก้ไข triggers เป็น ["รายงาน", "กฟฟ", "auc", "สรุป", "เมนู", "menu", "จังหวัด", "เช็คยอด", "เป้า", "หน้าเดียว"]\n• index.html: อัปเดต Cache Buster js/data_history.js และ js/line_sync.js เป็น ?v=20261221_0946',
+      sourceFile: 'คำสั่งผู้ใช้งาน (เปลี่ยนจาก ดูงาน เป็น รายงาน ได้ไหม)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_line_push_from_dashboard_button',
       timestamp: '2026-12-21 09:20:00',
       timestampTh: '21 ธ.ค. 2569, 09:20 น.',

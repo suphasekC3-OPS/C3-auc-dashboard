@@ -6192,7 +6192,10 @@ body.has-fullscreen-table {
 
 #btnUpdateGithubDesktop[data-readonly="true"],
 #btnUpdateGithubDesktop[data-readonly="true"]:hover,
-#btnUpdateGithubDesktop[data-readonly="true"]:active {
+#btnUpdateGithubDesktop[data-readonly="true"]:active,
+#btnLineBotSync[data-readonly="true"],
+#btnLineBotSync[data-readonly="true"]:hover,
+#btnLineBotSync[data-readonly="true"]:active {
   cursor: default !important;
   transform: none !important;
   box-shadow: none !important;

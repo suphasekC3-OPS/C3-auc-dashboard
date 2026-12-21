@@ -218,12 +218,42 @@
     try { return localStorage.getItem(STORAGE_LINE_NOTIFY_MODE_KEY) || 'all'; } catch (_) { return 'all'; }
   }
 
+  function isGitHubPagesReadonlyHost() {
+    try {
+      const host = String(window.location.hostname || '').toLowerCase();
+      if (host.endsWith('github.io')) return true;
+      if (window.location.protocol !== 'file:' && host !== 'localhost' && host !== '127.0.0.1') {
+        return true;
+      }
+      return false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function applyLineBotReadonlyLock() {
+    if (!isGitHubPagesReadonlyHost()) return;
+    const btn = document.getElementById('btnLineBotSync');
+    if (btn) {
+      btn.setAttribute('data-readonly', 'true');
+      btn.setAttribute('aria-disabled', 'true');
+      btn.removeAttribute('onclick');
+      btn.style.cursor = 'default';
+      btn.title = 'แสดงสถานะ LINE Bot อย่างเดียว (กดตั้งค่าได้เฉพาะเครื่องผู้ดูแลระบบเบื้องหลัง)';
+    }
+  }
+
   function updateHeaderLineButtonStatus() {
+    applyLineBotReadonlyLock();
     const sub = document.getElementById('lineBotLastSyncText');
     if (!sub) return;
-    const url = getSavedLineUrl();
     let lastSync = '';
     try { lastSync = localStorage.getItem(STORAGE_LINE_LAST_SYNC_KEY) || ''; } catch (_) { }
+    if (isGitHubPagesReadonlyHost()) {
+      sub.textContent = lastSync ? ('ซิงก์ล่าสุด: ' + lastSync) : 'พร้อมใช้งาน (แสดงอย่างเดียว)';
+      return;
+    }
+    const url = getSavedLineUrl();
     if (!url) {
       sub.textContent = 'ยังไม่ได้เชื่อม Webhook URL';
     } else if (lastSync) {
@@ -234,6 +264,7 @@
   }
 
   window.syncDataToLineBot = async function (silent = false) {
+    if (isGitHubPagesReadonlyHost()) return false;
     const url = getSavedLineUrl();
     if (!url) {
       if (!silent) {
@@ -345,6 +376,7 @@
   };
 
   window.testLineBotGasConnection = async function () {
+    if (isGitHubPagesReadonlyHost()) return;
     const urlInput = document.getElementById('lineBotGasUrlInput');
     const url = urlInput ? urlInput.value.trim() : getSavedLineUrl();
     const metaEl = document.getElementById('lineBotModalSyncMeta');
@@ -503,7 +535,7 @@ function handleLineEvent_(ev, aucData) {
         replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, provNames[p], '', false)]); return;
       }
     }
-    var triggers = ['ดูงาน', 'กฟฟ', 'auc', 'สรุป', 'เมนู', 'menu', 'จังหวัด', 'เช็คยอด', 'เป้า', 'หน้าเดียว'];
+    var triggers = ['รายงาน', 'กฟฟ', 'auc', 'สรุป', 'เมนู', 'menu', 'จังหวัด', 'เช็คยอด', 'เป้า', 'หน้าเดียว'];
     var isTrigger = triggers.some(function (t) { return lower.indexOf(t) !== -1; });
     if (isTrigger || (ev.source && ev.source.type === 'user')) {
       replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, '', '', false)]);
@@ -531,7 +563,7 @@ function buildSinglePageLauncherFlex_(aucData, optProv, optOffice, isPushUpdate)
       : ('ดูครบทั้ง 5 พื้นที่ • ' + officeCount + ' กอง/กฟฟ. • 8 เกณฑ์วัด ในหน้าเดียว ไม่ส่งข้อความซ้ำในแชท'));
   return {
     type: 'flex',
-    altText: (isPushUpdate ? '📢 อัปเดตข้อมูลงาน AUC กฟก.3 | ' : 'เปิดดูงาน AUC กฟก.3 ทุก กฟฟ. ในหน้าเดียว | ') + 'SAP ' + sapDateText,
+    altText: (isPushUpdate ? '📢 อัปเดตข้อมูลงาน AUC กฟก.3 | ' : 'เปิดรายงาน AUC กฟก.3 ทุก กฟฟ. ในหน้าเดียว | ') + 'SAP ' + sapDateText,
     contents: {
       type: 'bubble', size: 'kilo',
       header: { type: 'box', layout: 'vertical', backgroundColor: '#4C1D95', paddingAll: '14px', contents: [
@@ -783,6 +815,7 @@ function jsonOut_(obj) {
   }
 
   window.copyLineBotGasCode = function () {
+    if (isGitHubPagesReadonlyHost()) return;
     const code = getLineBotGasCodeTemplate();
     if (window.copyTextToClipboard) {
       window.copyTextToClipboard(code, '📋 คัดลอกโค้ด Code.gs สำหรับ Google Apps Script เรียบร้อยแล้ว');
@@ -794,6 +827,7 @@ function jsonOut_(obj) {
   };
 
   window.openLineBotSyncModal = function () {
+    if (isGitHubPagesReadonlyHost()) return;
     let modal = document.getElementById('lineBotSyncModal');
     if (!modal) {
       modal = document.createElement('div');
@@ -918,11 +952,13 @@ function jsonOut_(obj) {
   }
 
   window.saveLineBotSettingsOnly = function () {
+    if (isGitHubPagesReadonlyHost()) return;
     persistLineModalInputs();
     if (window.showToast) window.showToast('💾 บันทึกการตั้งค่า LINE Bot เรียบร้อยแล้ว', 'success');
   };
 
   window.saveAndSyncLineBotNow = function () {
+    if (isGitHubPagesReadonlyHost()) return false;
     persistLineModalInputs();
     return window.syncDataToLineBot(false);
   };
