@@ -619,6 +619,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_view_wbs_drilldown',
+      timestamp: '2026-12-21 12:05:00',
+      timestampTh: '21 ธ.ค. 2569, 12:05 น.',
+      type: 'EDIT',
+      typeBadge: 'เพิ่มปุ่มดูงาน WBS คงเหลือใน LINE View',
+      badgeClass: 'badge-type-edit',
+      title: 'เพิ่มคอลัมน์ปุ่ม "📋 ดูงาน" ใน line_view.html เพื่อดูรายการ WBS คงเหลือรายหน่วยงาน/รายเกณฑ์',
+      targetSubject: 'หน้าเว็บ LINE Web View (line_view.html) เฉพาะแถวที่ยังมีคงเหลือจากเป้า',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'เพิ่มคอลัมน์ปุ่ม "📋 ดูงาน" ท้ายตารางเฉพาะแถวที่มีคงเหลือจากเป้า กดเพื่อโหลด window.AUC_WBS_REMAINING_DATA จาก js/data_wbs.js กรองตาม กฟฟ./เกณฑ์ และสถานะ SAP (เกณฑ์ข้อ 4 เฉพาะ != CLSD F2 ส่วนเกณฑ์อื่น != CLSD F4) เรียงลำดับมูลค่า AUC (cn41ActualCost) มากสุดอยู่บนสุด พร้อมแสดง WBS / คำอธิบาย / สถานะ SAP / มูลค่า AUC',
+      details: '• line_view.html: เพิ่มคอลัมน์ ดูงาน, Lazy-load js/data_wbs.js, หน้าต่าง #wbsDetailModal กรอง != CLSD F4 (ข้อ 4 != CLSD F2) และเรียงลำดับมูลค่ามากสุดบนสุด\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261221_1205',
+      sourceFile: 'คำสั่งผู้ใช้งาน (เพิ่มปุ่มกดดูงานคงเหลือใน LINE View)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_line_modal_remove_test_conn_btn',
       timestamp: '2026-12-21 11:48:00',
       timestampTh: '21 ธ.ค. 2569, 11:48 น.',

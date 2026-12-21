@@ -191,8 +191,174 @@
     }
     thead th:last-child {
       border-right: none;
+    }
+    thead th.col-gap {
       background: #FEF2F2;
       color: #B91C1C;
+    }
+    .action-cell {
+      text-align: center;
+      white-space: nowrap;
+      width: 1%;
+    }
+    .btn-view-wbs {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid #C4B5FD;
+      background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
+      color: #5B21B6;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(91,33,182,0.1);
+    }
+    .btn-view-wbs:active { transform: scale(0.97); }
+    .wbs-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    .wbs-modal-backdrop.open { display: flex; }
+    .wbs-modal-card {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      background: #FFFFFF;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+      border: 1px solid #CBD5E1;
+    }
+    .wbs-modal-head {
+      background: linear-gradient(135deg, #4C1D95, #6D28D9);
+      color: #FFFFFF;
+      padding: 11px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wbs-modal-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .wbs-modal-sub {
+      font-size: 11px;
+      color: #EDE9FE;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .wbs-modal-close {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #FFFFFF;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .wbs-modal-summary {
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 11.5px;
+      color: #334155;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+    }
+    .wbs-modal-body {
+      padding: 10px;
+      overflow: auto;
+      flex: 1;
+    }
+    .wbs-detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    .wbs-detail-table th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #F1F5F9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .wbs-detail-table th:last-child { border-right: none; }
+    .wbs-detail-table td {
+      padding: 7px 6px;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .wbs-detail-table td:last-child { border-right: none; }
+    .wbs-detail-table tbody tr:nth-child(even) { background: #F8FAFC; }
+    .wbs-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #4C1D95;
+      white-space: nowrap;
+    }
+    .wbs-rank {
+      display: inline-block;
+      min-width: 18px;
+      padding: 1px 4px;
+      margin-right: 3px;
+      border-radius: 4px;
+      background: #EDE9FE;
+      color: #5B21B6;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .wbs-desc {
+      min-width: 135px;
+      color: #0F172A;
+      line-height: 1.35;
+    }
+    .sap-pill {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .sap-pill.teco { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+    .sap-pill.rel { background: #DBEAFE; color: #1E40AF; border-color: #93C5FD; }
+    .sap-pill.other { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
+    .wbs-val {
+      text-align: right;
+      font-weight: 800;
+      color: #B91C1C;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
     tbody td {
       padding: 7px 6px;
@@ -305,6 +471,20 @@
     </div>
   </div>
 
+  <div id="wbsDetailModal" class="wbs-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wbsModalTitle">
+    <div class="wbs-modal-card">
+      <div class="wbs-modal-head">
+        <div>
+          <div class="wbs-modal-title" id="wbsModalTitle">📋 รายการงาน WBS คงเหลือ</div>
+          <div class="wbs-modal-sub" id="wbsModalSub">-</div>
+        </div>
+        <button type="button" class="wbs-modal-close" aria-label="ปิดหน้าต่าง" onclick="window.__closeWbsModal()">✕</button>
+      </div>
+      <div class="wbs-modal-summary" id="wbsModalSummary"></div>
+      <div class="wbs-modal-body" id="wbsModalBody"></div>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -312,9 +492,69 @@
       let aucData = null;
       let selectedProv = '';
       let selectedOffice = '';
+      let wbsLoaderPromise = null;
 
       function fmt(n) {
         return Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function ensureWbsDataLoaded() {
+        if (Array.isArray(window.AUC_WBS_REMAINING_DATA) && window.AUC_WBS_REMAINING_DATA.length > 0) {
+          return Promise.resolve(window.AUC_WBS_REMAINING_DATA);
+        }
+        if (wbsLoaderPromise) return wbsLoaderPromise;
+        wbsLoaderPromise = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.charset = 'utf-8';
+          s.src = 'js/data_wbs.js?v=20261221_1205';
+          s.onload = () => {
+            if (Array.isArray(window.AUC_WBS_REMAINING_DATA)) {
+              resolve(window.AUC_WBS_REMAINING_DATA);
+            } else {
+              wbsLoaderPromise = null;
+              reject(new Error('ไม่พบตัวแปรข้อมูล WBS ในไฟล์'));
+            }
+          };
+          s.onerror = () => {
+            wbsLoaderPromise = null;
+            reject(new Error('โหลดไฟล์ js/data_wbs.js ไม่สำเร็จ'));
+          };
+          document.head.appendChild(s);
+        });
+        return wbsLoaderPromise;
+      }
+
+      function matchWbsCriteria(critLabel, wbsCrit) {
+        const cl = String(critLabel || '').trim();
+        const clUp = cl.toUpperCase();
+        const wc = String(wbsCrit || '').trim();
+        const wcUp = wc.toUpperCase();
+        if (cl.startsWith('1.1')) return wc.includes('1.1');
+        if (cl.startsWith('1.2')) return wc.includes('1.2');
+        if (cl.startsWith('1.3')) return wc.includes('1.3');
+        if (cl.startsWith('2.1')) return wc.includes('2.1');
+        if (cl.startsWith('2.2')) return wc.includes('2.2');
+        if (cl.startsWith('3.') || clUp.includes('TECO')) return wc.includes('3.') || wcUp.includes('TECO');
+        if (cl.startsWith('4') || clUp.includes('C02')) return wc.includes('ข้อ 4') || wc.includes('ข้อ4') || wcUp.includes('C02');
+        if (cl.startsWith('5') || cl.includes('บ้าน')) return wc.includes('ข้อ 5') || wc.includes('ข้อ5') || wc.includes('บ้าน');
+        return wc === cl;
+      }
+
+      function sapPillClass(sap) {
+        const u = String(sap || '').toUpperCase();
+        if (u.includes('TECO')) return 'teco';
+        if (u.includes('REL')) return 'rel';
+        return 'other';
       }
 
       function resolveGasUrl() {
@@ -396,7 +636,7 @@
           return;
         }
         const rows = od.items || [];
-        const rowsHtml = rows.map(r => {
+        const rowsHtml = rows.map((r, idx) => {
           const noWork = (Number(r.aJ) <= 0);
           const gapJ = Number(r.gJ) || 0;
           const gapV = Number(r.gV) || 0;
@@ -408,18 +648,22 @@
           const clsText = r.ju ? `${r.cJ} งาน` : `${fmt(r.cV)} ลบ.`;
           const gapText = noWork ? 'ไม่มีงาน' : (hit ? '✓ บรรลุ' : (r.ju ? `${gapJ} งาน` : `${fmt(gapV)} ลบ.`));
           const gapCls = noWork ? 'bg-nowork' : (hit ? 'bg-ok' : 'bg-gap');
+          const actionCell = (!noWork && !hit)
+            ? `<button type="button" class="btn-view-wbs" onclick="window.__openWbsModal(${idx})">📋 ดูงาน</button>`
+            : '<span class="txt-muted">-</span>';
 
           return `
             <tr>
               <td>
                 <div class="crit-cell">
-                  <span class="crit-name ${noWork ? 'nowork' : ''}">${r.c}</span>
+                  <span class="crit-name ${noWork ? 'nowork' : ''}">${escapeHtml(r.c)}</span>
                   ${unitBadge}
                 </div>
               </td>
               <td class="num ${noWork ? 'txt-muted' : ''}">${tgtText}</td>
               <td class="num ${noWork ? 'txt-muted' : 'txt-ok'}">${clsText}</td>
               <td class="num ${gapCls}">${gapText}</td>
+              <td class="action-cell">${actionCell}</td>
             </tr>
           `;
         }).join('');
@@ -428,10 +672,10 @@
           <div class="result-card">
             <div class="result-header">
               <div class="result-meta">
-                <span>📍 ${od.prov}</span>
-                <span>SAP ${aucData.sapDate || 'ล่าสุด'}</span>
+                <span>📍 ${escapeHtml(od.prov)}</span>
+                <span>SAP ${escapeHtml(aucData.sapDate || 'ล่าสุด')}</span>
               </div>
-              <div class="result-office">${selectedOffice}</div>
+              <div class="result-office">${escapeHtml(selectedOffice)}</div>
               <div class="result-note">สรุปครบทุกเกณฑ์วัด (เป้าหมาย ธ.ค. เทียบ SAP ล่าสุด)</div>
             </div>
             <div class="table-wrap">
@@ -442,7 +686,8 @@
                       <th style="text-align:left;">เกณฑ์</th>
                       <th style="text-align:right;">เป้า ธ.ค.</th>
                       <th style="text-align:right;">ปิดแล้ว</th>
-                      <th style="text-align:right;">คงเหลือจากเป้า</th>
+                      <th class="col-gap" style="text-align:right;">คงเหลือจากเป้า</th>
+                      <th style="text-align:center;">ดูงาน</th>
                     </tr>
                   </thead>
                   <tbody>${rowsHtml}</tbody>
@@ -455,6 +700,109 @@
           </div>
         `;
       }
+
+      window.__closeWbsModal = function () {
+        const modal = document.getElementById('wbsDetailModal');
+        if (modal) modal.classList.remove('open');
+      };
+
+      window.__openWbsModal = async function (critIdx) {
+        const od = aucData && aucData.offices && aucData.offices[selectedOffice];
+        const row = od && od.items && od.items[critIdx];
+        if (!row) return;
+
+        const critLabel = String(row.c || '');
+        const critUp = critLabel.toUpperCase();
+        const isCrit4 = critLabel.startsWith('4') || critUp.includes('C02');
+        const sapRuleText = isCrit4
+          ? 'เกณฑ์ข้อ 4: เฉพาะสถานะ SAP ที่ไม่ใช่ CLSD F2'
+          : 'เฉพาะสถานะ SAP ที่ไม่ใช่ CLSD F4';
+
+        const modal = document.getElementById('wbsDetailModal');
+        const titleEl = document.getElementById('wbsModalTitle');
+        const subEl = document.getElementById('wbsModalSub');
+        const sumEl = document.getElementById('wbsModalSummary');
+        const bodyEl = document.getElementById('wbsModalBody');
+
+        titleEl.textContent = `📋 งานคงเหลือ — ${selectedOffice}`;
+        subEl.textContent = `${critLabel} • ${sapRuleText}`;
+        sumEl.innerHTML = '<span>⏳ กำลังโหลดข้อมูลรายการ WBS...</span>';
+        bodyEl.innerHTML = '<div class="state-box" style="border:none;">⏳ กำลังดึงข้อมูล WBS...</div>';
+        modal.classList.add('open');
+
+        try {
+          const allWbs = await ensureWbsDataLoaded();
+          const offKey = String(selectedOffice || '').trim();
+          const filtered = allWbs.filter(w => {
+            if (String(w.office || '').trim() !== offKey) return false;
+            if (!matchWbsCriteria(critLabel, w.criteria)) return false;
+            const sap = String(w.statusSap || '').toUpperCase().trim();
+            const isClosedSap = isCrit4
+              ? (sap === 'CLSD F2' || sap.includes('F2') || sap.includes('CLSD 2'))
+              : (sap === 'CLSD F4' || sap.includes('F4') || sap.includes('CLSD 4'));
+            return !isClosedSap;
+          });
+
+          filtered.sort((a, b) => (Number(b.cn41ActualCost) || 0) - (Number(a.cn41ActualCost) || 0));
+
+          const totalAuc = filtered.reduce((acc, w) => acc + (Number(w.cn41ActualCost) || 0), 0);
+          sumEl.innerHTML = `
+            <span>พบทั้งหมด <b>${filtered.length.toLocaleString('th-TH')}</b> งาน</span>
+            <span>มูลค่า AUC รวม <b>${fmt(totalAuc)}</b> บ. (${fmt(totalAuc / 1e6)} ลบ.)</span>
+            <span>เรียงมูลค่ามากสุดอยู่บนสุด</span>
+          `;
+
+          if (filtered.length === 0) {
+            bodyEl.innerHTML = '<div class="state-box">ไม่พบรายการงานที่ยังไม่ปิด SAP ตามเงื่อนไขของเกณฑ์นี้</div>';
+            return;
+          }
+
+          const trs = filtered.map((w, i) => {
+            const wbsCode = escapeHtml(w.wbs || '-');
+            const desc = escapeHtml(w.description || w.cn41ObjDesc || '-');
+            const sap = String(w.statusSap || '-').trim() || '-';
+            const sapCls = sapPillClass(sap);
+            const aucVal = Number(w.cn41ActualCost) || 0;
+            return `
+              <tr>
+                <td><span class="wbs-rank">${i + 1}</span><span class="wbs-code">${wbsCode}</span></td>
+                <td><div class="wbs-desc">${desc}</div></td>
+                <td style="text-align:center; white-space:nowrap;"><span class="sap-pill ${sapCls}">${escapeHtml(sap)}</span></td>
+                <td class="wbs-val">${fmt(aucVal)}</td>
+              </tr>
+            `;
+          }).join('');
+
+          bodyEl.innerHTML = `
+            <div class="table-box">
+              <table class="wbs-detail-table">
+                <thead>
+                  <tr>
+                    <th style="text-align:left;">WBS</th>
+                    <th style="text-align:left;">คำอธิบาย</th>
+                    <th style="text-align:center;">สถานะ SAP</th>
+                    <th style="text-align:right;">มูลค่า AUC (บ.)</th>
+                  </tr>
+                </thead>
+                <tbody>${trs}</tbody>
+              </table>
+            </div>
+          `;
+        } catch (err) {
+          sumEl.innerHTML = '<span style="color:#B91C1C;">❌ โหลดข้อมูล WBS ไม่สำเร็จ</span>';
+          bodyEl.innerHTML = `<div class="state-box">❌ ${escapeHtml(err && err.message ? err.message : 'เกิดข้อผิดพลาด')}</div>`;
+        }
+      };
+
+      const wbsBackdrop = document.getElementById('wbsDetailModal');
+      if (wbsBackdrop) {
+        wbsBackdrop.addEventListener('click', (e) => {
+          if (e.target === wbsBackdrop) window.__closeWbsModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') window.__closeWbsModal();
+      });
 
       window.loadLatestData = async function () {
         const gasUrl = resolveGasUrl();
