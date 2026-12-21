@@ -619,6 +619,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_include_line_view_in_github_sync',
+      timestamp: '2026-12-21 09:00:00',
+      timestampTh: '21 ธ.ค. 2569, 09:00 น.',
+      type: 'EDIT',
+      typeBadge: 'แก้ไข 404 หน้า line_view.html บน GitHub Pages',
+      badgeClass: 'badge-type-edit',
+      title: 'เพิ่ม line_view.html เข้าในสคริปต์คัดลอกไฟล์ Update to Github (sync_to_github.ps1) เพื่อแก้ปัญหา 404 File not found',
+      targetSubject: 'scratch/compile_github_sync.ps1 และ scratch/sync_to_github.ps1',
+      storageFile: 'scratch/compile_github_sync.ps1, scratch/sync_to_github.ps1, index.html, js/data_history.js',
+      changeSummary: 'สาเหตุที่เปิด line_view.html บน github.io แล้วขึ้น 404 เกิดจากสคริปต์ robocopy ใน sync_to_github.ps1 คัดลอกเฉพาะ index.html และ .gitignore ไม่ได้คัดลอก line_view.html จึงเพิ่ม line_view.html เข้ารายการคัดลอกและคอมไพล์สคริปต์ใหม่พร้อมสั่ง Auto Push ขึ้น GitHub Pages ทันที',
+      details: '• scratch/compile_github_sync.ps1: เพิ่ม "line_view.html" ในคำสั่ง robocopy และตัวจำแนกแท็ก [UI]\n• scratch/sync_to_github.ps1: คอมไพล์ใหม่จาก compile_github_sync.ps1\n• index.html: อัปเดต Cache Buster js/data_history.js?v=20261221_0900',
+      sourceFile: 'คำสั่งผู้ใช้งาน (แก้ไขอาการ 404 File not found เมื่อเปิด line_view.html บน GitHub Pages)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
+    {
       id: 'log_000_line_single_page_viewer_mode1',
       timestamp: '2026-12-21 08:45:00',
       timestampTh: '21 ธ.ค. 2569, 08:45 น.',

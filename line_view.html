@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PEA กฟก.3 • เช็คยอดงาน AUC (หน้าเดียว)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/pea_logo.svg" />
+  <style>
+    :root {
+      --pea-purple-dark: #4C1D95;
+      --pea-purple: #6D28D9;
+      --pea-teal: #0F766E;
+      --border: #CBD5E1;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-shell {
+      max-width: 640px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 10px 24px;
+      gap: 10px;
+    }
+    .top-banner {
+      background: linear-gradient(135deg, var(--pea-purple-dark) 0%, var(--pea-purple) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 18px rgba(76, 29, 149, 0.25);
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .top-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .top-sub {
+      font-size: 11.5px;
+      color: #DDD6FE;
+      margin-top: 3px;
+    }
+    .btn-refresh {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-refresh:active { transform: scale(0.97); }
+    .picker-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .section-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--pea-purple-dark);
+    }
+    .section-lbl.teal { color: var(--pea-teal); }
+    .hint-count {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .btn-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill-btn {
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      border: 1px solid #DDD6FE;
+      background: #F5F3FF;
+      color: #4C1D95;
+      font-family: inherit;
+    }
+    .pill-btn.active {
+      background: var(--pea-purple);
+      border-color: var(--pea-purple);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(109, 40, 217, 0.3);
+    }
+    .pill-btn.office {
+      border-color: #99F6E4;
+      background: #F0FDFA;
+      color: #134E4A;
+      font-weight: 600;
+    }
+    .pill-btn.office.active {
+      background: var(--pea-teal);
+      border-color: var(--pea-teal);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.28);
+    }
+    .divider {
+      height: 1px;
+      background: #E2E8F0;
+    }
+    .result-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+    .result-header {
+      background: linear-gradient(135deg, #4C1D95 0%, #6D28D9 100%);
+      color: #FFFFFF;
+      padding: 12px 14px;
+    }
+    .result-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #DDD6FE;
+      gap: 6px;
+    }
+    .result-office {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+    .result-note {
+      font-size: 11px;
+      color: #FDE68A;
+      margin-top: 2px;
+    }
+    .table-wrap {
+      padding: 10px;
+    }
+    .table-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    thead th {
+      background: #F1F5F9;
+      color: #475569;
+      font-weight: 800;
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+      font-size: 11px;
+    }
+    thead th:last-child {
+      border-right: none;
+      background: #FEF2F2;
+      color: #B91C1C;
+    }
+    tbody td {
+      padding: 7px 6px;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tbody tr:first-child td { border-top: none; }
+    tbody td:last-child { border-right: none; }
+    tbody tr:nth-child(even) { background: #F8FAFC; }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+    .crit-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+    .crit-name {
+      font-weight: 700;
+      color: #1E293B;
+      line-height: 1.25;
+      font-size: 11.5px;
+    }
+    .crit-name.nowork { color: #64748B; }
+    .unit-pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0 6px;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+    .unit-pill.val {
+      background: #F59E0B;
+      color: #451A03;
+    }
+    .unit-pill.job {
+      background: #0284C7;
+      color: #FFFFFF;
+    }
+    .txt-muted { color: #94A3B8; font-weight: 600; }
+    .txt-ok { color: #059669; }
+    .bg-ok { background: rgba(16, 185, 129, 0.08); color: #059669; font-weight: 800; }
+    .bg-gap { background: rgba(239, 68, 68, 0.07); color: #DC2626; font-weight: 800; }
+    .bg-nowork { background: #F8FAFC; color: #94A3B8; font-weight: 600; }
+    .foot-links {
+      padding: 0 10px 12px;
+      display: flex;
+      gap: 8px;
+    }
+    .foot-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--pea-purple);
+      color: #FFFFFF;
+    }
+    .state-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 16px;
+      text-align: center;
+      color: #475569;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-banner">
+      <div class="top-row">
+        <div>
+          <div class="top-title">⚡ PEA กฟก.3 • ติดตามงาน AUC</div>
+          <div class="top-sub" id="topMetaText">กำลังโหลดข้อมูลล่าสุดจากระบบ...</div>
+        </div>
+        <button type="button" class="btn-refresh" onclick="loadLatestData()">🔄 รีเฟรช</button>
+      </div>
+    </div>
+
+    <div id="pickerSection" class="picker-card" style="display:none;">
+      <div>
+        <div class="section-head">
+          <span class="section-lbl">1. เลือกพื้นที่ / จังหวัด</span>
+        </div>
+        <div id="provButtons" class="btn-grid"></div>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <div class="section-head">
+          <span class="section-lbl teal" id="officeSectionTitle">2. เลือก กอง / กฟฟ.</span>
+          <span class="hint-count" id="officeCountBadge"></span>
+        </div>
+        <div id="officeButtons" class="btn-grid"></div>
+      </div>
+    </div>
+
+    <div id="contentArea">
+      <div class="state-box">⏳ กำลังดึงข้อมูลล่าสุดจาก Google Apps Script...</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
+      let aucData = null;
+      let selectedProv = '';
+      let selectedOffice = '';
+
+      function fmt(n) {
+        return Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function resolveGasUrl() {
+        try {
+          const qs = new URLSearchParams(window.location.search);
+          const fromParam = (qs.get('gas') || qs.get('api') || '').trim();
+          if (fromParam && fromParam.startsWith('https://')) {
+            localStorage.setItem(STORAGE_LAST_GAS_KEY, fromParam);
+            return fromParam;
+          }
+          const saved = (localStorage.getItem(STORAGE_LAST_GAS_KEY) || '').trim();
+          if (saved) return saved;
+        } catch (_) {}
+        return '';
+      }
+
+      function resolveInitialSelection() {
+        try {
+          const qs = new URLSearchParams(window.location.search);
+          const qProv = (qs.get('prov') || '').trim();
+          const qOff = (qs.get('office') || '').trim();
+          if (qOff && aucData.offices && aucData.offices[qOff]) {
+            selectedOffice = qOff;
+            selectedProv = aucData.offices[qOff].prov;
+            return;
+          }
+          if (qProv && aucData.provinces && aucData.provinces[qProv]) {
+            selectedProv = qProv;
+            selectedOffice = aucData.provinces[qProv][0] || '';
+            return;
+          }
+        } catch (_) {}
+        const provs = Object.keys(aucData.provinces || {});
+        selectedProv = provs[0] || '';
+        const list = (aucData.provinces && aucData.provinces[selectedProv]) || [];
+        selectedOffice = list[0] || '';
+      }
+
+      function renderView() {
+        if (!aucData || !aucData.provinces || !aucData.offices) return;
+        document.getElementById('pickerSection').style.display = 'flex';
+        document.getElementById('topMetaText').textContent =
+          `ข้อมูล SAP ${aucData.sapDate || 'ล่าสุด'} • ซิงก์เมื่อ ${aucData.syncedAt || aucData.generatedAt || '-'}`;
+
+        const provs = Object.keys(aucData.provinces);
+        const provWrap = document.getElementById('provButtons');
+        provWrap.innerHTML = provs.map(p => {
+          const active = (p === selectedProv) ? 'active' : '';
+          return `<button type="button" class="pill-btn ${active}" data-prov="${p.replace(/"/g, '&quot;')}">${p}</button>`;
+        }).join('');
+        provWrap.querySelectorAll('button').forEach(btn => {
+          btn.onclick = () => {
+            selectedProv = btn.getAttribute('data-prov');
+            const list = aucData.provinces[selectedProv] || [];
+            if (!list.includes(selectedOffice)) selectedOffice = list[0] || '';
+            renderView();
+          };
+        });
+
+        const offs = aucData.provinces[selectedProv] || [];
+        document.getElementById('officeSectionTitle').textContent = `2. เลือก กอง / กฟฟ. ใน ${selectedProv}`;
+        document.getElementById('officeCountBadge').textContent = `${offs.length} หน่วย`;
+
+        const offWrap = document.getElementById('officeButtons');
+        offWrap.innerHTML = offs.map(o => {
+          const active = (o === selectedOffice) ? 'active' : '';
+          return `<button type="button" class="pill-btn office ${active}" data-off="${o.replace(/"/g, '&quot;')}">${o}</button>`;
+        }).join('');
+        offWrap.querySelectorAll('button').forEach(btn => {
+          btn.onclick = () => {
+            selectedOffice = btn.getAttribute('data-off');
+            renderView();
+          };
+        });
+
+        const od = aucData.offices[selectedOffice];
+        if (!od) {
+          document.getElementById('contentArea').innerHTML = '<div class="state-box">ไม่พบข้อมูลหน่วยงานที่เลือก</div>';
+          return;
+        }
+        const rows = od.items || [];
+        const rowsHtml = rows.map(r => {
+          const noWork = (Number(r.aJ) <= 0);
+          const gapJ = Number(r.gJ) || 0;
+          const gapV = Number(r.gV) || 0;
+          const hit = !noWork && (r.ju ? (gapJ <= 0) : (gapV <= 0.005));
+          const unitBadge = r.ju
+            ? '<span class="unit-pill job">งาน</span>'
+            : '<span class="unit-pill val">มูลค่า</span>';
+          const tgtText = r.ju ? `${r.tJ} งาน` : `${fmt(r.tV)} ลบ.`;
+          const clsText = r.ju ? `${r.cJ} งาน` : `${fmt(r.cV)} ลบ.`;
+          const gapText = noWork ? 'ไม่มีงาน' : (hit ? '✓ บรรลุ' : (r.ju ? `${gapJ} งาน` : `${fmt(gapV)} ลบ.`));
+          const gapCls = noWork ? 'bg-nowork' : (hit ? 'bg-ok' : 'bg-gap');
+
+          return `
+            <tr>
+              <td>
+                <div class="crit-cell">
+                  <span class="crit-name ${noWork ? 'nowork' : ''}">${r.c}</span>
+                  ${unitBadge}
+                </div>
+              </td>
+              <td class="num ${noWork ? 'txt-muted' : ''}">${tgtText}</td>
+              <td class="num ${noWork ? 'txt-muted' : 'txt-ok'}">${clsText}</td>
+              <td class="num ${gapCls}">${gapText}</td>
+            </tr>
+          `;
+        }).join('');
+
+        document.getElementById('contentArea').innerHTML = `
+          <div class="result-card">
+            <div class="result-header">
+              <div class="result-meta">
+                <span>📍 ${od.prov}</span>
+                <span>SAP ${aucData.sapDate || 'ล่าสุด'}</span>
+              </div>
+              <div class="result-office">${selectedOffice}</div>
+              <div class="result-note">สรุปครบทุกเกณฑ์วัด (เป้าหมาย ธ.ค. เทียบ SAP ล่าสุด)</div>
+            </div>
+            <div class="table-wrap">
+              <div class="table-box">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="text-align:left;">เกณฑ์</th>
+                      <th style="text-align:right;">เป้า ธ.ค.</th>
+                      <th style="text-align:right;">ปิดแล้ว</th>
+                      <th style="text-align:right;">คงเหลือจากเป้า</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+            <div class="foot-links">
+              <a class="foot-btn" href="https://suphasekc3-ops.github.io/C3-auc-dashboard/" target="_blank" rel="noopener">🔍 เปิด Dashboard ตัวเต็ม</a>
+            </div>
+          </div>
+        `;
+      }
+
+      window.loadLatestData = async function () {
+        const gasUrl = resolveGasUrl();
+        if (!gasUrl) {
+          document.getElementById('topMetaText').textContent = 'ยังไม่ได้รับลิงก์ API ของระบบ';
+          document.getElementById('contentArea').innerHTML =
+            '<div class="state-box">⚠️ ยังไม่พบ URL เชื่อมต่อข้อมูล (<code>?gas=...</code>)<br/>กรุณาเปิดลิงก์จากปุ่มใน LINE Bot หรือกดส่งข้อมูลจากหน้า Dashboard ใหม่อีกครั้งครับ</div>';
+          return;
+        }
+        try {
+          const sep = gasUrl.includes('?') ? '&' : '?';
+          const resp = await fetch(`${gasUrl}${sep}action=get_data&t=${Date.now()}`, { method: 'GET' });
+          const json = await resp.json();
+          if (json && json.status === 'ok' && json.provinces && json.offices) {
+            aucData = json;
+            if (!selectedProv || !selectedOffice) resolveInitialSelection();
+            renderView();
+          } else {
+            document.getElementById('contentArea').innerHTML =
+              '<div class="state-box">⚠️ ยังไม่มีข้อมูลในบอท<br/>กรุณาเปิดหน้า Dashboard แล้วกด <b>💬 LINE Bot -> 🚀 ส่งข้อมูลล่าสุดเข้า LINE Bot</b> ก่อนนะครับ</div>';
+          }
+        } catch (err) {
+          document.getElementById('contentArea').innerHTML =
+            `<div class="state-box">❌ โหลดข้อมูลไม่สำเร็จ: ${err.message}<br/><br/><button type="button" class="pill-btn active" onclick="loadLatestData()">ลองใหม่อีกครั้ง</button></div>`;
+        }
+      };
+
+      window.__setLineViewMockData = function (mockObj) {
+        aucData = mockObj;
+        resolveInitialSelection();
+        renderView();
+      };
+
+      window.loadLatestData();
+    })();
+  </script>
+</body>
+</html>
