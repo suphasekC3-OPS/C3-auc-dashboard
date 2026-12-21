@@ -73,8 +73,19 @@
               <span style="display:flex; flex-direction:column; align-items:flex-start; text-align:left;">
                 <span id="githubBtnTitle" style="font-size:0.84rem; font-weight:700; color:#f0f6fc;">Update to
                   Github</span>
-                <span id="githubLastUpdateText" data-epoch="1797567253752"
-                  style="font-size:0.67rem; font-weight:500; color:#FDE047; opacity:0.95;">อัปเดตล่าสุด: 18 ธ.ค. 69, 11:14 น.</span>
+                <span id="githubLastUpdateText" data-epoch="1797817788846"
+                  style="font-size:0.67rem; font-weight:500; color:#FDE047; opacity:0.95;">อัปเดตล่าสุด: 21 ธ.ค. 69, 08:49 น.</span>
+              </span>
+            </button>
+
+            <!-- ปุ่ม LINE Bot Sync (ตั้งค่า Webhook & ส่งข้อมูลล่าสุดเข้า LINE Bot) -->
+            <button type="button" class="btn" id="btnLineBotSync" onclick="window.openLineBotSyncModal()"
+              title="ตั้งค่า Google Apps Script Webhook และส่งข้อมูลล่าสุดเข้า LINE Official Account Bot"
+              style="background:linear-gradient(135deg, #06C755 0%, #059669 100%); border:1px solid rgba(255,255,255,0.28); color:#FFFFFF; display:inline-flex; align-items:center; gap:7px; font-weight:600; cursor:pointer; padding:5px 12px; line-height:1.15; border-radius:8px;">
+              <span style="font-size:1rem; line-height:1;">💬</span>
+              <span style="display:flex; flex-direction:column; align-items:flex-start; text-align:left;">
+                <span style="font-size:0.84rem; font-weight:800; color:#FFFFFF;">LINE Bot</span>
+                <span id="lineBotLastSyncText" style="font-size:0.65rem; font-weight:500; color:#ECFDF5; opacity:0.95;">ยังไม่ได้เชื่อม Webhook URL</span>
               </span>
             </button>
 
@@ -2790,9 +2801,10 @@
   <script src="js/materials.js?v=20261218_1038"></script>
   <script charset="utf-8" src="js/data_history_archive.js?v=20261105_1514"></script>
   <script src="js/office_dd.js?v=20261123_0948"></script>
-  <script charset="utf-8" src="js/data_history.js?v=20261218_1102"></script>
+  <script charset="utf-8" src="js/data_history.js?v=20261221_0845"></script>
   <script src="js/app.js?v=20261211_1504"></script>
   <script src="js/criteria_dropdown.js?v=20261017_2055"></script>
+  <script charset="utf-8" src="js/line_sync.js?v=20261221_0845"></script>
 </body>
 
 </html>

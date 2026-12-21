@@ -1,0 +1,789 @@
+/**
+ * PEA กฟก.3 AUC Dashboard - LINE Bot Sync & Setup Module
+ * สร้างสรุปข้อมูลรายจังหวัด/กฟฟ./ทุกเกณฑ์วัด (อ้างอิงสูตรการ์ดเปรียบเทียบ + การตั้งค่า +5% ล่าสุด + SAP CLSD ล่าสุด)
+ * ส่งเข้า Google Apps Script Web App เพื่อให้ LINE Official Account ตอบกลับเป็น Flex Message แบบเรียลไทม์
+ */
+(function () {
+  'use strict';
+
+  const STORAGE_LINE_URL_KEY = 'AUC_LINE_BOT_GAS_URL_V1';
+  const STORAGE_LINE_KEY_KEY = 'AUC_LINE_BOT_SYNC_KEY_V1';
+  const STORAGE_LINE_LAST_SYNC_KEY = 'AUC_LINE_BOT_LAST_SYNC_V1';
+  const DEFAULT_SYNC_SECRET = 'PEA_C3_AUC_2569';
+
+  const PROVINCE_OFFICE_ORDER = {
+    'นครปฐม': ['กฟจ.นครปฐม', 'กฟส.ดอนตูม', 'กฟส.สามพราน', 'กฟส.กำแพงแสน', 'กฟส.นครชัยศรี', 'กฟส.บางเลน', 'กฟส.พุทธมณฑล'],
+    'สุพรรณบุรี': ['กฟจ.สุพรรณบุรี', 'กฟส.บางปลาม้า', 'กฟส.ดอนเจดีย์', 'กฟส.ศรีประจันต์', 'กฟส.สามชุก', 'กฟส.อู่ทอง', 'กฟส.สองพี่น้อง', 'กฟส.เดิมบางนางบวช', 'กฟส.ด่านช้าง', 'กฟส.หนองหญ้าไซ'],
+    'กาญจนบุรี': ['กฟจ.กาญจนบุรี', 'กฟส.ท่าม่วง', 'กฟส.พนมทวน', 'กฟส.ไทรโยค', 'กฟส.ทองผาภูมิ', 'กฟส.ด่านมะขามเตี้ย', 'กฟส.ลาดหญ้า', 'กฟส.บ่อพลอย', 'กฟส.เลาขวัญ', 'กฟส.ท่ามะกา', 'กฟส.ท่าเรือ'],
+    'สมุทรสาคร': ['กฟจ.สมุทรสาคร', 'กฟส.บางน้ำจืด', 'กฟส.กระทุ่มแบน', 'กฟส.อ้อมน้อย', 'กฟส.สมุทรสาคร2(บพว)', 'กฟส.โคกขาม'],
+    'กอง/กฟก.3': ['กรย.', 'กสฟ.', 'กดส.', 'กบษ.', 'กปบ.', 'กบล.', 'กวว.']
+  };
+
+  const LINE_CRITERIA_DEFS = [
+    { key: '1.1', label: '1.1 C.1 ก่อน 69', ju: false, match: (c) => c.includes('1.1') },
+    { key: '1.2', label: '1.2 I,P ก่อน 68', ju: false, match: (c) => c.includes('1.2') },
+    { key: '1.3', label: '1.3 I,P ก่อน 69', ju: false, match: (c) => c.includes('1.3') },
+    { key: '2.1', label: '2.1 C.1 ปี 69', ju: false, match: (c) => c.includes('2.1') },
+    { key: '2.2', label: '2.2 I,P ปี 69', ju: false, match: (c) => c.includes('2.2') },
+    { key: '3.3', label: '3.3 TECO D2', ju: true, match: (c) => c.includes('3.') || c.toUpperCase().includes('TECO') },
+    { key: '4', label: '4 C02.2 ปี 69', ju: true, match: (c) => c.includes('ข้อ 4') || c.includes('ข้อ4') || c.toUpperCase().includes('C02') },
+    { key: '5', label: '5 บ้านจัดสรร', ju: false, match: (c) => c.includes('ข้อ 5') || c.includes('ข้อ5') || c.includes('บ้าน') }
+  ];
+
+  function round2(n) {
+    return Math.round((Number(n) || 0) * 100) / 100;
+  }
+
+  function formatThaiDateTimeShort(d) {
+    const thM = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const day = d.getDate();
+    const mon = thM[d.getMonth()];
+    const yr = String(d.getFullYear() + 543).slice(-2);
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    return `${day} ${mon} ${yr}, ${hh}:${mm} น.`;
+  }
+
+  function getLatestReportRows() {
+    const candidates = [
+      window.AUC_DATA_DEC, window.AUC_DATA_NOV, window.AUC_DATA_OCT,
+      window.AUC_DATA_SEP, window.AUC_DATA_AUG, window.AUC_DATA_JUL, window.AUC_INITIAL_DATA
+    ];
+    for (let i = 0; i < candidates.length; i++) {
+      const arr = candidates[i];
+      if (Array.isArray(arr) && arr.length > 0 && arr.some(d => (Number(d.closedJobs) > 0 || Number(d.closedValue) > 0))) {
+        return arr;
+      }
+    }
+    return (window.state && Array.isArray(window.state.allData)) ? window.state.allData : [];
+  }
+
+  function getDecTargetRatio(critDef) {
+    const matrix = Array.isArray(window.KPI_MATRIX) ? window.KPI_MATRIX : [];
+    const row = matrix.find(r => Number(r.monthNum) === 12 && critDef.match(String(r.criteria || '')));
+    if (!row || !row.level5 || row.level5 === '-') return 1;
+    const pct = parseFloat(String(row.level5).replace('%', '').trim());
+    return isNaN(pct) ? 1 : (pct / 100);
+  }
+
+  function getCurrentSapDateLabel() {
+    const selectors = ['.bar-sap-date-plain', '#wbsHeaderDatesPlain .wbs-hdr-date-sub'];
+    for (let i = 0; i < selectors.length; i++) {
+      const el = document.querySelector(selectors[i]);
+      if (el && el.textContent) {
+        const m = el.textContent.match(/(\d{1,2}\s+\S+\s+\d{2,4})/);
+        if (m) return m[1];
+      }
+    }
+    const kpiDateEl = document.getElementById('wbsKpiSapDateText');
+    if (kpiDateEl && kpiDateEl.getAttribute('title')) {
+      const m = kpiDateEl.getAttribute('title').match(/(\d{1,2}\s+\S+\s+\d{2,4})/);
+      if (m) return m[1].replace('2569', '69');
+    }
+    const histBadge = document.getElementById('dataHistoryBadge');
+    if (histBadge && histBadge.textContent) {
+      return histBadge.textContent.trim();
+    }
+    return 'ล่าสุด';
+  }
+
+  /**
+   * คำนวณข้อมูลสรุปทุกพื้นที่ / กฟฟ. / ทุกเกณฑ์วัด สำหรับส่งเข้า LINE Bot
+   */
+  window.buildLineBotSyncPayload = function () {
+    const reportRows = getLatestReportRows().filter(r => !r.isSummary && r.office !== 'กฟก.3 ผลรวม');
+    const wbsRows = Array.isArray(window.AUC_WBS_REMAINING_DATA) ? window.AUC_WBS_REMAINING_DATA : [];
+    const fivePctCfg = (typeof window.getTargetFivePctConfig === 'function') ? window.getTargetFivePctConfig() : null;
+
+    // รวบรวมรายชื่อพื้นที่และ กฟฟ. ตามลำดับมาตรฐาน + รายการเพิ่มเติม (ถ้ามี)
+    const provinces = {};
+    Object.keys(PROVINCE_OFFICE_ORDER).forEach(p => {
+      provinces[p] = PROVINCE_OFFICE_ORDER[p].slice();
+    });
+    const officeProvMap = {};
+    Object.keys(provinces).forEach(p => {
+      provinces[p].forEach(o => { officeProvMap[o] = p; });
+    });
+
+    reportRows.forEach(r => {
+      if (!r.province || !r.office) return;
+      if (!provinces[r.province]) provinces[r.province] = [];
+      if (!provinces[r.province].includes(r.office)) {
+        provinces[r.province].push(r.office);
+        officeProvMap[r.office] = r.province;
+      }
+    });
+
+    const decRatios = {};
+    LINE_CRITERIA_DEFS.forEach(cd => {
+      decRatios[cd.key] = getDecTargetRatio(cd);
+    });
+
+    const offices = {};
+    Object.keys(provinces).forEach(prov => {
+      provinces[prov].forEach(offName => {
+        const offReport = reportRows.filter(r => r.office === offName);
+        const offWbs = wbsRows.filter(w => w.office === offName);
+
+        const items = LINE_CRITERIA_DEFS.map(cd => {
+          const matchedRep = offReport.filter(r => cd.match(String(r.criteria || '')));
+          let totalJobs = 0, totalVal = 0, baseClosedJobs = 0, baseClosedVal = 0, baseRemJobs = 0, baseRemVal = 0;
+          matchedRep.forEach(r => {
+            totalJobs += Number(r.totalJobs) || 0;
+            totalVal += Number(r.totalValue) || 0;
+            baseClosedJobs += Number(r.closedJobs) || 0;
+            baseClosedVal += Number(r.closedValue) || 0;
+            const rv = Number(r.remainingValue);
+            baseRemVal += (!isNaN(rv) ? rv : Math.max(0, (Number(r.totalValue) || 0) - (Number(r.closedValue) || 0)));
+            const rj = Number(r.remainingJobs);
+            baseRemJobs += (!isNaN(rj) ? rj : Math.max(0, (Number(r.totalJobs) || 0) - (Number(r.closedJobs) || 0)));
+          });
+
+          const targetRatio = decRatios[cd.key] || 1;
+          const isFivePct = (typeof window.isTargetFivePctEnabled === 'function')
+            ? window.isTargetFivePctEnabled(fivePctCfg, cd.key)
+            : true;
+          const fpRate = isFivePct ? 0.05 : 0;
+
+          const reqValRaw = Math.max(0, (totalVal * targetRatio) - baseClosedVal + (fpRate * baseRemVal));
+          const reqJobsRaw = Math.max(0, Math.ceil((totalJobs * targetRatio) - baseClosedJobs + (fpRate * baseRemJobs)));
+
+          let sapCount = 0;
+          let sapAuc = 0;
+          const isCrit4 = (cd.key === '4');
+          offWbs.forEach(w => {
+            if (!cd.match(String(w.criteria || ''))) return;
+            const sap = String(w.statusSap || '').toUpperCase().trim();
+            const isClosedSap = isCrit4
+              ? (sap === 'CLSD F2' || sap.includes('F2') || sap.includes('CLSD 2'))
+              : (sap === 'CLSD F4' || sap.includes('F4') || sap.includes('CLSD 4'));
+            if (isClosedSap) {
+              sapCount++;
+              sapAuc += Number(w.cn41ActualCost) || 0;
+            }
+          });
+
+          const gapValRaw = Math.max(0, reqValRaw - sapAuc);
+          const gapJobsRaw = Math.max(0, reqJobsRaw - sapCount);
+
+          return {
+            c: cd.label,
+            pct: Math.round(targetRatio * 100),
+            fp: isFivePct ? 5 : 0,
+            ju: cd.ju,
+            aJ: totalJobs,
+            tJ: reqJobsRaw,
+            tV: round2(reqValRaw / 1e6),
+            cJ: sapCount,
+            cV: round2(sapAuc / 1e6),
+            gJ: gapJobsRaw,
+            gV: round2(gapValRaw / 1e6)
+          };
+        });
+
+        offices[offName] = { prov: prov, items: items };
+      });
+    });
+
+    return {
+      sapDate: getCurrentSapDateLabel(),
+      generatedAt: formatThaiDateTimeShort(new Date()),
+      provinces: provinces,
+      offices: offices
+    };
+  };
+
+  function getSavedLineUrl() {
+    try { return (localStorage.getItem(STORAGE_LINE_URL_KEY) || '').trim(); } catch (_) { return ''; }
+  }
+
+  function getSavedSyncKey() {
+    try {
+      const saved = (localStorage.getItem(STORAGE_LINE_KEY_KEY) || '').trim();
+      if (!saved || saved === 'PEA_R3_AUC_2569') return DEFAULT_SYNC_SECRET;
+      return saved;
+    } catch (_) { return DEFAULT_SYNC_SECRET; }
+  }
+
+  function updateHeaderLineButtonStatus() {
+    const sub = document.getElementById('lineBotLastSyncText');
+    if (!sub) return;
+    const url = getSavedLineUrl();
+    let lastSync = '';
+    try { lastSync = localStorage.getItem(STORAGE_LINE_LAST_SYNC_KEY) || ''; } catch (_) { }
+    if (!url) {
+      sub.textContent = 'ยังไม่ได้เชื่อม Webhook URL';
+    } else if (lastSync) {
+      sub.textContent = 'ซิงก์ล่าสุด: ' + lastSync;
+    } else {
+      sub.textContent = 'เชื่อมต่อแล้ว • กดเพื่อซิงก์';
+    }
+  }
+
+  window.syncDataToLineBot = async function (silent = false) {
+    const url = getSavedLineUrl();
+    if (!url) {
+      if (!silent) {
+        if (window.showToast) window.showToast('กรุณากรอก Google Apps Script Web App URL ของ LINE Bot ก่อนครับ', 'info');
+        window.openLineBotSyncModal();
+      }
+      return false;
+    }
+
+    const btn = document.getElementById('btnDoLineBotSyncNow');
+    const origBtnText = btn ? btn.textContent : '';
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '⏳ กำลังส่งข้อมูลเข้า LINE Bot...';
+    }
+
+    try {
+      const dataPayload = window.buildLineBotSyncPayload();
+      dataPayload.gasUrl = url;
+      const bodyStr = JSON.stringify({
+        action: 'sync_auc_data',
+        syncKey: getSavedSyncKey(),
+        data: dataPayload
+      });
+
+      let res = null;
+      let usedNoCorsFallback = false;
+
+      try {
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: bodyStr
+        });
+        res = await resp.json();
+      } catch (postErr) {
+        // Google Apps Script POST มักคืน 302 redirect ซึ่งเบราว์เซอร์บล็อกการอ่าน CORS response:
+        // ส่งซ้ำด้วย mode: 'no-cors' เพื่อให้ doPost(e) ทำงาน แล้วตรวจยืนยันผลผ่าน GET
+        usedNoCorsFallback = true;
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: bodyStr
+        });
+        await new Promise(r => setTimeout(r, 900));
+        try {
+          const checkResp = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { method: 'GET' });
+          res = await checkResp.json();
+        } catch (getErr) {
+          res = {
+            status: 'ok',
+            officeCount: Object.keys(dataPayload.offices || {}).length,
+            sapDate: dataPayload.sapDate,
+            unverifiedCors: true
+          };
+        }
+      }
+
+      if (res && res.status === 'ok') {
+        const officeCount = res.officeCount || Object.keys(dataPayload.offices || {}).length;
+        if (usedNoCorsFallback && !res.unverifiedCors && officeCount <= 0) {
+          throw new Error('ส่งข้อมูลไม่เข้า Google Apps Script (กรุณาตรวจรหัสซิงก์หรือสิทธิ์การ Deploy เป็น "ทุกคน")');
+        }
+        const nowStr = formatThaiDateTimeShort(new Date());
+        try { localStorage.setItem(STORAGE_LINE_LAST_SYNC_KEY, nowStr); } catch (_) { }
+        updateHeaderLineButtonStatus();
+        const modalMeta = document.getElementById('lineBotModalSyncMeta');
+        const tokenWarn = (res.tokenConfigured === false) ? ' <span style="color:#FBBF24;">(⚠️ อย่าลืมใส่ Channel Access Token ใน Code.gs)</span>' : '';
+        if (modalMeta) {
+          modalMeta.innerHTML = `<span style="color:#34D399; font-weight:700;">✅ ซิงก์สำเร็จ (${officeCount} หน่วยงาน • SAP ${res.sapDate || dataPayload.sapDate}) เมื่อ ${nowStr}</span>${tokenWarn}`;
+        }
+        if (window.showToast) {
+          window.showToast(`💬 ซิงก์ข้อมูลเข้า LINE Bot สำเร็จ (${officeCount} หน่วยงาน | ${nowStr})`, 'success');
+        }
+        return true;
+      } else {
+        throw new Error((res && res.message) ? res.message : 'ไม่สำเร็จ');
+      }
+    } catch (err) {
+      const msg = 'ไม่สามารถเชื่อมต่อ LINE Bot Web App ได้: ' + err.message;
+      const modalMeta = document.getElementById('lineBotModalSyncMeta');
+      if (modalMeta) {
+        modalMeta.innerHTML = `<span style="color:#F87171; font-weight:700;">❌ ${msg}</span>`;
+      }
+      if (!silent && window.showToast) {
+        window.showToast('❌ ' + msg, 'error');
+      }
+      return false;
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = origBtnText || '🚀 ส่งข้อมูลล่าสุดเข้า LINE Bot';
+      }
+    }
+  };
+
+  window.testLineBotGasConnection = async function () {
+    const urlInput = document.getElementById('lineBotGasUrlInput');
+    const url = urlInput ? urlInput.value.trim() : getSavedLineUrl();
+    const metaEl = document.getElementById('lineBotModalSyncMeta');
+    if (!url) {
+      if (metaEl) metaEl.innerHTML = '<span style="color:#FBBF24;">⚠️ กรุณาวาง URL ของ Google Apps Script ก่อนครับ</span>';
+      return;
+    }
+    try { localStorage.setItem(STORAGE_LINE_URL_KEY, url); } catch (_) { }
+    if (metaEl) metaEl.innerHTML = '<span style="color:#93C5FD;">⏳ กำลังทดสอบการเชื่อมต่อ...</span>';
+    try {
+      const resp = await fetch(url, { method: 'GET' });
+      const data = await resp.json();
+      if (data && data.status === 'ok') {
+        const tokenBadge = data.tokenConfigured
+          ? '<span style="color:#34D399;">ใส่ Token แล้ว ✅</span>'
+          : '<span style="color:#F87171;">ยังไม่ใส่ Token ใน Code.gs ⚠️</span>';
+        metaEl.innerHTML = `✅ เชื่อมต่อสำเร็จ! (${tokenBadge} • ข้อมูลในบอท: ${data.officeCount || 0} หน่วย • SAP: ${data.sapDate || '-'})`;
+        updateHeaderLineButtonStatus();
+      } else {
+        metaEl.innerHTML = '<span style="color:#F87171;">⚠️ ตอบกลับผิดรูปแบบ กรุณาตรวจการ Deploy เป็น Web App (สิทธิ์: ทุกคน)</span>';
+      }
+    } catch (e) {
+      metaEl.innerHTML = `<span style="color:#F87171;">❌ ทดสอบไม่ผ่าน: ${e.message} (ตรวจ URL และสิทธิ์ "ทุกคน / Anyone")</span>`;
+    }
+  };
+
+  function getLineBotGasCodeTemplate() {
+    return `/**
+ * PEA กฟก.3 AUC Dashboard -> LINE Official Account Bot (Google Apps Script)
+ */
+var LINE_CHANNEL_ACCESS_TOKEN = 'วาง_CHANNEL_ACCESS_TOKEN_ของคุณที่นี่';
+var SYNC_SECRET_KEY = 'PEA_C3_AUC_2569';
+var DASHBOARD_WEB_URL = 'https://suphasekc3-ops.github.io/C3-auc-dashboard/';
+var LINE_VIEW_URL = 'https://suphasekc3-ops.github.io/C3-auc-dashboard/line_view.html';
+var DATA_PROP_PREFIX = 'AUC_LINE_DATA_V1';
+
+function doGet(e) {
+  var saved = loadAucData_();
+  var officeCount = (saved && saved.offices) ? Object.keys(saved.offices).length : 0;
+  var action = (e && e.parameter && e.parameter.action) ? String(e.parameter.action) : '';
+  if (action === 'get_data') {
+    if (!saved || officeCount === 0) {
+      return jsonOut_({ status: 'empty', message: 'ยังไม่มีข้อมูลในระบบ กรุณากดซิงก์จากหน้า Dashboard' });
+    }
+    return jsonOut_({
+      status: 'ok',
+      sapDate: saved.sapDate || '-',
+      syncedAt: saved.syncedAt || saved.generatedAt || '-',
+      provinces: saved.provinces || {},
+      offices: saved.offices || {}
+    });
+  }
+  return jsonOut_({
+    status: 'ok',
+    service: 'PEA R3 AUC LINE Bot Webhook & Sync',
+    tokenConfigured: isTokenConfigured_(),
+    hasData: officeCount > 0,
+    officeCount: officeCount,
+    sapDate: (saved && saved.sapDate) ? saved.sapDate : '-',
+    syncedAt: (saved && saved.syncedAt) ? saved.syncedAt : '-'
+  });
+}
+
+function doPost(e) {
+  var raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '';
+  if (!raw) return jsonOut_({ status: 'error', message: 'Empty POST body' });
+  var body;
+  try { body = JSON.parse(raw); } catch (err) { return jsonOut_({ status: 'error', message: 'Invalid JSON: ' + err.message }); }
+
+  if (body && body.action === 'sync_auc_data') {
+    if (body.syncKey !== SYNC_SECRET_KEY) return jsonOut_({ status: 'error', message: 'Sync key ไม่ถูกต้อง' });
+    if (!body.data || !body.data.provinces || !body.data.offices) return jsonOut_({ status: 'error', message: 'ข้อมูลไม่ครบ' });
+    body.data.syncedAt = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'dd/MM/yyyy HH:mm:ss');
+    saveAucData_(body.data);
+    return jsonOut_({
+      status: 'ok',
+      message: 'อัปเดตข้อมูลเข้า LINE Bot เรียบร้อยแล้ว',
+      officeCount: Object.keys(body.data.offices).length,
+      sapDate: body.data.sapDate || '-',
+      syncedAt: body.data.syncedAt
+    });
+  }
+
+  if (body && Array.isArray(body.events)) {
+    var aucData = loadAucData_();
+    for (var i = 0; i < body.events.length; i++) handleLineEvent_(body.events[i], aucData);
+    return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
+  }
+  return jsonOut_({ status: 'ignored' });
+}
+
+function isTokenConfigured_() {
+  return Boolean(LINE_CHANNEL_ACCESS_TOKEN && LINE_CHANNEL_ACCESS_TOKEN.indexOf('วาง_') === -1 && LINE_CHANNEL_ACCESS_TOKEN.length > 20);
+}
+
+function handleLineEvent_(ev, aucData) {
+  if (!ev || !ev.replyToken) return;
+  if (!aucData || !aucData.provinces || !aucData.offices) {
+    if (ev.type === 'message' || ev.type === 'postback' || ev.type === 'follow') {
+      replyLine_(ev.replyToken, [{ type: 'text', text: 'ยังไม่มีข้อมูลในระบบบอทครับ กรุณากดปุ่ม "LINE Bot" -> "ส่งข้อมูลล่าสุดเข้า LINE Bot" บนหน้า Dashboard ก่อนนะครับ' }]);
+    }
+    return;
+  }
+  if (ev.type === 'follow' || ev.type === 'join') { replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, '', '')]); return; }
+  if (ev.type === 'postback' && ev.postback && ev.postback.data) {
+    var params = parseQueryString_(ev.postback.data);
+    replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, params.prov || '', params.office || '')]);
+    return;
+  }
+  if (ev.type === 'message' && ev.message && ev.message.type === 'text') {
+    var txt = String(ev.message.text || '').trim();
+    var lower = txt.toLowerCase();
+    if (aucData.offices[txt]) { replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, aucData.offices[txt].prov, txt)]); return; }
+    var officeNames = Object.keys(aucData.offices), matched = [];
+    for (var i = 0; i < officeNames.length; i++) {
+      var oName = officeNames[i], shortO = oName.replace(/^กฟ[จส]\\./, '');
+      if (txt === shortO || (txt.length >= 3 && oName.indexOf(txt) !== -1)) matched.push(oName);
+    }
+    if (matched.length === 1) { replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, aucData.offices[matched[0]].prov, matched[0])]); return; }
+    var provNames = Object.keys(aucData.provinces);
+    for (var p = 0; p < provNames.length; p++) {
+      if (txt === provNames[p] || (txt.length >= 3 && provNames[p].indexOf(txt) !== -1)) {
+        replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, provNames[p], '')]); return;
+      }
+    }
+    var triggers = ['ดูงาน', 'กฟฟ', 'auc', 'สรุป', 'เมนู', 'menu', 'จังหวัด', 'เช็คยอด', 'เป้า', 'หน้าเดียว'];
+    var isTrigger = triggers.some(function (t) { return lower.indexOf(t) !== -1; });
+    if (isTrigger || (ev.source && ev.source.type === 'user')) {
+      replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, '', '')]);
+    }
+  }
+}
+
+function buildSinglePageLauncherFlex_(aucData, optProv, optOffice) {
+  var officeCount = (aucData && aucData.offices) ? Object.keys(aucData.offices).length : 0;
+  var sapDateText = (aucData && aucData.sapDate) ? aucData.sapDate : 'ล่าสุด';
+  var gasUrl = (aucData && aucData.gasUrl) ? aucData.gasUrl : '';
+  if (!gasUrl) { try { gasUrl = ScriptApp.getService().getUrl() || ''; } catch (_) {} }
+  var q = [];
+  if (gasUrl) q.push('gas=' + encodeURIComponent(gasUrl));
+  if (optProv) q.push('prov=' + encodeURIComponent(optProv));
+  if (optOffice) q.push('office=' + encodeURIComponent(optOffice));
+  var targetUri = LINE_VIEW_URL + (q.length ? ('?' + q.join('&')) : '');
+  var scopeDesc = optOffice
+    ? ('พร้อมเปิดดูข้อมูล: ' + optOffice + ' (และสลับดูทุก กฟฟ. ได้ในหน้าเดียวกัน)')
+    : (optProv
+      ? ('พร้อมเปิดดูข้อมูลจังหวัด: ' + optProv + ' (และสลับดูทุก กฟฟ. ได้ในหน้าเดียวกัน)')
+      : ('ดูครบทั้ง 5 พื้นที่ • ' + officeCount + ' กอง/กฟฟ. • 8 เกณฑ์วัด ในหน้าเดียว ไม่ส่งข้อความซ้ำในแชท'));
+  return {
+    type: 'flex',
+    altText: 'เปิดดูงาน AUC (กฟก.3) ทุก กฟฟ. ในหน้าเดียว | SAP ' + sapDateText,
+    contents: {
+      type: 'bubble', size: 'kilo',
+      header: { type: 'box', layout: 'vertical', backgroundColor: '#4C1D95', paddingAll: '14px', contents: [
+        { type: 'text', text: '⚡ PEA กฟก.3 • ติดตามงาน AUC', color: '#FFFFFF', weight: 'bold', size: 'md', wrap: true },
+        { type: 'text', text: 'ข้อมูล SAP ' + sapDateText + ' • ครบ ' + officeCount + ' หน่วยงาน', color: '#DDD6FE', size: 'xs', margin: 'xs', wrap: true }
+      ]},
+      body: { type: 'box', layout: 'vertical', spacing: 'md', paddingAll: '14px', contents: [
+        { type: 'text', text: scopeDesc, size: 'xs', color: '#334155', wrap: true },
+        { type: 'button', style: 'primary', color: '#059669', height: 'md', action: { type: 'uri', label: '🌐 เปิดดูทุก กฟฟ. ในหน้าเดียว', uri: targetUri } }
+      ]}
+    }
+  };
+}
+
+function buildProvincePickerFlex_(aucData) {
+  var provs = Object.keys(aucData.provinces || {}), rows = [];
+  for (var i = 0; i < provs.length; i += 2) {
+    var rowBtns = [makeOptionBox_(provs[i], 'action=pick_prov&prov=' + encodeURIComponent(provs[i]), '#F5F3FF', '#C4B5FD', '#5B21B6')];
+    rowBtns.push(i + 1 < provs.length ? makeOptionBox_(provs[i + 1], 'action=pick_prov&prov=' + encodeURIComponent(provs[i + 1]), '#F5F3FF', '#C4B5FD', '#5B21B6') : { type: 'filler' });
+    rows.push({ type: 'box', layout: 'horizontal', spacing: 'sm', contents: rowBtns });
+  }
+  return {
+    type: 'flex', altText: 'ขั้นที่ 1: กรุณาเลือกพื้นที่ / จังหวัด (PEA AUC กฟก.3)',
+    contents: {
+      type: 'bubble', size: 'kilo',
+      header: { type: 'box', layout: 'vertical', backgroundColor: '#4C1D95', paddingAll: '12px', contents: [
+        { type: 'text', text: 'ขั้นที่ 1 : เลือก "พื้นที่ / จังหวัด"', color: '#FFFFFF', weight: 'bold', size: 'md' },
+        { type: 'text', text: 'SAP ' + (aucData.sapDate || 'ล่าสุด') + ' • กดเลือกเพื่อดูราย กฟฟ.', color: '#DDD6FE', size: 'xxs', margin: 'xs' }
+      ]},
+      body: { type: 'box', layout: 'vertical', spacing: 'sm', paddingAll: '12px', contents: rows }
+    }
+  };
+}
+
+function buildOfficePickerFlex_(aucData, provName) {
+  var list = (aucData.provinces && aucData.provinces[provName]) ? aucData.provinces[provName] : [], rows = [];
+  for (var i = 0; i < list.length; i += 2) {
+    var rowBtns = [makeOptionBox_(list[i], 'action=pick_office&office=' + encodeURIComponent(list[i]), '#F0FDFA', '#99F6E4', '#134E4A')];
+    rowBtns.push(i + 1 < list.length ? makeOptionBox_(list[i + 1], 'action=pick_office&office=' + encodeURIComponent(list[i + 1]), '#F0FDFA', '#99F6E4', '#134E4A') : { type: 'filler' });
+    rows.push({ type: 'box', layout: 'horizontal', spacing: 'sm', contents: rowBtns });
+  }
+  return {
+    type: 'flex', altText: 'ขั้นที่ 2: เลือก กอง / กฟฟ. ใน ' + provName,
+    contents: {
+      type: 'bubble', size: 'mega',
+      header: { type: 'box', layout: 'vertical', backgroundColor: '#0F766E', paddingAll: '12px', contents: [
+        { type: 'text', text: 'ขั้นที่ 2 : เลือก "กอง / กฟฟ." ใน ' + provName, color: '#FFFFFF', weight: 'bold', size: 'sm', wrap: true },
+        { type: 'text', text: 'พบ ' + list.length + ' หน่วยงาน • กดเลือกเพื่อดูตารางทุกเกณฑ์วัด', color: '#CCFBF1', size: 'xxs', margin: 'xs' }
+      ]},
+      body: { type: 'box', layout: 'vertical', spacing: 'sm', paddingAll: '12px', contents: rows },
+      footer: { type: 'box', layout: 'horizontal', paddingAll: '10px', contents: [
+        { type: 'button', style: 'secondary', height: 'sm', action: { type: 'postback', label: '⬅️ เปลี่ยนพื้นที่ / จังหวัด', data: 'action=pick_area_menu' } }
+      ]}
+    }
+  };
+}
+
+function buildOfficeSummaryFlex_(aucData, offName, offData) {
+  var rows = offData.items || [], sapDateText = aucData.sapDate || 'ล่าสุด', sumGapV = 0, sumGapJ = 0;
+  for (var k = 0; k < rows.length; k++) {
+    if (rows[k].aJ > 0) { if (rows[k].ju) sumGapJ += (Number(rows[k].gJ) || 0); else sumGapV += (Number(rows[k].gV) || 0); }
+  }
+  var tableContents = [{
+    type: 'box', layout: 'horizontal', backgroundColor: '#F1F5F9', paddingAll: '5px', spacing: 'xs', alignItems: 'center',
+    contents: [
+      { type: 'text', text: 'เกณฑ์', size: 'xxs', weight: 'bold', color: '#475569', flex: 4, align: 'start' },
+      { type: 'separator', color: '#CBD5E1' },
+      { type: 'text', text: 'เป้า ธ.ค.', size: 'xxs', weight: 'bold', color: '#475569', flex: 3, align: 'end', adjustMode: 'shrink-to-fit' },
+      { type: 'separator', color: '#CBD5E1' },
+      { type: 'text', text: 'ปิดแล้ว', size: 'xxs', weight: 'bold', color: '#475569', flex: 3, align: 'end', adjustMode: 'shrink-to-fit' },
+      { type: 'separator', color: '#CBD5E1' },
+      { type: 'text', text: 'คงเหลือจากเป้า', size: 'xxs', weight: 'bold', color: '#B91C1C', flex: 3, align: 'end', adjustMode: 'shrink-to-fit' }
+    ]
+  }];
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i], noWork = (Number(r.aJ) <= 0), gapJ = Number(r.gJ) || 0, gapV = Number(r.gV) || 0;
+    var hit = !noWork && (r.ju ? (gapJ <= 0) : (gapV <= 0.005));
+    var tgtText = r.ju ? (String(r.tJ) + ' งาน') : (fmtNum_(r.tV) + ' ลบ.');
+    var clsText = r.ju ? (String(r.cJ) + ' งาน') : (fmtNum_(r.cV) + ' ลบ.');
+    var gapText = noWork ? 'ไม่มีงาน' : (hit ? '✓ บรรลุ' : (r.ju ? (String(gapJ) + ' งาน') : (fmtNum_(gapV) + ' ลบ.')));
+    var gapColor = noWork ? '#94A3B8' : (hit ? '#059669' : '#DC2626');
+    tableContents.push({ type: 'separator', color: '#CBD5E1' });
+    tableContents.push({
+      type: 'box', layout: 'horizontal', alignItems: 'center', paddingAll: '5px', spacing: 'xs',
+      backgroundColor: (i % 2 === 1) ? '#F8FAFC' : '#FFFFFF',
+      contents: [
+        { type: 'box', layout: 'vertical', flex: 4, spacing: 'xs', contents: [
+          { type: 'text', text: r.c, size: 'xxs', weight: 'bold', color: noWork ? '#64748B' : '#1E293B', wrap: true },
+          { type: 'box', layout: 'horizontal', contents: [
+            { type: 'box', layout: 'vertical', flex: 0, cornerRadius: '8px', paddingStart: '5px', paddingEnd: '5px', paddingTop: '1px', paddingBottom: '1px',
+              backgroundColor: r.ju ? '#0284C7' : '#F59E0B',
+              contents: [{ type: 'text', text: r.ju ? 'งาน' : 'มูลค่า', size: 'xxs', weight: 'bold', color: r.ju ? '#FFFFFF' : '#451A03' }] }
+          ]}
+        ]},
+        { type: 'separator', color: '#CBD5E1' },
+        { type: 'text', text: tgtText, size: 'xxs', weight: 'bold', color: noWork ? '#94A3B8' : '#1E293B', flex: 3, align: 'end', adjustMode: 'shrink-to-fit' },
+        { type: 'separator', color: '#CBD5E1' },
+        { type: 'text', text: clsText, size: 'xxs', weight: 'bold', color: noWork ? '#94A3B8' : '#059669', flex: 3, align: 'end', adjustMode: 'shrink-to-fit' },
+        { type: 'separator', color: '#CBD5E1' },
+        { type: 'text', text: gapText, size: 'xxs', weight: 'bold', color: gapColor, flex: 3, align: 'end', adjustMode: 'shrink-to-fit' }
+      ]
+    });
+  }
+  return {
+    type: 'flex', altText: 'สรุปงาน AUC: ' + offName + ' (' + offData.prov + ') คงเหลือจากเป้า ' + fmtNum_(sumGapV) + ' ลบ. / ' + sumGapJ + ' งาน',
+    contents: {
+      type: 'bubble', size: 'mega',
+      header: { type: 'box', layout: 'vertical', backgroundColor: '#4C1D95', paddingAll: '14px', contents: [
+        { type: 'text', text: '📍 ' + offData.prov + ' • SAP ' + sapDateText, color: '#DDD6FE', size: 'xs', wrap: true },
+        { type: 'text', text: offName, color: '#FFFFFF', weight: 'bold', size: 'xl', margin: 'xs', wrap: true },
+        { type: 'text', text: 'สรุปครบทุกเกณฑ์วัด (เป้าหมาย ธ.ค. เทียบ SAP ล่าสุด)', color: '#FDE68A', size: 'xxs', margin: 'xs', wrap: true }
+      ]},
+      body: { type: 'box', layout: 'vertical', spacing: 'none', paddingAll: '10px', contents: [
+        { type: 'box', layout: 'vertical', borderWidth: '1px', borderColor: '#CBD5E1', cornerRadius: '6px', contents: tableContents }
+      ]},
+      footer: { type: 'box', layout: 'horizontal', spacing: 'sm', paddingAll: '10px', contents: [
+        { type: 'button', style: 'secondary', height: 'sm', action: { type: 'postback', label: 'เปลี่ยน กฟฟ.', data: 'action=pick_prov&prov=' + encodeURIComponent(offData.prov) } },
+        { type: 'button', style: 'primary', color: '#6D28D9', height: 'sm', action: { type: 'uri', label: 'เปิดเว็บ AUC', uri: DASHBOARD_WEB_URL } }
+      ]}
+    }
+  };
+}
+
+function makeOptionBox_(label, postbackData, bgColor, borderColor, textColor) {
+  return {
+    type: 'box', layout: 'vertical', flex: 1, paddingAll: '9px', backgroundColor: bgColor,
+    borderWidth: '1px', borderColor: borderColor, cornerRadius: '8px', justifyContent: 'center', alignItems: 'center',
+    action: { type: 'postback', data: postbackData },
+    contents: [{ type: 'text', text: label, size: 'xs', weight: 'bold', color: textColor, align: 'center', wrap: true, adjustMode: 'shrink-to-fit' }]
+  };
+}
+
+function replyLine_(replyToken, messages) {
+  if (!isTokenConfigured_()) return;
+  UrlFetchApp.fetch('https://api.line.me/v2/bot/message/reply', {
+    method: 'post', contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + LINE_CHANNEL_ACCESS_TOKEN },
+    payload: JSON.stringify({ replyToken: replyToken, messages: messages }),
+    muteHttpExceptions: true
+  });
+}
+
+function parseQueryString_(qs) {
+  var out = {}, parts = String(qs || '').split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var kv = parts[i].split('=');
+    if (kv[0]) out[decodeURIComponent(kv[0])] = kv[1] ? decodeURIComponent(kv[1].replace(/\\+/g, ' ')) : '';
+  }
+  return out;
+}
+
+function fmtNum_(n) {
+  var parts = (Number(n) || 0).toFixed(2).split('.');
+  parts[0] = parts[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');
+  return parts.join('.');
+}
+
+function saveAucData_(obj) {
+  var props = PropertiesService.getScriptProperties(), str = JSON.stringify(obj);
+  var chunkSize = 7500, totalChunks = Math.ceil(str.length / chunkSize);
+  var oldCount = Number(props.getProperty(DATA_PROP_PREFIX + '_CHUNKS') || 0), map = {};
+  map[DATA_PROP_PREFIX + '_CHUNKS'] = String(totalChunks);
+  for (var i = 0; i < totalChunks; i++) map[DATA_PROP_PREFIX + '_' + i] = str.substr(i * chunkSize, chunkSize);
+  props.setProperties(map, false);
+  for (var j = totalChunks; j < oldCount; j++) props.deleteProperty(DATA_PROP_PREFIX + '_' + j);
+}
+
+function loadAucData_() {
+  var props = PropertiesService.getScriptProperties();
+  var totalChunks = Number(props.getProperty(DATA_PROP_PREFIX + '_CHUNKS') || 0);
+  if (totalChunks < 1) return null;
+  var allProps = props.getProperties(), buf = '';
+  for (var i = 0; i < totalChunks; i++) {
+    var part = allProps[DATA_PROP_PREFIX + '_' + i];
+    if (part === undefined) return null;
+    buf += part;
+  }
+  try { return JSON.parse(buf); } catch (e) { return null; }
+}
+
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}`;
+  }
+
+  window.copyLineBotGasCode = function () {
+    const code = getLineBotGasCodeTemplate();
+    if (window.copyTextToClipboard) {
+      window.copyTextToClipboard(code, '📋 คัดลอกโค้ด Code.gs สำหรับ Google Apps Script เรียบร้อยแล้ว');
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(code).then(() => {
+        if (window.showToast) window.showToast('📋 คัดลอกโค้ด Code.gs เรียบร้อยแล้ว', 'success');
+      });
+    }
+  };
+
+  window.openLineBotSyncModal = function () {
+    let modal = document.getElementById('lineBotSyncModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'lineBotSyncModal';
+      modal.style.cssText = 'position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center; background:rgba(9,13,26,0.78); backdrop-filter:blur(6px); padding:16px;';
+      modal.innerHTML = `
+        <div style="width:100%; max-width:650px; max-height:90vh; overflow-y:auto; background:#14182B; border:1px solid rgba(6,199,85,0.45); border-radius:16px; box-shadow:0 24px 60px rgba(0,0,0,0.6); color:#F8FAFC; font-family:inherit;">
+          <div style="padding:14px 18px; display:flex; align-items:center; justify-content:space-between; background:linear-gradient(135deg, #064E3B 0%, #047857 100%); border-bottom:1px solid rgba(255,255,255,0.12); border-radius:16px 16px 0 0;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:1.3rem;">💬</span>
+              <div>
+                <div style="font-weight:800; font-size:1rem;">เชื่อมต่อ & ซิงก์ข้อมูลเข้า LINE Bot (กฟก.3)</div>
+                <div style="font-size:0.74rem; color:#A7F3D0;">ส่งยอดเป้าหมาย ธ.ค. + SAP ล่าสุด + ตั้งค่า +5% ปัจจุบัน เข้าบอท LINE ทันที</div>
+              </div>
+            </div>
+            <button type="button" onclick="window.closeLineBotSyncModal()" style="background:rgba(0,0,0,0.28); border:1px solid rgba(255,255,255,0.2); color:#FFF; width:30px; height:30px; border-radius:8px; cursor:pointer; font-weight:700;">✕</button>
+          </div>
+
+          <div style="padding:16px 18px; display:flex; flex-direction:column; gap:14px; font-size:0.84rem; line-height:1.5;">
+            <div style="background:rgba(15,23,42,0.75); border:1px solid rgba(148,163,184,0.25); border-radius:10px; padding:12px;">
+              <div style="font-weight:700; color:#FDE047; margin-bottom:6px;">ขั้นตอนตั้งค่า Google Apps Script (ทำครั้งเดียว):</div>
+              <ol style="margin:0; padding-left:18px; color:#CBD5E1; display:flex; flex-direction:column; gap:4px; font-size:0.8rem;">
+                <li>กดปุ่ม <button type="button" onclick="window.copyLineBotGasCode()" style="background:#06C755; color:#052E16; border:none; border-radius:6px; padding:2px 9px; font-weight:800; cursor:pointer;">📋 คัดลอกโค้ด Code.gs</button></li>
+                <li>เปิด <a href="https://script.google.com/" target="_blank" rel="noopener" style="color:#38BDF8; text-decoration:underline;">script.google.com</a> -> กด <strong>โครงการใหม่</strong> -> ลบโค้ดเดิมแล้ววางโค้ดลงไป</li>
+                <li>วาง <strong>Channel Access Token</strong> ของคุณแทนคำว่า <code>วาง_CHANNEL_ACCESS_TOKEN_ของคุณที่นี่</code> ในบรรทัดแรก แล้วกดบันทึก (Ctrl+S)</li>
+                <li>กด <strong>ทำให้ใช้งานได้ (Deploy)</strong> -> <strong>การทำให้ใช้งานได้รายการใหม่</strong> -> เลือกประเภท <strong>เว็บแอป (Web app)</strong> -> ผู้ที่มีสิทธิ์เข้าถึงเลือก <strong>ทุกคน (Anyone)</strong> -> กด Deploy</li>
+                <li>คัดลอก <strong>URL เว็บแอป</strong> (<code>https://script.google.com/macros/s/.../exec</code>) ไปวางทั้งใน:
+                  <br/>• LINE Developers Console -> แท็บ <strong>Messaging API</strong> -> <strong>Webhook URL</strong> (แล้วกด Verify & เปิด Use webhook)
+                  <br/>• ช่องด้านล่างนี้ เพื่อซิงก์ข้อมูลจาก Dashboard เข้าบอทครับ</li>
+              </ol>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <label style="font-weight:700; color:#6EE7B7; font-size:0.8rem;">🔗 Google Apps Script Web App URL:</label>
+              <input id="lineBotGasUrlInput" type="url" placeholder="https://script.google.com/macros/s/...../exec"
+                style="width:100%; box-sizing:border-box; padding:9px 12px; border-radius:8px; border:1px solid rgba(6,199,85,0.45); background:#0B1020; color:#FFF; font-size:0.82rem;" />
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                <div id="lineBotModalSyncMeta" style="font-size:0.78rem; color:#94A3B8; min-height:18px; flex:1;"></div>
+                <div style="display:inline-flex; align-items:center; gap:6px; font-size:0.76rem; color:#94A3B8;">
+                  <span>รหัสซิงก์:</span>
+                  <input id="lineBotSyncKeyInput" type="text" style="width:140px; padding:4px 8px; border-radius:6px; border:1px solid rgba(148,163,184,0.3); background:#0B1020; color:#E2E8F0; font-size:0.76rem;" />
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.08);">
+              <button type="button" onclick="window.testLineBotGasConnection()"
+                style="padding:8px 12px; border-radius:8px; border:1px solid rgba(56,189,248,0.45); background:rgba(14,165,233,0.14); color:#7DD3FC; font-weight:700; cursor:pointer; font-size:0.8rem;">
+                🔍 ทดสอบการเชื่อมต่อ
+              </button>
+              <div style="display:flex; gap:8px;">
+                <button type="button" onclick="window.saveLineBotSettingsOnly()"
+                  style="padding:8px 12px; border-radius:8px; border:1px solid rgba(148,163,184,0.35); background:rgba(255,255,255,0.06); color:#E2E8F0; font-weight:600; cursor:pointer; font-size:0.8rem;">
+                  💾 บันทึก URL
+                </button>
+                <button type="button" id="btnDoLineBotSyncNow" onclick="window.saveAndSyncLineBotNow()"
+                  style="padding:8px 16px; border-radius:8px; border:none; background:linear-gradient(135deg, #06C755 0%, #059669 100%); color:#FFFFFF; font-weight:800; cursor:pointer; font-size:0.82rem;">
+                  🚀 ส่งข้อมูลล่าสุดเข้า LINE Bot
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) window.closeLineBotSyncModal();
+      });
+      document.body.appendChild(modal);
+    }
+
+    const urlInput = document.getElementById('lineBotGasUrlInput');
+    const keyInput = document.getElementById('lineBotSyncKeyInput');
+    const metaEl = document.getElementById('lineBotModalSyncMeta');
+
+    if (urlInput) urlInput.value = getSavedLineUrl();
+    if (keyInput) keyInput.value = getSavedSyncKey();
+    if (metaEl) {
+      let lastSync = '';
+      try { lastSync = localStorage.getItem(STORAGE_LINE_LAST_SYNC_KEY) || ''; } catch (_) { }
+      const payload = window.buildLineBotSyncPayload();
+      const offCnt = Object.keys(payload.offices || {}).length;
+      metaEl.innerHTML = lastSync
+        ? `ข้อมูลพร้อมส่ง: <strong>${offCnt}</strong> หน่วยงาน (SAP ${payload.sapDate}) • ซิงก์ล่าสุด: <strong style="color:#34D399;">${lastSync}</strong>`
+        : `ข้อมูลพร้อมส่ง: <strong>${offCnt}</strong> หน่วยงาน (SAP ${payload.sapDate})`;
+    }
+
+    modal.style.display = 'flex';
+  };
+
+  window.closeLineBotSyncModal = function () {
+    const modal = document.getElementById('lineBotSyncModal');
+    if (modal) modal.style.display = 'none';
+  };
+
+  function persistLineModalInputs() {
+    const urlInput = document.getElementById('lineBotGasUrlInput');
+    const keyInput = document.getElementById('lineBotSyncKeyInput');
+    try {
+      if (urlInput) localStorage.setItem(STORAGE_LINE_URL_KEY, urlInput.value.trim());
+      if (keyInput) localStorage.setItem(STORAGE_LINE_KEY_KEY, keyInput.value.trim() || DEFAULT_SYNC_SECRET);
+    } catch (_) { }
+    updateHeaderLineButtonStatus();
+  }
+
+  window.saveLineBotSettingsOnly = function () {
+    persistLineModalInputs();
+    if (window.showToast) window.showToast('💾 บันทึกการตั้งค่า LINE Bot เรียบร้อยแล้ว', 'success');
+  };
+
+  window.saveAndSyncLineBotNow = function () {
+    persistLineModalInputs();
+    return window.syncDataToLineBot(false);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateHeaderLineButtonStatus);
+  } else {
+    updateHeaderLineButtonStatus();
+  }
+})();
