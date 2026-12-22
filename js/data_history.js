@@ -183,18 +183,18 @@
       groupNo: '07',
       name: '07 พัสดุค้างเบิก CN52N.xlsx',
       category: 'SAP CN52N Pending Materials',
-      importDate: '2026-12-15 09:19:13',
-      importDateTh: '15 ธ.ค. 2569, 09:19 น.',
-      lastModifiedTh: '15 ธ.ค. 2569, 09:19 น. (ไฟล์ล่าสุด)',
-      sizeText: '3.74 MB',
-      recordCount: 43511,
+      importDate: '2026-12-22 15:27:00',
+      importDateTh: '22 ธ.ค. 2569, 15:27 น.',
+      lastModifiedTh: '22 ธ.ค. 2569, 15:22 น. (ไฟล์ล่าสุด)',
+      sizeText: '3.57 MB',
+      recordCount: 41724,
       status: 'active',
       statusText: 'เชื่อม WBS ไฟล์ 03 & 04 สำเร็จ 100%',
       storageFile: 'js/data_materials_07.js',
       storageVar: 'window.AUC_MAT07_COMPACT',
       icon: '📦',
       badgeColor: '#0EA5E9',
-      description: 'รายงานพัสดุค้างเบิก SAP CN52N ทั้งหมด (ชีท Sheet1) เฉพาะ Mvt 281 ทั้งหมด 43,511 รายการ (958 งาน WBS, 489 รหัสวัสดุ / หมวด 1* 462 รหัส, แสดงหมวด 1* 41,650 รายการ, ค้างเบิก > 0 จำนวน 4,609 รายการ) เชื่อมกับไฟล์ 03 ผ่านคอลัมน์ องค์ประกอบ WBS และเชื่อมไฟล์ 04 ผ่านคอลัมน์ ข้อกำหนดโครงการ /WBS แสดงในเมนู รายการพัสดุ',
+      description: 'รายงานพัสดุค้างเบิก SAP CN52N ทั้งหมด (ชีท Sheet1) เฉพาะ Mvt 281 ทั้งหมด 41,724 รายการ (919 งาน WBS, 482 รหัสวัสดุ / หมวด 1* 458 รหัส, แสดงหมวด 1* 39,936 รายการ, ค้างเบิก > 0 จำนวน 4,229 รายการ) เชื่อมกับไฟล์ 03 ผ่านคอลัมน์ องค์ประกอบ WBS และเชื่อมไฟล์ 04 ผ่านคอลัมน์ ข้อกำหนดโครงการ /WBS แสดงในเมนู รายการพัสดุ',
       rulesHtml: `<div style="background:rgba(15,23,42,0.85); border:1px solid rgba(14,165,233,0.35); border-radius:8px; padding:0.65rem 0.85rem; font-size:0.8rem; line-height:1.5;">
   <div style="font-weight:700; color:#38BDF8; margin-bottom:0.45rem; display:flex; align-items:center; gap:0.35rem;">
     <span>📋 เงื่อนไขสรุปการประมวลผล (แสดง / ไม่แสดง ข้อมูลในระบบ):</span>
@@ -203,7 +203,7 @@
     <div style="display:flex; align-items:flex-start; gap:0.45rem; background:rgba(16,185,129,0.12); padding:0.45rem 0.65rem; border-radius:6px; border-left:3px solid #10B981;">
       <span style="color:#10B981; font-weight:800; font-size:0.85rem; flex-shrink:0;">✅ แสดง:</span>
       <div style="color:#E2E8F0;">
-        <span style="color:#6EE7B7; font-weight:700;">• รหัสพัสดุเฉพาะหมวด 1*</span> (อุปกรณ์หลักระบบจำหน่าย/สายส่ง/หม้อแปลง 462 รหัส)<br>
+        <span style="color:#6EE7B7; font-weight:700;">• รหัสพัสดุเฉพาะหมวด 1*</span> (อุปกรณ์หลักระบบจำหน่าย/สายส่ง/หม้อแปลง 458 รหัส)<br>
         <span style="color:#6EE7B7; font-weight:700;">• เฉพาะ Movement Type 281</span> (เบิกจ่ายพัสดุเข้าโครงการ WBS ก่อสร้าง)<br>
         <span style="color:#6EE7B7; font-weight:700;">• เชื่อมโยง WBS คงเหลือไฟล์ 03</span> (และผูกงบประมาณโครงการไฟล์ 04 ZBUDR064)<br>
         <span style="color:#6EE7B7; font-weight:700;">• ปริมาณค้างเบิก:</span> คำนวณจาก (ต้องการ − เบิกจ่าย − คลัง) หากติดลบคิดเป็น 0
@@ -214,7 +214,7 @@
       <div style="color:#E2E8F0;">
         <span style="color:#FCA5A5; font-weight:700;">• ไม่แสดงรหัสหมวดอื่นที่ไม่ใช่ 1*</span> (ตัดรหัสหมวด 2*, 9* ออก)<br>
         <span style="color:#FCA5A5; font-weight:700;">• ไม่แสดง Movement Type อื่น</span> (เช่น Mvt 581 คืนพัสดุเข้าโครงการ หรือ Mvt อื่น)<br>
-        <span style="color:#FCA5A5; font-weight:700;">• ไม่แสดงพัสดุของงาน WBS ที่ปิดงานแล้ว</span> หรือไม่อยู่ใน 1,614 โครงการคงเหลือของไฟล์ 03
+        <span style="color:#FCA5A5; font-weight:700;">• ไม่แสดงพัสดุของงาน WBS ที่ปิดงานแล้ว</span> หรือไม่อยู่ใน 1,205 โครงการคงเหลือของไฟล์ 03
       </div>
     </div>
   </div>
@@ -241,10 +241,10 @@
       groupNo: '08',
       name: '08 พัสดุคงเหลือ MB52.xlsx',
       category: 'SAP MB52 Warehouse Stock',
-      importDate: '2026-12-18 10:36:08',
-      importDateTh: '18 ธ.ค. 2569, 10:36 น.',
-      lastModifiedTh: '18 ธ.ค. 2569, 10:36 น. (ไฟล์ล่าสุด)',
-      sizeText: '210.9 KB',
+      importDate: '2026-12-22 15:27:00',
+      importDateTh: '22 ธ.ค. 2569, 15:27 น.',
+      lastModifiedTh: '22 ธ.ค. 2569, 15:24 น. (ไฟล์ล่าสุด)',
+      sizeText: '211.2 KB',
       recordCount: 4028,
       status: 'active',
       statusText: 'เชื่อมพัสดุไฟล์ 07 (รหัสพัสดุ & โรงงาน) สำเร็จ 100%',
@@ -252,7 +252,7 @@
       storageVar: 'window.AUC_MAT08_STOCK',
       icon: '🏬',
       badgeColor: '#10B981',
-      description: 'รายงานปริมาณพัสดุคงเหลือในคลังจาก SAP MB52 รวม 4,028 รายการ (418 รหัสพัสดุ, ครบ 7 โรงงาน/Plant I010-I070, 2,459 คู่พัสดุ-โรงงาน) ครบทั้งคลัง SLoc 0021 (งบ C: 1,664 แถว, รวม 701,486.149) และ SLoc 0022 (งบ I,P: 2,364 แถว, รวม 2,494,070.906) นำมาเชื่อมโยงกับไฟล์ 07 ด้วยรหัสพัสดุและโรงงาน เพื่อแสดงเปรียบเทียบในกราฟแท่งแนวนอนของเมนูรายการพัสดุ',
+      description: 'รายงานปริมาณพัสดุคงเหลือในคลังจาก SAP MB52 รวม 4,028 รายการ (418 รหัสพัสดุ, ครบ 7 โรงงาน/Plant I010-I070, 2,459 คู่พัสดุ-โรงงาน) ครบทั้งคลัง SLoc 0021 (งบ C: 1,664 แถว, รวม 711,884.919) และ SLoc 0022 (งบ I,P: 2,364 แถว, รวม 2,425,225.886) นำมาเชื่อมโยงกับไฟล์ 07 ด้วยรหัสพัสดุและโรงงาน เพื่อแสดงเปรียบเทียบในกราฟแท่งแนวนอนของเมนูรายการพัสดุ',
       rulesHtml: `<div style="background:rgba(15,23,42,0.85); border:1px solid rgba(16,185,129,0.35); border-radius:8px; padding:0.65rem 0.85rem; font-size:0.8rem; line-height:1.5;">
   <div style="font-weight:700; color:#34D399; margin-bottom:0.45rem; display:flex; align-items:center; gap:0.35rem;">
     <span>📋 กฎการเชื่อมโยงและการแสดงผลไฟล์ 08 ในกราฟ:</span>
@@ -545,9 +545,9 @@
       path: 'js/data_materials_07.js',
       title: 'ฐานข้อมูลรายการพัสดุค้างเบิก CN52N (ไฟล์ 07)',
       role: 'จัดเก็บข้อมูลพัสดุค้างเบิกแบบบีบอัด Dictionary (เฉพาะ Mvt 281, รหัสพัสดุ 1*, เชื่อม WBS ไฟล์ 03 และ 04)',
-      recordsCount: '43,511 รายการ (เฉพาะ Mvt 281, 14 คอลัมน์)',
-      fileSize: '1.96 MB',
-      updatedAt: '15 ธ.ค. 2569, 09:25 น.',
+      recordsCount: '41,724 รายการ (เฉพาะ Mvt 281, แสดงหมวด 1* 39,936 รายการ)',
+      fileSize: '1.87 MB',
+      updatedAt: '22 ธ.ค. 2569, 15:27 น.',
       status: '100% ฐานข้อมูลอัปเดตล่าสุด',
       variable: 'window.AUC_MAT07_COMPACT'
     },
@@ -557,7 +557,7 @@
       role: 'จัดเก็บข้อมูลสต็อกคงเหลือในคลัง แยกตามรหัสพัสดุและโรงงาน (SLoc 0021 งบ C, SLoc 0022 งบ I,P)',
       recordsCount: '2,459 รายการจับคู่พัสดุ-โรงงาน (4,028 แถวต้นฉบับ MB52)',
       fileSize: '198.0 KB',
-      updatedAt: '18 ธ.ค. 2569, 10:38 น.',
+      updatedAt: '22 ธ.ค. 2569, 15:27 น.',
       status: '100% ฐานข้อมูลอัปเดตล่าสุด',
       variable: 'window.AUC_MAT08_STOCK'
     },
@@ -657,6 +657,22 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_update_f07_f08_dec22_1527',
+      timestamp: '2026-12-22 15:27:00',
+      timestampTh: '22 ธ.ค. 2569, 15:27 น.',
+      type: 'IMPORT',
+      typeBadge: 'อัปเดตไฟล์ 07 CN52N + 08 MB52 (พัสดุ)',
+      badgeClass: 'badge-type-import',
+      title: 'อัปเดตฐานข้อมูลพัสดุค้างเบิก (ไฟล์ 07: 15:22 น.) และพัสดุคงคลัง (ไฟล์ 08: 15:24 น.) วันที่ 22 ธ.ค. 69',
+      targetSubject: 'ฐานข้อมูลพัสดุ js/data_materials_07.js และ js/data_materials_08.js (เมนูรายการพัสดุ)',
+      storageFile: 'js/data_materials_07.js, js/data_materials_08.js, js/materials.js, index.html, js/data_history.js',
+      changeSummary: '• ไฟล์ 07 CN52N (22 ธ.ค. 69 15:22 น., 3.57 MB): ประมวลผล 55,911 แถว -> Mvt 281 จำนวน 41,724 รายการ (919/1,205 WBS, หมวด 1* 39,936 รายการ, ค้างเบิก > 0 จำนวน 4,229 รายการ) บีบอัดลง js/data_materials_07.js (1.87 MB)\n• ไฟล์ 08 MB52 (22 ธ.ค. 69 15:24 น., 211.2 KB): ประมวลผล 4,028 แถว -> 2,459 คู่พัสดุ-โรงงาน (418 รหัส, SLoc 0021 รวม 711,884.919 / SLoc 0022 รวม 2,425,225.886) ลง js/data_materials_08.js (198.0 KB)\n• อัปเดตป้าย #materialsTabTotalBadge = 39,936, วันที่ไฟล์ 07/08 และ Cache Buster ?v=20261222_1527',
+      details: '• สำรองไฟล์เดิมที่ scratch/data_materials_07.bak_before_dec22.js และ scratch/data_materials_08.bak_before_dec22.js\n• ไฟล์ 07: EXCEL_ROWS=55,911 | MVT281=41,724 | SKIPPED_NON281=14,187 | UNIQUE_WBS=919/1,205 | UNIQUE_MAT=482 (CAT1=458) | CAT1_ROWS=39,936 | PENDING=4,229\n• ไฟล์ 08: DATA_ROWS=4,028 | PAIRS=2,459 | UNIQUE_MAT=418 | PLANTS=7 (I010-I070) | SLoc 0021=1,664 แถว (711,884.919) | SLoc 0022=2,364 แถว (2,425,225.886)',
+      sourceFile: '07 พัสดุค้างเบิก CN52N.xlsx (22 ธ.ค. 69 15:22 น.) + 08 พัสดุคงเหลือ MB52.xlsx (22 ธ.ค. 69 15:24 น.)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
     {
       id: 'log_000_update_f05_f06_dec22_1515',
       timestamp: '2026-12-22 15:15:00',
