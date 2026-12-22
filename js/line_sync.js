@@ -163,6 +163,7 @@
 
           let sapCount = 0;
           let sapAuc = 0;
+          let remWbsCount = 0;
           let totalCostInc = 0;
           const isCrit4 = (cd.key === '4');
           offWbs.forEach(w => {
@@ -176,6 +177,8 @@
             if (isClosedSap) {
               sapCount++;
               sapAuc += Number(w.cn41ActualCost) || 0;
+            } else {
+              remWbsCount++;
             }
           });
 
@@ -202,7 +205,8 @@
             cJ: sapCount,
             cV: round2(sapAuc / 1e6),
             gJ: gapJobsRaw,
-            gV: round2(gapValRaw / 1e6)
+            gV: round2(gapValRaw / 1e6),
+            wJ: remWbsCount
           };
         });
 
@@ -236,6 +240,7 @@
 
       let sapCount = 0;
       let sapAuc = 0;
+      let remWbsCount = 0;
       let totalCostInc = 0;
       const isCrit4 = (cd.key === '4');
       wbsRows.forEach(w => {
@@ -249,6 +254,8 @@
         if (isClosedSap) {
           sapCount++;
           sapAuc += Number(w.cn41ActualCost) || 0;
+        } else {
+          remWbsCount++;
         }
       });
 
@@ -275,7 +282,8 @@
         cJ: sapCount,
         cV: round2(sapAuc / 1e6),
         gJ: gapJobsRaw,
-        gV: round2(gapValRaw / 1e6)
+        gV: round2(gapValRaw / 1e6),
+        wJ: remWbsCount
       };
     });
 

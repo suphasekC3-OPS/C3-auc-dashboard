@@ -181,11 +181,11 @@
       font-size: 11.5px;
       table-layout: fixed;
     }
-    table.main-tbl col.col-crit { width: 31%; }
-    table.main-tbl col.col-tgt  { width: 17.5%; }
-    table.main-tbl col.col-cls  { width: 18.5%; }
-    table.main-tbl col.col-gap  { width: 18%; }
-    table.main-tbl col.col-act  { width: 15%; }
+    table.main-tbl col.col-crit { width: 29.5%; }
+    table.main-tbl col.col-tgt  { width: 17%; }
+    table.main-tbl col.col-cls  { width: 18%; }
+    table.main-tbl col.col-gap  { width: 17.5%; }
+    table.main-tbl col.col-act  { width: 18%; }
     thead th {
       background: #F1F5F9;
       color: #475569;
@@ -217,10 +217,11 @@
     }
     .btn-view-wbs {
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      padding: 4px 5px;
+      gap: 1px;
+      padding: 4px 6px;
       border-radius: 6px;
       border: 1px solid #C4B5FD;
       background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
@@ -228,10 +229,17 @@
       font-family: inherit;
       font-size: 10px;
       font-weight: 700;
+      line-height: 1.15;
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 1px 2px rgba(91,33,182,0.1);
       max-width: 100%;
+    }
+    .btn-wbs-cnt {
+      font-size: 9.2px;
+      font-weight: 800;
+      color: #7C3AED;
+      font-variant-numeric: tabular-nums;
     }
     .stack-cell {
       display: flex;
@@ -487,7 +495,8 @@
       .unit-pill { font-size: 8.5px; padding: 0 4px; }
       .pct-pill { font-size: 8.8px; padding: 1px 4px; }
       .cell-main, .bg-ok, .bg-gap, .bg-nowork { font-size: 9.8px; }
-      .btn-view-wbs { padding: 3px 4px; font-size: 9.2px; }
+      .btn-view-wbs { padding: 3px 4px; font-size: 9px; }
+      .btn-wbs-cnt { font-size: 8.4px; }
       .wbs-modal-backdrop { padding: 6px; }
       .wbs-modal-body { padding: 6px; }
       .wbs-detail-table th, .wbs-detail-table td { padding: 5px 3px; font-size: 10px; }
@@ -704,7 +713,7 @@
         const firstOd = offObj[allNames[0]];
         const templateItems = firstOd.items || [];
         const items = templateItems.map((tpl, idx) => {
-          let aJ = 0, tJ = 0, tV = 0, cJ = 0, cV = 0, gJ = 0, gV = 0;
+          let aJ = 0, tJ = 0, tV = 0, cJ = 0, cV = 0, gJ = 0, gV = 0, wJ = 0;
           let sumPct = 0, cntPct = 0;
           allNames.forEach(n => {
             const it = offObj[n].items && offObj[n].items[idx];
@@ -716,6 +725,7 @@
             cV += Number(it.cV) || 0;
             gJ += Number(it.gJ) || 0;
             gV += Number(it.gV) || 0;
+            wJ += Number(it.wJ) || 0;
             if (typeof it.aPct === 'number' && Number(it.aJ) > 0) {
               sumPct += it.aPct;
               cntPct++;
@@ -733,7 +743,8 @@
             cJ: cJ,
             cV: Math.round(cV * 100) / 100,
             gJ: gJ,
-            gV: Math.round(gV * 100) / 100
+            gV: Math.round(gV * 100) / 100,
+            wJ: wJ
           };
         });
         return {
@@ -842,8 +853,10 @@
                 : '');
           const gapText = noWork ? 'ไม่มีงาน' : (hit ? '✓ บรรลุ' : (r.ju ? `${gapJ} งาน` : `${fmt(gapV)} ลบ.`));
           const gapCls = noWork ? 'bg-nowork' : (hit ? 'bg-ok' : 'bg-gap');
+          const remWbsJobs = (r.wJ !== undefined && r.wJ !== null && !isNaN(Number(r.wJ))) ? Number(r.wJ) : null;
+          const remCntHtml = (remWbsJobs !== null) ? `<span class="btn-wbs-cnt">${remWbsJobs.toLocaleString('th-TH')} งาน</span>` : '';
           const actionCell = (!noWork && !hit)
-            ? `<button type="button" class="btn-view-wbs" onclick="window.__openWbsModal(${idx})">📋 ดูงาน</button>`
+            ? `<button type="button" class="btn-view-wbs" onclick="window.__openWbsModal(${idx})"><span>📋 ดูงาน</span>${remCntHtml}</button>`
             : '<span class="txt-muted">-</span>';
 
           return `
@@ -898,7 +911,7 @@
                       <th style="text-align:right;">เป้า ${escapeHtml(targetMonthLabel)}<span class="th-sub">% / ยอดปิดเพิ่ม</span></th>
                       <th style="text-align:right;">ปิดแล้ว<span class="th-sub">% สะสม / SAP</span></th>
                       <th class="col-gap" style="text-align:right;">คงเหลือ<span class="th-sub">จากเป้า</span></th>
-                      <th style="text-align:center;">ดูงาน</th>
+                      <th style="text-align:center;">ดูงาน<span class="th-sub">คงเหลือ</span></th>
                     </tr>
                   </thead>
                   <tbody>${rowsHtml}</tbody>

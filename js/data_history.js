@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_add_wbs_rem_count_line_view_dec22',
+      timestamp: '2026-12-22 16:22:00',
+      timestampTh: '22 ธ.ค. 2569, 16:22 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับคอลัมน์ดูงานคงเหลือ + จำนวนงานในปุ่ม',
+      badgeClass: 'badge-type-edit',
+      title: 'เปลี่ยนหัวคอลัมน์เป็น "ดูงานคงเหลือ" และเพิ่มจำนวนงานคงเหลือ (wJ) ในปุ่มดูงานของ line_view.html',
+      targetSubject: 'ตารางสรุป LINE View (line_view.html) และตัวสร้างข้อมูลซิงค์ (js/line_sync.js)',
+      storageFile: 'js/line_sync.js, line_view.html, index.html, js/data_history.js',
+      changeSummary: '1) เปลี่ยนหัวคอลัมน์ขวาสุดใน line_view.html จาก "ดูงาน" เป็น "ดูงาน คงเหลือ" ให้ชัดเจนและไม่ล้นจอ\n2) เพิ่มการนับจำนวนงาน WBS คงเหลือที่ยังไม่ปิดใน SAP (wJ = !CLSD F4 หรือ !CLSD F2 สำหรับข้อ 4) ทั้งระดับราย กฟฟ. และ กฟก.3 (ทั้งหมด) ใน buildLineBotSyncPayload() (js/line_sync.js)\n3) แสดงจำนวนงานคงเหลือใต้ปุ่ม 📋 ดูงาน (เช่น 48 งาน) โดยคงความกว้างพอดีหน้าจอมือถือ 360px ไม่ต้องเลื่อนซ้ายขวา',
+      details: '• js/line_sync.js: นับ remWbsCount (!isClosedSap) ระหว่างสแกน AUC_WBS_REMAINING_DATA ส่งออกในฟิลด์ wJ ทั้งราย กฟฟ. และ กฟก.3 (ทั้งหมด)\n• line_view.html: อัปเดตหัวตารางเป็น ดูงาน / คงเหลือ, เพิ่ม .btn-wbs-cnt แสดงจำนวนงานคงเหลือในปุ่มดูงาน, ปรับ col-act เป็น 18% และเพิ่ม wJ ใน buildAllRegionFallback()\n• index.html: อัปเดต Cache Buster js/line_sync.js และ js/data_history.js เป็น ?v=20261222_1622',
+      sourceFile: 'คำสั่งผู้ใช้งาน (วงแดแก้ไข ดูงานคงเหลือ / วงเหลือง เพิ่มจำนวนงานคงเหลือด้วย)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_fix_line_22_c02_collision_dec22',
       timestamp: '2026-12-22 16:05:00',
       timestampTh: '22 ธ.ค. 2569, 16:05 น.',
