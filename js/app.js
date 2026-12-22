@@ -3277,8 +3277,9 @@
       : (enteredPin === currentPin || enteredPin === '225588');
 
     if (isPinOk) {
-      // Capture pending context extra data before closeAdminPinModal() clears it
+      // Capture pending context extra data & nav tab target before closeAdminPinModal() clears them
       const pinExtraAction = window.adminPinExtraData;
+      const pendingNavTab = window.pendingNavTargetTab || (typeof pinExtraAction === 'string' && pinExtraAction.startsWith('tab-') ? pinExtraAction : null);
       // Success
       window.closeAdminPinModal();
 
@@ -3331,11 +3332,9 @@
         if (typeof window.showToast === 'function') {
           window.showToast('🔓 ปลดล็อก 3 เมนูสำเร็จ! (รหัสผ่านถูกต้อง)', 'success');
         }
-        if (window.pendingNavTargetTab) {
-          const target = window.pendingNavTargetTab;
-          window.pendingNavTargetTab = null;
+        if (pendingNavTab) {
           setTimeout(() => {
-            switchTab(target, true);
+            switchTab(pendingNavTab, true);
           }, 100);
         }
       } else {

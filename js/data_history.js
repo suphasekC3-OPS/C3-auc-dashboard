@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_fix_pin_redirect_and_dh_dec22',
+      timestamp: '2026-12-22 15:56:00',
+      timestampTh: '22 ธ.ค. 2569, 15:56 น.',
+      type: 'EDIT',
+      typeBadge: 'แก้ไขบั๊กปลดล็อค PIN & กู้คืนประวัติในเครื่อง',
+      badgeClass: 'badge-type-edit',
+      title: 'แก้ไขการเปิดแท็บอัตโนมัติหลังกรอก Admin PIN และกู้คืน js/data_history.js ในเครื่องให้ตรงกับ GitHub',
+      targetSubject: 'ระบบปลดล็อค 3 เมนู (js/app.js) และเมนูประวัติการนำเข้า & แก้ไขข้อมูล (js/data_history.js)',
+      storageFile: 'js/app.js, js/data_history.js, index.html',
+      changeSummary: '1) แก้บั๊กใน verifyAdminPin() (js/app.js): เดิม closeAdminPinModal() ล้าง window.pendingNavTargetTab เป็น null ก่อนที่จะสั่ง switchTab ทำให้เมื่อคลิกเมนูที่ล็อคแล้วกรอกรหัสผ่าน เมนูจะไม่เปิดอัตโนมัติ (ต้องคลิกซ้ำ) จึงเก็บค่า pendingNavTab ไว้ก่อนปิด Modal\n2) กู้คืนไฟล์ js/data_history.js (219 KB) ในโฟลเดอร์เครื่องที่ถูกเขียนทับกลับเป็นไฟล์ตัดท้าย ให้ตรงกับเวอร์ชันสมบูรณ์บน GitHub และอัปเดต Cache Buster ?v=20261222_1556',
+      details: '• js/app.js: เก็บ pendingNavTab = window.pendingNavTargetTab || pinExtraAction ก่อนเรียก closeAdminPinModal() เพื่อพาเข้าแท็บเป้าหมายทันทีหลังยืนยัน PIN 225588\n• js/data_history.js: กู้คืนโครงสร้างสมบูรณ์ (ไม่มี "... [truncated for diff preview]") และยืนยันการทำงานทั้งบน GitHub Pages และไฟล์ในเครื่อง\n• index.html: อัปเดต Cache Buster js/data_history.js และ js/app.js เป็น ?v=20261222_1556',
+      sourceFile: 'คำสั่งผู้ใช้งาน (ไม่ได้ เหมือนเดิม)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'วิกฤต'
+    },
+    {
       id: 'log_000_restore_data_history_tail_dec22',
       timestamp: '2026-12-22 15:48:00',
       timestampTh: '22 ธ.ค. 2569, 15:48 น.',
