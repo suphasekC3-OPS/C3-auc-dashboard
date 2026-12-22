@@ -46,23 +46,31 @@
     return `${day} ${mon} ${yr}, ${hh}:${mm} น.`;
   }
 
-  function getLatestReportRows() {
+  const MONTH_NAMES_TH = ['', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+
+  function getLatestReportInfo() {
     const candidates = [
-      window.AUC_DATA_DEC, window.AUC_DATA_NOV, window.AUC_DATA_OCT,
-      window.AUC_DATA_SEP, window.AUC_DATA_AUG, window.AUC_DATA_JUL, window.AUC_INITIAL_DATA
+      { mNum: 12, name: 'ธ.ค.', arr: window.AUC_DATA_DEC },
+      { mNum: 11, name: 'พ.ย.', arr: window.AUC_DATA_NOV },
+      { mNum: 10, name: 'ต.ค.', arr: window.AUC_DATA_OCT },
+      { mNum: 9, name: 'ก.ย.', arr: window.AUC_DATA_SEP },
+      { mNum: 8, name: 'ส.ค.', arr: window.AUC_DATA_AUG },
+      { mNum: 7, name: 'ก.ค.', arr: window.AUC_DATA_JUL },
+      { mNum: 6, name: 'มิ.ย.', arr: window.AUC_DATA_JUN || window.AUC_INITIAL_DATA }
     ];
     for (let i = 0; i < candidates.length; i++) {
-      const arr = candidates[i];
-      if (Array.isArray(arr) && arr.length > 0 && arr.some(d => (Number(d.closedJobs) > 0 || Number(d.closedValue) > 0))) {
-        return arr;
+      const c = candidates[i];
+      if (Array.isArray(c.arr) && c.arr.length > 0 && c.arr.some(d => (Number(d.closedJobs) > 0 || Number(d.closedValue) > 0))) {
+        return c;
       }
     }
-    return (window.state && Array.isArray(window.state.allData)) ? window.state.allData : [];
+    const fallbackArr = (window.state && Array.isArray(window.state.allData)) ? window.state.allData : [];
+    return { mNum: 10, name: 'ต.ค.', arr: fallbackArr };
   }
 
-  function getDecTargetRatio(critDef) {
+  function getMonthTargetRatio(critDef, monthNum) {
     const matrix = Array.isArray(window.KPI_MATRIX) ? window.KPI_MATRIX : [];
-    const row = matrix.find(r => Number(r.monthNum) === 12 && critDef.match(String(r.criteria || '')));
+    const row = matrix.find(r => Number(r.monthNum) === Number(monthNum) && critDef.match(String(r.criteria || '')));
     if (!row || !row.level5 || row.level5 === '-') return 1;
     const pct = parseFloat(String(row.level5).replace('%', '').trim());
     return isNaN(pct) ? 1 : (pct / 100);
@@ -93,7 +101,10 @@
    * คำนวณข้อมูลสรุปทุกพื้นที่ / กฟฟ. / ทุกเกณฑ์วัด สำหรับส่งเข้า LINE Bot
    */
   window.buildLineBotSyncPayload = function () {
-    const reportRows = getLatestReportRows().filter(r => !r.isSummary && r.office !== 'กฟก.3 ผลรวม');
+    const latestInfo = getLatestReportInfo();
+    const nextMonthNum = Math.min(12, latestInfo.mNum + 1);
+    const nextMonthName = MONTH_NAMES_TH[nextMonthNum] || 'ธ.ค.';
+    const reportRows = (latestInfo.arr || []).filter(r => !r.isSummary && r.office !== 'กฟก.3 ผลรวม');
     const wbsRows = Array.isArray(window.AUC_WBS_REMAINING_DATA) ? window.AUC_WBS_REMAINING_DATA : [];
     const fivePctCfg = (typeof window.getTargetFivePctConfig === 'function') ? window.getTargetFivePctConfig() : null;
 
@@ -116,9 +127,9 @@
       }
     });
 
-    const decRatios = {};
+    const targetRatios = {};
     LINE_CRITERIA_DEFS.forEach(cd => {
-      decRatios[cd.key] = getDecTargetRatio(cd);
+      targetRatios[cd.key] = getMonthTargetRatio(cd, nextMonthNum);
     });
 
     const offices = {};
@@ -141,7 +152,7 @@
             baseRemJobs += (!isNaN(rj) ? rj : Math.max(0, (Number(r.totalJobs) || 0) - (Number(r.closedJobs) || 0)));
           });
 
-          const targetRatio = decRatios[cd.key] || 1;
+          const targetRatio = targetRatios[cd.key] || 1;
           const isFivePct = (typeof window.isTargetFivePctEnabled === 'function')
             ? window.isTargetFivePctEnabled(fivePctCfg, cd.key)
             : true;
@@ -152,9 +163,12 @@
 
           let sapCount = 0;
           let sapAuc = 0;
+          let totalCostInc = 0;
           const isCrit4 = (cd.key === '4');
           offWbs.forEach(w => {
             if (!cd.match(String(w.criteria || ''))) return;
+            const inc = Number(w.cn41CostInc);
+            if (!isNaN(inc)) totalCostInc += inc;
             const sap = String(w.statusSap || '').toUpperCase().trim();
             const isClosedSap = isCrit4
               ? (sap === 'CLSD F2' || sap.includes('F2') || sap.includes('CLSD 2'))
@@ -165,12 +179,21 @@
             }
           });
 
+          const netTotalVal = Math.max(0, totalVal + totalCostInc);
+          const netClosedVal = baseClosedVal + sapAuc;
+          const netTotalJobs = totalJobs;
+          const netClosedJobs = baseClosedJobs + sapCount;
+          const actualClosedPct = cd.ju
+            ? (netTotalJobs > 0 ? round2((netClosedJobs / netTotalJobs) * 100) : 0)
+            : (netTotalVal > 0 ? round2((netClosedVal / netTotalVal) * 100) : 0);
+
           const gapValRaw = Math.max(0, reqValRaw - sapAuc);
           const gapJobsRaw = Math.max(0, reqJobsRaw - sapCount);
 
           return {
             c: cd.label,
             pct: Math.round(targetRatio * 100),
+            aPct: actualClosedPct,
             fp: isFivePct ? 5 : 0,
             ju: cd.ju,
             aJ: totalJobs,
@@ -183,12 +206,14 @@
           };
         });
 
-        offices[offName] = { prov: prov, items: items };
+        offices[offName] = { prov: prov, bm: latestInfo.name, tm: nextMonthName, items: items };
       });
     });
 
     return {
       sapDate: getCurrentSapDateLabel(),
+      baseMonth: latestInfo.name,
+      targetMonth: nextMonthName,
       generatedAt: formatThaiDateTimeShort(new Date()),
       provinces: provinces,
       offices: offices

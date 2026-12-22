@@ -619,6 +619,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_view_next_month_pct_mobile_fit',
+      timestamp: '2026-12-22 09:20:00',
+      timestampTh: '22 ธ.ค. 2569, 09:20 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับ LINE View เป้าเดือนถัดไป + % ปิด + พอดีจอมือถือ',
+      badgeClass: 'badge-type-edit',
+      title: 'แสดง %เป้าหมายและยอดเป้าหมายเดือนถัดไปของเดือนล่าสุด คู่กับ % ปิดสะสม และจัดรูปแบบพอดีจอมือถือไม่เลื่อนซ้ายขวา',
+      targetSubject: 'ข้อมูลส่งเข้า LINE (js/line_sync.js) และหน้าเว็บ LINE View (line_view.html)',
+      storageFile: 'js/line_sync.js, line_view.html, index.html, js/data_history.js',
+      changeSummary: '1) js/line_sync.js: อ้างอิงเป้าหมายเดือนถัดไปของเดือนล่าสุดอัตโนมัติ (เช่น ต.ค. -> พ.ย.) พร้อมคำนวณ % ปิดสะสม (% ปิดงานมูลค่า AUC สำหรับข้อ 1.1-2.2, 5 และ % ปิดจำนวนงาน สำหรับข้อ 3.3, 4)\n2) line_view.html: แสดง %เป้าหมายคู่กับยอดเป้าหมาย และ %ปิดสะสมคู่กับยอด SAP ปิดแล้ว ปรับขนาดตาราง table-layout: fixed + Responsive มือถือให้ครบ 5 คอลัมน์โดยไม่ต้องเลื่อนซ้ายขวา',
+      details: '• js/line_sync.js: เพิ่ม getLatestReportInfo(), getMonthTargetRatio(), คำนวณ aPct (% ปิดงานมูลค่า AUC / % ปิดจำนวนงาน) และส่ง bm, tm\n• line_view.html: ปรับหัวตารางและแถวแสดง 2 บรรทัด (% + ยอด) พร้อม CSS สำหรับหน้าจอมือถือ <=480px\n• index.html: อัปเดต Cache Buster js/line_sync.js และ js/data_history.js เป็น ?v=20261222_0920',
+      sourceFile: 'คำสั่งผู้ใช้งาน (เพิ่ม % เป้าหมายเดือนถัดไป + % ปิดงาน + จัดหน้าจอมือถือไม่เลื่อนซ้ายขวา)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_line_view_wbs_drilldown',
       timestamp: '2026-12-21 12:05:00',
       timestampTh: '21 ธ.ค. 2569, 12:05 น.',

@@ -162,33 +162,48 @@
       margin-top: 3px;
     }
     .result-note {
-      font-size: 11px;
+      font-size: 10.5px;
       color: #FDE68A;
       margin-top: 2px;
+      line-height: 1.35;
     }
     .table-wrap {
-      padding: 10px;
+      padding: 8px;
     }
     .table-box {
       border: 1px solid var(--border);
       border-radius: 8px;
-      overflow-x: auto;
+      overflow-x: hidden;
     }
-    table {
+    table.main-tbl {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12px;
+      font-size: 11.5px;
+      table-layout: fixed;
     }
+    table.main-tbl col.col-crit { width: 31%; }
+    table.main-tbl col.col-tgt  { width: 17.5%; }
+    table.main-tbl col.col-cls  { width: 18.5%; }
+    table.main-tbl col.col-gap  { width: 18%; }
+    table.main-tbl col.col-act  { width: 15%; }
     thead th {
       background: #F1F5F9;
       color: #475569;
       font-weight: 800;
-      padding: 7px 6px;
+      padding: 6px 4px;
       border-bottom: 1px solid var(--border);
       border-right: 1px solid var(--border);
-      white-space: nowrap;
-      font-size: 11px;
+      font-size: 10.5px;
+      line-height: 1.25;
     }
+    .th-sub {
+      display: block;
+      font-size: 9px;
+      font-weight: 600;
+      color: #64748B;
+      margin-top: 1px;
+    }
+    thead th.col-gap .th-sub { color: #DC2626; }
     thead th:last-child {
       border-right: none;
     }
@@ -198,24 +213,63 @@
     }
     .action-cell {
       text-align: center;
-      white-space: nowrap;
-      width: 1%;
+      padding: 5px 3px;
     }
     .btn-view-wbs {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      padding: 4px 8px;
-      border-radius: 7px;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px 5px;
+      border-radius: 6px;
       border: 1px solid #C4B5FD;
       background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
       color: #5B21B6;
       font-family: inherit;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 1px 2px rgba(91,33,182,0.1);
+      max-width: 100%;
+    }
+    .stack-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+    .pct-pill {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .pct-pill.target {
+      background: #EDE9FE;
+      color: #5B21B6;
+    }
+    .pct-pill.ok {
+      background: #D1FAE5;
+      color: #047857;
+    }
+    .pct-pill.warn {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+    .pct-pill.nowork {
+      background: #F1F5F9;
+      color: #64748B;
+    }
+    .cell-main {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
     }
     .btn-view-wbs:active { transform: scale(0.97); }
     .wbs-modal-backdrop {
@@ -361,7 +415,7 @@
       font-variant-numeric: tabular-nums;
     }
     tbody td {
-      padding: 7px 6px;
+      padding: 6px 4px;
       border-top: 1px solid var(--border);
       border-right: 1px solid var(--border);
       vertical-align: middle;
@@ -372,29 +426,29 @@
     .num {
       text-align: right;
       font-variant-numeric: tabular-nums;
-      white-space: nowrap;
       font-weight: 700;
     }
     .crit-cell {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 3px;
+      gap: 2px;
     }
     .crit-name {
       font-weight: 700;
       color: #1E293B;
-      line-height: 1.25;
-      font-size: 11.5px;
+      line-height: 1.22;
+      font-size: 11px;
+      word-break: break-word;
     }
     .crit-name.nowork { color: #64748B; }
     .unit-pill {
       display: inline-block;
       border-radius: 999px;
-      padding: 0 6px;
-      font-size: 9.5px;
+      padding: 0 5px;
+      font-size: 9px;
       font-weight: 800;
-      line-height: 1.45;
+      line-height: 1.4;
     }
     .unit-pill.val {
       background: #F59E0B;
@@ -406,8 +460,30 @@
     }
     .txt-muted { color: #94A3B8; font-weight: 600; }
     .txt-ok { color: #059669; }
-    .bg-ok { background: rgba(16, 185, 129, 0.08); color: #059669; font-weight: 800; }
-    .bg-gap { background: rgba(239, 68, 68, 0.07); color: #DC2626; font-weight: 800; }
+    .bg-ok { background: rgba(16, 185, 129, 0.08); color: #059669; font-weight: 800; font-size: 11px; }
+    .bg-gap { background: rgba(239, 68, 68, 0.07); color: #DC2626; font-weight: 800; font-size: 11px; }
+    .bg-nowork { background: #F8FAFC; color: #94A3B8; font-weight: 600; font-size: 10.5px; }
+    @media (max-width: 480px) {
+      .app-shell { padding: 6px 6px 20px; gap: 8px; }
+      .top-banner { padding: 10px 11px; }
+      .picker-card { padding: 9px 10px; }
+      .result-header { padding: 10px 11px; }
+      .table-wrap { padding: 6px; }
+      thead th { padding: 5px 2px; font-size: 9.5px; }
+      .th-sub { font-size: 8px; }
+      tbody td { padding: 5px 3px; }
+      .crit-name { font-size: 10px; }
+      .unit-pill { font-size: 8.5px; padding: 0 4px; }
+      .pct-pill { font-size: 8.8px; padding: 1px 4px; }
+      .cell-main, .bg-ok, .bg-gap, .bg-nowork { font-size: 9.8px; }
+      .btn-view-wbs { padding: 3px 4px; font-size: 9.2px; }
+      .wbs-modal-backdrop { padding: 6px; }
+      .wbs-modal-body { padding: 6px; }
+      .wbs-detail-table th, .wbs-detail-table td { padding: 5px 3px; font-size: 10px; }
+      .wbs-code { white-space: normal; word-break: break-all; font-size: 9.2px; }
+      .wbs-desc { min-width: 0; font-size: 10px; word-break: break-word; }
+      .sap-pill { font-size: 8.8px; padding: 1px 4px; }
+    }
     .bg-nowork { background: #F8FAFC; color: #94A3B8; font-weight: 600; }
     .foot-links {
       padding: 0 10px 12px;
@@ -635,6 +711,8 @@
           document.getElementById('contentArea').innerHTML = '<div class="state-box">ไม่พบข้อมูลหน่วยงานที่เลือก</div>';
           return;
         }
+        const targetMonthLabel = od.tm || aucData.targetMonth || 'พ.ย.';
+        const baseMonthLabel = od.bm || aucData.baseMonth || 'ต.ค.';
         const rows = od.items || [];
         const rowsHtml = rows.map((r, idx) => {
           const noWork = (Number(r.aJ) <= 0);
@@ -644,8 +722,17 @@
           const unitBadge = r.ju
             ? '<span class="unit-pill job">งาน</span>'
             : '<span class="unit-pill val">มูลค่า</span>';
+          const tgtPctNum = Number(r.pct);
+          const tgtPctText = (!isNaN(tgtPctNum) && tgtPctNum > 0) ? `${tgtPctNum}%` : '-';
           const tgtText = r.ju ? `${r.tJ} งาน` : `${fmt(r.tV)} ลบ.`;
           const clsText = r.ju ? `${r.cJ} งาน` : `${fmt(r.cV)} ลบ.`;
+          const hasAPct = (r.aPct !== undefined && r.aPct !== null && !isNaN(Number(r.aPct)));
+          const aPctNum = hasAPct ? Number(r.aPct) : null;
+          const aPctBadge = noWork
+            ? '<span class="pct-pill nowork">0.00%</span>'
+            : (hasAPct
+                ? `<span class="pct-pill ${(!isNaN(tgtPctNum) && aPctNum >= tgtPctNum) ? 'ok' : 'warn'}">${fmt(aPctNum)}%</span>`
+                : '');
           const gapText = noWork ? 'ไม่มีงาน' : (hit ? '✓ บรรลุ' : (r.ju ? `${gapJ} งาน` : `${fmt(gapV)} ลบ.`));
           const gapCls = noWork ? 'bg-nowork' : (hit ? 'bg-ok' : 'bg-gap');
           const actionCell = (!noWork && !hit)
@@ -660,8 +747,18 @@
                   ${unitBadge}
                 </div>
               </td>
-              <td class="num ${noWork ? 'txt-muted' : ''}">${tgtText}</td>
-              <td class="num ${noWork ? 'txt-muted' : 'txt-ok'}">${clsText}</td>
+              <td class="num">
+                <div class="stack-cell">
+                  <span class="pct-pill target">${tgtPctText}</span>
+                  <div class="cell-main ${noWork ? 'txt-muted' : ''}">${tgtText}</div>
+                </div>
+              </td>
+              <td class="num">
+                <div class="stack-cell">
+                  ${aPctBadge}
+                  <div class="cell-main ${noWork ? 'txt-muted' : 'txt-ok'}">${clsText}</div>
+                </div>
+              </td>
               <td class="num ${gapCls}">${gapText}</td>
               <td class="action-cell">${actionCell}</td>
             </tr>
@@ -676,17 +773,24 @@
                 <span>SAP ${escapeHtml(aucData.sapDate || 'ล่าสุด')}</span>
               </div>
               <div class="result-office">${escapeHtml(selectedOffice)}</div>
-              <div class="result-note">สรุปครบทุกเกณฑ์วัด (เป้าหมาย ธ.ค. เทียบ SAP ล่าสุด)</div>
+              <div class="result-note">เป้าหมาย ${escapeHtml(targetMonthLabel)} (ฐาน ${escapeHtml(baseMonthLabel)}) เทียบ % ปิดสะสม + ยอดปิดเพิ่ม SAP ล่าสุด</div>
             </div>
             <div class="table-wrap">
               <div class="table-box">
-                <table>
+                <table class="main-tbl">
+                  <colgroup>
+                    <col class="col-crit" />
+                    <col class="col-tgt" />
+                    <col class="col-cls" />
+                    <col class="col-gap" />
+                    <col class="col-act" />
+                  </colgroup>
                   <thead>
                     <tr>
                       <th style="text-align:left;">เกณฑ์</th>
-                      <th style="text-align:right;">เป้า ธ.ค.</th>
-                      <th style="text-align:right;">ปิดแล้ว</th>
-                      <th class="col-gap" style="text-align:right;">คงเหลือจากเป้า</th>
+                      <th style="text-align:right;">เป้า ${escapeHtml(targetMonthLabel)}<span class="th-sub">% / ยอดปิดเพิ่ม</span></th>
+                      <th style="text-align:right;">ปิดแล้ว<span class="th-sub">% สะสม / SAP</span></th>
+                      <th class="col-gap" style="text-align:right;">คงเหลือ<span class="th-sub">จากเป้า</span></th>
                       <th style="text-align:center;">ดูงาน</th>
                     </tr>
                   </thead>
