@@ -57,6 +57,12 @@
       color: #DDD6FE;
       margin-top: 3px;
     }
+    .top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
     .btn-refresh {
       border: 1px solid rgba(255, 255, 255, 0.3);
       background: rgba(255, 255, 255, 0.14);
@@ -66,8 +72,15 @@
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
     }
     .btn-refresh:active { transform: scale(0.97); }
+    .btn-reset-def {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(253, 224, 71, 0.45);
+      color: #FEF08A;
+    }
     .picker-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -541,7 +554,10 @@
           <div class="top-title">⚡ PEA กฟก.3 • ติดตามงาน AUC</div>
           <div class="top-sub" id="topMetaText">กำลังโหลดข้อมูลล่าสุดจากระบบ...</div>
         </div>
-        <button type="button" class="btn-refresh" onclick="loadLatestData()">🔄 รีเฟรช</button>
+        <div class="top-actions">
+          <button type="button" class="btn-refresh btn-reset-def" onclick="resetToDefaultSelection()" title="คืนค่าพื้นที่และ กฟฟ. เริ่มต้น">↺ คืนค่าเดิม</button>
+          <button type="button" class="btn-refresh" onclick="loadLatestData()" title="ดึงข้อมูลล่าสุดจากระบบ">🔄 รีเฟรช</button>
+        </div>
       </div>
     </div>
 
@@ -668,6 +684,29 @@
         return '';
       }
 
+      function applyDefaultSelection() {
+        if (!aucData || !aucData.provinces) return;
+        const realProvs = Object.keys(aucData.provinces || {}).filter(p => p !== ALL_REGION_KEY);
+        const defProv = realProvs.includes('นครปฐม') ? 'นครปฐม' : (realProvs[0] || ALL_REGION_KEY);
+        selectedProv = defProv;
+        if (defProv === ALL_REGION_KEY) {
+          selectedOffice = ALL_REGION_KEY;
+        } else {
+          const list = (aucData.provinces && aucData.provinces[defProv]) || [];
+          selectedOffice = list[0] || '';
+        }
+      }
+
+      window.resetToDefaultSelection = function () {
+        if (!aucData || !aucData.provinces) {
+          if (typeof window.loadLatestData === 'function') window.loadLatestData();
+          return;
+        }
+        applyDefaultSelection();
+        if (typeof window.__closeWbsModal === 'function') window.__closeWbsModal();
+        renderView();
+      };
+
       function resolveInitialSelection() {
         try {
           const qs = new URLSearchParams(window.location.search);
@@ -689,15 +728,7 @@
             return;
           }
         } catch (_) {}
-        const realProvs = Object.keys(aucData.provinces || {}).filter(p => p !== ALL_REGION_KEY);
-        const defProv = realProvs.includes('นครปฐม') ? 'นครปฐม' : (realProvs[0] || ALL_REGION_KEY);
-        selectedProv = defProv;
-        if (defProv === ALL_REGION_KEY) {
-          selectedOffice = ALL_REGION_KEY;
-        } else {
-          const list = (aucData.provinces && aucData.provinces[defProv]) || [];
-          selectedOffice = list[0] || '';
-        }
+        applyDefaultSelection();
       }
 
       function buildAllRegionFallback() {

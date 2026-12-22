@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_add_reset_btn_line_view_dec22',
+      timestamp: '2026-12-22 16:30:00',
+      timestampTh: '22 ธ.ค. 2569, 16:30 น.',
+      type: 'EDIT',
+      typeBadge: 'เพิ่มปุ่มคืนค่าเดิมข้างปุ่มรีเฟรช',
+      badgeClass: 'badge-type-edit',
+      title: 'เพิ่มปุ่ม "↺ คืนค่าเดิม" ข้างปุ่ม "🔄 รีเฟรช" บนส่วนหัวของ line_view.html',
+      targetSubject: 'ส่วนหัว LINE View (line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'เพิ่มปุ่ม "↺ คืนค่าเดิม" (.btn-reset-def) ข้างปุ่ม "🔄 รีเฟรช" ในกล่อง .top-actions และแยกฟังก์ชัน applyDefaultSelection() + resetToDefaultSelection() เพื่อให้กดคืนค่าพื้นที่และหน่วยงานเริ่มต้น (นครปฐม / กฟจ.นครปฐม) ได้ทันทีโดยไม่กระทบขนาดหน้าจอมือถือ 360px',
+      details: '• line_view.html: เพิ่ม .top-actions ครอบปุ่ม "↺ คืนค่าเดิม" และ "🔄 รีเฟรช" พร้อมฟังก์ชัน window.resetToDefaultSelection()\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261222_1630',
+      sourceFile: 'คำสั่งผู้ใช้งาน (เพิ่มปุ่มคืนค่าเดิม ข้างๆ ปุ่ม refresh)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_add_wbs_rem_count_line_view_dec22',
       timestamp: '2026-12-22 16:22:00',
       timestampTh: '22 ธ.ค. 2569, 16:22 น.',
