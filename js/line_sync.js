@@ -26,7 +26,7 @@
     { key: '1.2', label: '1.2 I,P ก่อน 68', ju: false, match: (c) => c.includes('1.2') },
     { key: '1.3', label: '1.3 I,P ก่อน 69', ju: false, match: (c) => c.includes('1.3') },
     { key: '2.1', label: '2.1 C.1 ปี 69', ju: false, match: (c) => c.includes('2.1') },
-    { key: '2.2', label: '2.2 I,P ปี 69', ju: false, match: (c) => c.includes('2.2') },
+    { key: '2.2', label: '2.2 I,P ปี 69', ju: false, match: (c) => c.includes('2.2') && !c.toUpperCase().includes('C02') && !c.includes('ข้อ 4') && !c.includes('ข้อ4') },
     { key: '3.3', label: '3.3 TECO D2', ju: true, match: (c) => c.includes('3.') || c.toUpperCase().includes('TECO') },
     { key: '4', label: '4 C02.2 ปี 69', ju: true, match: (c) => c.includes('ข้อ 4') || c.includes('ข้อ4') || c.toUpperCase().includes('C02') },
     { key: '5', label: '5 บ้านจัดสรร', ju: false, match: (c) => c.includes('ข้อ 5') || c.includes('ข้อ5') || c.includes('บ้าน') }

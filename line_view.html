@@ -631,7 +631,7 @@
         if (cl.startsWith('1.2')) return wc.includes('1.2');
         if (cl.startsWith('1.3')) return wc.includes('1.3');
         if (cl.startsWith('2.1')) return wc.includes('2.1');
-        if (cl.startsWith('2.2')) return wc.includes('2.2');
+        if (cl.startsWith('2.2')) return wc.includes('2.2') && !wcUp.includes('C02') && !wc.includes('ข้อ 4') && !wc.includes('ข้อ4');
         if (cl.startsWith('3.') || clUp.includes('TECO')) return wc.includes('3.') || wcUp.includes('TECO');
         if (cl.startsWith('4') || clUp.includes('C02')) return wc.includes('ข้อ 4') || wc.includes('ข้อ4') || wcUp.includes('C02');
         if (cl.startsWith('5') || cl.includes('บ้าน')) return wc.includes('ข้อ 5') || wc.includes('ข้อ5') || wc.includes('บ้าน');

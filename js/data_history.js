@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_fix_line_22_c02_collision_dec22',
+      timestamp: '2026-12-22 16:05:00',
+      timestampTh: '22 ธ.ค. 2569, 16:05 น.',
+      type: 'EDIT',
+      typeBadge: 'แก้บั๊กตัวเลขเกณฑ์ 2.2 บน LINE View',
+      badgeClass: 'badge-type-edit',
+      title: 'แก้ไขเงื่อนไขจับคู่เกณฑ์ 2.2 I,P ปี 69 ใน js/line_sync.js และ line_view.html ไม่ให้ดึงข้อ 4 C02.2 มารวมซ้ำ',
+      targetSubject: 'ตัวเลขเกณฑ์ 2.2 I,P ปี 69 และปุ่มดูงานบน LINE View (js/line_sync.js, line_view.html)',
+      storageFile: 'js/line_sync.js, line_view.html, index.html, js/data_history.js',
+      changeSummary: 'แก้ไขสาเหตุที่เกณฑ์ 2.2 I,P ปี 69 บน LINE View แสดงผลผิดเป็น 63.25% / เป้า 0.00 ลบ. ทุกหน่วยงาน เพราะ c.includes("2.2") ไปจับคู่คำว่า "C02.2" ใน "ข้อ 4 งบ C02.2 ปี 69" (ปิดแล้ว 98%) มารวมกับข้อ 2.2 (ปิดแล้ว 46.74%) จึงเพิ่มเงื่อนไขตัด C02 / ข้อ 4 ออกทั้งใน LINE_CRITERIA_DEFS (js/line_sync.js) และ matchWbsCriteria (line_view.html) ให้ยอด 2.2 กลับมาตรงกับ Dashboard (พ.ย. 46.74% / +SAP 47.58%)',
+      details: '• js/line_sync.js (LINE_CRITERIA_DEFS ข้อ 2.2): เปลี่ยน c.includes("2.2") เป็น c.includes("2.2") && !c.toUpperCase().includes("C02") && !c.includes("ข้อ 4") && !c.includes("ข้อ4")\n• line_view.html (matchWbsCriteria ข้อ 2.2): เปลี่ยน wc.includes("2.2") เป็น wc.includes("2.2") && !wcUp.includes("C02") && !wc.includes("ข้อ 4") && !wc.includes("ข้อ4") เพื่อไม่ให้งานข้อ 4 ปนในหน้าต่างดูงานข้อ 2.2\n• อัปเดต Cache Buster js/line_sync.js และ js/data_history.js ใน index.html เป็น ?v=20261222_1605',
+      sourceFile: 'คำสั่งผู้ใช้งาน (ข้อ 2.2 ตัวเลขไม่ตรงกับ dasboard เกิดอะไรขึ้น ทุกอัน)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'วิกฤต'
+    },
+    {
       id: 'log_000_fix_pin_redirect_and_dh_dec22',
       timestamp: '2026-12-22 15:56:00',
       timestampTh: '22 ธ.ค. 2569, 15:56 น.',
