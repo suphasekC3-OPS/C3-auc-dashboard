@@ -65,11 +65,11 @@
       groupNo: '03',
       name: '03 WBSงานคงเหลือเดือนล่าสุด.xlsx',
       category: 'WBS Base Database',
-      importDate: '2026-11-25 09:35:00',
-      importDateTh: '25 พ.ย. 2569, 09:35 น.',
-      lastModifiedTh: '25 พ.ย. 2569, 09:25 น.',
-      sizeText: '85.3 KB',
-      recordCount: 1614,
+      importDate: '2026-12-22 10:30:00',
+      importDateTh: '22 ธ.ค. 2569, 10:30 น.',
+      lastModifiedTh: '22 ธ.ค. 2569, 10:26 น. (ฐาน พ.ย. 69)',
+      sizeText: '68.8 KB',
+      recordCount: 1205,
       status: 'active',
       statusText: 'ใช้งานอยู่ (หลัก)',
       storageFile: 'js/data_wbs.js',
@@ -351,6 +351,35 @@
       }))
     },
     {
+      id: 'src_01_nov',
+      groupNo: '01',
+      name: '01 รายงาน AUC เดือน 11พ.ย. 69 (3.3teco).xlsx',
+      category: 'Monthly AUC Executive Report',
+      importDate: '2026-12-22 10:30:00',
+      importDateTh: '22 ธ.ค. 2569, 10:30 น.',
+      lastModifiedTh: '22 ธ.ค. 2569, 09:41 น.',
+      sizeText: '43.8 KB',
+      recordCount: 368,
+      status: 'active',
+      statusText: 'ข้อมูลเดือนล่าสุด (พ.ย.)',
+      storageFile: 'js/data_nov.js',
+      storageVar: 'window.AUC_DATA_NOV (Active Month: พ.ย. 2569)',
+      icon: '📊',
+      badgeColor: '#EC4899',
+      description: 'รายงานผลการติดตามงานก่อสร้างและขึ้นทะเบียนทรัพย์สิน AUC ประจำเดือน พ.ย. 2569 สรุปราย กฟฟ. และกองทั้งหมด (รวม 8 เกณฑ์วัด, 368 แถวข้อมูล, คงเหลือ 1,205 งาน)',
+      columns: [
+        'criteria (เกณฑ์วัด)', 'province (พื้นที่)', 'office (กฟฟ.)', 'totalValue (ยอดรวม)',
+        'closedValue (ปิดงานแล้ว)', 'remainingValue (คงเหลือ)', 'latestPercent (% ปิดงาน)', 'kpiScore (คะแนน KPI)'
+      ],
+      sampleProvider: () => (window.AUC_DATA_NOV || []).slice(0, 5).map(r => ({
+        'กฟฟ.': r.office,
+        'เกณฑ์วัด': r.criteria,
+        'คงเหลือ (บาท)': (r.remainingValue || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 }),
+        '% ปิดงาน': ((r.latestPercent || 0) * 100).toFixed(2) + '%',
+        'คะแนน KPI': (r.kpiScore || r.score || 0).toFixed(2)
+      }))
+    },
+    {
       id: 'src_01_oct',
       groupNo: '01',
       name: '01 รายงาน AUC เดือน 10ต.ค. (3.3teco).xlsx',
@@ -360,10 +389,10 @@
       lastModifiedTh: '25 พ.ย. 2569, 08:19 น.',
       sizeText: '44.3 KB',
       recordCount: 368,
-      status: 'active',
-      statusText: 'ข้อมูลเดือนล่าสุด (ต.ค.)',
+      status: 'ready',
+      statusText: 'ประวัติเดือน ต.ค.',
       storageFile: 'js/data_oct.js',
-      storageVar: 'window.AUC_DATA_OCT (Active Month: ต.ค. 2569)',
+      storageVar: 'window.AUC_DATA_OCT (เดือน ต.ค. 2569)',
       icon: '📊',
       badgeColor: '#EC4899',
       description: 'รายงานผลการติดตามงานก่อสร้างและขึ้นทะเบียนทรัพย์สิน AUC ประจำเดือน ต.ค. 2569 สรุปราย กฟฟ. และกองทั้งหมด (รวม 8 เกณฑ์วัด, 368 แถวข้อมูล)',
@@ -495,10 +524,10 @@
     {
       path: 'js/data_wbs.js',
       title: 'ฐานข้อมูลรวมงาน WBS คงเหลือ (Merged WBS Database)',
-      role: 'จัดเก็บข้อมูลหลักงาน WBS (ไฟล์ 03 + 04 + 05 + 06 + Google Sheet)',
-      recordsCount: '1,614 รายการ (41 คอลัมน์)',
-      fileSize: '1.89 MB',
-      updatedAt: '18 ธ.ค. 2569, 10:02 น.',
+      role: 'จัดเก็บข้อมูลหลักงาน WBS (ไฟล์ 03 ฐาน พ.ย. 69 + 04 + 05 + 06 + Google Sheet)',
+      recordsCount: '1,205 รายการ (41 คอลัมน์)',
+      fileSize: '1.41 MB',
+      updatedAt: '22 ธ.ค. 2569, 10:30 น.',
       status: '100% ฐานข้อมูลอัปเดตล่าสุด',
       variable: 'window.AUC_WBS_REMAINING_DATA'
     },
@@ -543,13 +572,23 @@
       variable: 'window.renderMaterialsTab'
     },
     {
+      path: 'js/data_nov.js',
+      title: 'ข้อมูลผลงาน AUC เดือน พ.ย. 2569 (ล่าสุด)',
+      role: 'ฐานข้อมูลสรุปผลงานระดับผู้บริหารเดือน พ.ย. 2569 (8 เกณฑ์วัด, 3.3 TECO D2 = 100%, คงเหลือ 1,205 งาน)',
+      recordsCount: '368 รายการ',
+      fileSize: '193.1 KB',
+      updatedAt: '22 ธ.ค. 2569, 10:30 น.',
+      status: 'Active Month',
+      variable: 'window.AUC_DATA_NOV'
+    },
+    {
       path: 'js/data_oct.js',
-      title: 'ข้อมูลผลงาน AUC เดือน ต.ค. 2569 (ล่าสุด)',
+      title: 'ข้อมูลผลงาน AUC เดือน ต.ค. 2569',
       role: 'ฐานข้อมูลสรุปผลงานระดับผู้บริหารเดือน ต.ค. 2569 (8 เกณฑ์วัด, 3.3 TECO D2)',
       recordsCount: '368 รายการ',
       fileSize: '193.4 KB',
       updatedAt: '25 พ.ย. 2569, 08:38 น.',
-      status: 'Active Month',
+      status: 'Historical Baseline',
       variable: 'window.AUC_DATA_OCT'
     },
     {
@@ -618,6 +657,22 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_import_nov_f01_f03',
+      timestamp: '2026-12-22 10:30:00',
+      timestampTh: '22 ธ.ค. 2569, 10:30 น.',
+      type: 'IMPORT',
+      typeBadge: 'อัปเดตฐานข้อมูลเดือน พ.ย. 69 (ไฟล์ 01 + 03)',
+      badgeClass: 'badge-type-import',
+      title: 'นำเข้าไฟล์ 01 รายงาน AUC เดือน 11 พ.ย. 69 และอัปเดตฐานไฟล์ 03 WBS คงเหลือเป็นชุดข้อมูล พ.ย. (1,205 งาน)',
+      targetSubject: 'ฐานข้อมูลผลงานประจำเดือน พ.ย. 2569 (js/data_nov.js) และฐานงาน WBS คงเหลือ (js/data_wbs.js)',
+      storageFile: 'js/data_nov.js, js/data_wbs.js, js/app.js, js/wbs.js, line_view.html, index.html, js/data_history.js',
+      changeSummary: '1) สร้าง js/data_nov.js (368 แถว / ปิดงาน 8,996 จาก 10,201 งาน คงเหลือ 1,205 งาน มูลค่า 461.94 ลบ.) จากไฟล์ 01 รายงาน AUC เดือน 11พ.ย. 69 (3.3teco).xlsx\n2) อัปเดต js/data_wbs.js (1,614 -> 1,205 รายการ, สำรองที่ scratch/data_wbs.bak_before_f03_dec22.js) จากไฟล์ 03 ล่าสุด โดยคงข้อมูล SAP/CN41/แผนปิด/หมายเหตุเดิม (1,200 รายการ) + เติมข้อมูลจากไฟล์ 05 (2 รายการ) + รายการใหม่ (3 รายการ)\n3) ปรับเดือนเริ่มต้นเป็น พ.ย. 2569 ใน index.html & js/app.js และอัปเดตป้ายวันที่ไฟล์ 03, ป้าย 1,205 งาน, dataHistoryBadge และ Cache Busters เป็น ?v=20261222_1030',
+      details: '• 01 รายงาน AUC เดือน 11พ.ย. 69 (3.3teco).xlsx (43.8 KB, แก้ไข 22 ธ.ค. 2569 09:41 น.) -> js/data_nov.js (193.1 KB)\n• 03 WBSงานคงเหลือเดือนล่าสุด.xlsx (68.8 KB, แก้ไข 22 ธ.ค. 2569 10:26 น.) -> js/data_wbs.js (1.41 MB, 1,205 รายการ: ข้อ 1.1=56, 1.2=4, 1.3=170, 2.1=541, 2.2=408, 3.3=0, 4=21, 5=5)\n• มูลค่า AUC รวม: 461,873,966.63 บ. | CLSD F4 (ธ.ค.): 29 งาน (7.60 ลบ.) | CLSD F2 (ธ.ค.): 9 งาน (1.47 ลบ.)',
+      sourceFile: '01 รายงาน AUC เดือน 11พ.ย. 69 (3.3teco).xlsx + 03 WBSงานคงเหลือเดือนล่าสุด.xlsx',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
     {
       id: 'log_000_line_view_next_month_pct_mobile_fit',
       timestamp: '2026-12-22 09:20:00',

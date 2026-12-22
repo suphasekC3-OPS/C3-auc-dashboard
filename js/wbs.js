@@ -810,8 +810,8 @@
       <span class="wbs-pill pill-gold" style="font-weight:700;" title="วันที่และเวลานำเข้าข้อมูลไฟล์ WBS เข้าสู่ระบบ">
         📥 วันที่/เวลา นำเข้าข้อมูล:
       </span>
-      <span class="wbs-pill pill-file pill-file-03" onclick="if(window.openDhModelModal)window.openDhModelModal('src_03')" title="วันที่/เวลา แก้ไขไฟล์: 25 พ.ย. 2569, 09:25 น. (ไฟล์ 03 WBSงานคงเหลือเดือนล่าสุด.xlsx)">
-        📋 <strong>03 WBSงานคงเหลือเดือนล่าสุด.xlsx:</strong> 25 พ.ย. 2569, 09:25 น.
+      <span class="wbs-pill pill-file pill-file-03" onclick="if(window.openDhModelModal)window.openDhModelModal('src_03')" title="วันที่/เวลา แก้ไขไฟล์: 22 ธ.ค. 2569, 10:26 น. (ไฟล์ 03 WBSงานคงเหลือเดือนล่าสุด.xlsx)">
+        📋 <strong>03 WBSงานคงเหลือเดือนล่าสุด.xlsx:</strong> 22 ธ.ค. 2569, 10:26 น.
       </span>
       <span class="wbs-pill pill-file pill-file-04" onclick="if(window.openDhModelModal)window.openDhModelModal('src_04')" title="วันที่/เวลา แก้ไขไฟล์: 18 ธ.ค. 2569, 09:43 น. (ไฟล์ 04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx)">
         ⚡ <strong>04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx:</strong> 18 ธ.ค. 2569, 09:43 น.

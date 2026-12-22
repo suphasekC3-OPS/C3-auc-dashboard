@@ -31,7 +31,7 @@
       kpiGrade: 'ALL',
       search: '',
       unit: 'ALL',
-      month: 9 // เริ่มต้นที่ ต.ค. (ไฟล์รายงาน 01 ต.ค.2569 ล่าสุด)
+      month: 10 // เริ่มต้นที่ พ.ย. (ไฟล์รายงาน 01 พ.ย.2569 ล่าสุด)
     },
     table: {
       page: 1,
@@ -486,7 +486,7 @@
     { monthIndex: 7, shortMonth: 'ส.ค.', monthName: 'สิงหาคม', filename: '01 รายงาน AUC เดือน 8ส.ค.  (3.2&3.3teco).xlsx', targetVar: 'AUC_DATA_AUG', pattern: /8ส\.ค\.|เดือน\s*8\b/i },
     { monthIndex: 8, shortMonth: 'ก.ย.', monthName: 'กันยายน', filename: '01 รายงาน AUC เดือน 9ก.ย.  (3.3teco).xlsx', targetVar: 'AUC_DATA_SEP', pattern: /9ก\.ย\.|เดือน\s*9\b/i },
     { monthIndex: 9, shortMonth: 'ต.ค.', monthName: 'ตุลาคม', filename: '01 รายงาน AUC เดือน 10ต.ค. (3.3teco).xlsx', targetVar: 'AUC_DATA_OCT', pattern: /10ต\.ค\.|เดือน\s*10\b/i },
-    { monthIndex: 10, shortMonth: 'พ.ย.', monthName: 'พฤศจิกายน', filename: '01 รายงาน AUC เดือน 11พ.ย. ยังไม่มี (3.3teco).xlsx', targetVar: 'AUC_DATA_NOV', pattern: /11พ\.ย\.|เดือน\s*11\b/i },
+    { monthIndex: 10, shortMonth: 'พ.ย.', monthName: 'พฤศจิกายน', filename: '01 รายงาน AUC เดือน 11พ.ย. 69 (3.3teco).xlsx', targetVar: 'AUC_DATA_NOV', pattern: /11พ\.ย\.|เดือน\s*11\b/i },
     { monthIndex: 11, shortMonth: 'ธ.ค.', monthName: 'ธันวาคม', filename: '01 รายงาน AUC เดือน 12ธ.ค. ยังไม่มี (3.3teco).xlsx', targetVar: 'AUC_DATA_DEC', pattern: /12ธ\.ค\.|เดือน\s*12\b/i }
   ];
 
@@ -901,7 +901,7 @@
       const hasClosed = raw.some(d => (Number(d.closedJobs) > 0 || Number(d.closedValue) > 0));
       if (hasClosed) return true;
     }
-    return m >= 0 && m <= 9;
+    return m >= 0 && m <= 10;
   }
 
   function getLatestAvailableMonthIndex() {
@@ -910,7 +910,7 @@
         return m;
       }
     }
-    return 9; // Default fallback to ต.ค. (index 9)
+    return 10; // Default fallback to พ.ย. (index 10)
   }
   window.getLatestAvailableMonthIndex = getLatestAvailableMonthIndex;
 
@@ -935,7 +935,7 @@
     const m = Number(mIdx);
     let rawList = getRawDataForMonth(m);
     if (!rawList.length) {
-      rawList = (window.AUC_DATA_OCT || window.AUC_DATA_SEP || window.AUC_DATA_AUG || window.AUC_DATA_JUL || window.AUC_INITIAL_DATA || window.AUC_DATA_JUN || window.AUC_DATA_MAY || window.AUC_DATA_APR || window.AUC_DATA_MAR || window.AUC_DATA_FEB || window.AUC_DATA_JAN || []);
+      rawList = (window.AUC_DATA_NOV || window.AUC_DATA_OCT || window.AUC_DATA_SEP || window.AUC_DATA_AUG || window.AUC_DATA_JUL || window.AUC_INITIAL_DATA || window.AUC_DATA_JUN || window.AUC_DATA_MAY || window.AUC_DATA_APR || window.AUC_DATA_MAR || window.AUC_DATA_FEB || window.AUC_DATA_JAN || []);
     }
 
     state.allData = rawList.map(item => {
