@@ -395,6 +395,17 @@
       color: #0F172A;
       line-height: 1.35;
     }
+    .wbs-office-tag {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: #F0FDFA;
+      color: #0F766E;
+      border: 1px solid #99F6E4;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
     .sap-pill {
       display: inline-block;
       padding: 2px 6px;
@@ -532,8 +543,8 @@
         </div>
         <div id="provButtons" class="btn-grid"></div>
       </div>
-      <div class="divider"></div>
-      <div>
+      <div class="divider" id="officeDivider"></div>
+      <div id="officePickerBlock">
         <div class="section-head">
           <span class="section-lbl teal" id="officeSectionTitle">2. เลือก กอง / กฟฟ.</span>
           <span class="hint-count" id="officeCountBadge"></span>
@@ -565,6 +576,7 @@
     (function () {
       'use strict';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
+      const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
       let selectedProv = '';
       let selectedOffice = '';
@@ -654,19 +666,85 @@
           const qOff = (qs.get('office') || '').trim();
           if (qOff && aucData.offices && aucData.offices[qOff]) {
             selectedOffice = qOff;
-            selectedProv = aucData.offices[qOff].prov;
+            selectedProv = aucData.offices[qOff].prov || ALL_REGION_KEY;
             return;
           }
-          if (qProv && aucData.provinces && aucData.provinces[qProv]) {
+          if (qProv && qProv !== ALL_REGION_KEY && aucData.provinces && aucData.provinces[qProv]) {
             selectedProv = qProv;
             selectedOffice = aucData.provinces[qProv][0] || '';
             return;
           }
         } catch (_) {}
-        const provs = Object.keys(aucData.provinces || {});
-        selectedProv = provs[0] || '';
-        const list = (aucData.provinces && aucData.provinces[selectedProv]) || [];
-        selectedOffice = list[0] || '';
+        selectedProv = ALL_REGION_KEY;
+        selectedOffice = ALL_REGION_KEY;
+      }
+
+      function buildAllRegionFallback() {
+        const provObj = aucData && aucData.provinces ? aucData.provinces : {};
+        const offObj = aucData && aucData.offices ? aucData.offices : {};
+        const allNames = [];
+        Object.keys(provObj).forEach(p => {
+          (provObj[p] || []).forEach(n => {
+            if (!allNames.includes(n) && offObj[n]) allNames.push(n);
+          });
+        });
+        if (!allNames.length) return null;
+        const firstOd = offObj[allNames[0]];
+        const templateItems = firstOd.items || [];
+        const items = templateItems.map((tpl, idx) => {
+          let aJ = 0, tJ = 0, tV = 0, cJ = 0, cV = 0, gJ = 0, gV = 0;
+          let sumPct = 0, cntPct = 0;
+          allNames.forEach(n => {
+            const it = offObj[n].items && offObj[n].items[idx];
+            if (!it) return;
+            aJ += Number(it.aJ) || 0;
+            tJ += Number(it.tJ) || 0;
+            tV += Number(it.tV) || 0;
+            cJ += Number(it.cJ) || 0;
+            cV += Number(it.cV) || 0;
+            gJ += Number(it.gJ) || 0;
+            gV += Number(it.gV) || 0;
+            if (typeof it.aPct === 'number' && Number(it.aJ) > 0) {
+              sumPct += it.aPct;
+              cntPct++;
+            }
+          });
+          return {
+            c: tpl.c,
+            pct: tpl.pct,
+            aPct: cntPct > 0 ? Math.round((sumPct / cntPct) * 100) / 100 : undefined,
+            fp: tpl.fp,
+            ju: tpl.ju,
+            aJ: aJ,
+            tJ: tJ,
+            tV: Math.round(tV * 100) / 100,
+            cJ: cJ,
+            cV: Math.round(cV * 100) / 100,
+            gJ: gJ,
+            gV: Math.round(gV * 100) / 100
+          };
+        });
+        return {
+          prov: 'ทั้งหมด 4 จังหวัด + กอง/กฟก.3 (41 หน่วยงาน)',
+          bm: firstOd.bm || aucData.baseMonth || 'พ.ย.',
+          tm: firstOd.tm || aucData.targetMonth || 'ธ.ค.',
+          items: items
+        };
+      }
+
+      function getCurrentOfficeData() {
+        if (!aucData || !aucData.offices) return null;
+        if (selectedOffice === ALL_REGION_KEY) {
+          const real = aucData.offices[ALL_REGION_KEY];
+          if (real) {
+            return {
+              ...real,
+              prov: 'ทั้งหมด 4 จังหวัด + กอง/กฟก.3 (41 หน่วยงาน)'
+            };
+          }
+          return buildAllRegionFallback();
+        }
+        return aucData.offices[selectedOffice] || null;
       }
 
       function renderView() {
@@ -675,7 +753,11 @@
         document.getElementById('topMetaText').textContent =
           `ข้อมูล SAP ${aucData.sapDate || 'ล่าสุด'} • ซิงก์เมื่อ ${aucData.syncedAt || aucData.generatedAt || '-'}`;
 
-        const provs = Object.keys(aucData.provinces);
+        const provs = [ALL_REGION_KEY].concat(Object.keys(aucData.provinces).filter(p => p !== ALL_REGION_KEY));
+        if (!selectedProv || (!provs.includes(selectedProv))) {
+          selectedProv = ALL_REGION_KEY;
+          selectedOffice = ALL_REGION_KEY;
+        }
         const provWrap = document.getElementById('provButtons');
         provWrap.innerHTML = provs.map(p => {
           const active = (p === selectedProv) ? 'active' : '';
@@ -684,29 +766,41 @@
         provWrap.querySelectorAll('button').forEach(btn => {
           btn.onclick = () => {
             selectedProv = btn.getAttribute('data-prov');
-            const list = aucData.provinces[selectedProv] || [];
-            if (!list.includes(selectedOffice)) selectedOffice = list[0] || '';
+            if (selectedProv === ALL_REGION_KEY) {
+              selectedOffice = ALL_REGION_KEY;
+            } else {
+              const list = aucData.provinces[selectedProv] || [];
+              if (!list.includes(selectedOffice)) selectedOffice = list[0] || '';
+            }
             renderView();
           };
         });
 
-        const offs = aucData.provinces[selectedProv] || [];
-        document.getElementById('officeSectionTitle').textContent = `2. เลือก กอง / กฟฟ. ใน ${selectedProv}`;
-        document.getElementById('officeCountBadge').textContent = `${offs.length} หน่วย`;
+        const isAllRegion = (selectedProv === ALL_REGION_KEY);
+        const officeDivider = document.getElementById('officeDivider');
+        const officeBlock = document.getElementById('officePickerBlock');
+        if (officeDivider) officeDivider.style.display = isAllRegion ? 'none' : '';
+        if (officeBlock) officeBlock.style.display = isAllRegion ? 'none' : '';
 
-        const offWrap = document.getElementById('officeButtons');
-        offWrap.innerHTML = offs.map(o => {
-          const active = (o === selectedOffice) ? 'active' : '';
-          return `<button type="button" class="pill-btn office ${active}" data-off="${o.replace(/"/g, '&quot;')}">${o}</button>`;
-        }).join('');
-        offWrap.querySelectorAll('button').forEach(btn => {
-          btn.onclick = () => {
-            selectedOffice = btn.getAttribute('data-off');
-            renderView();
-          };
-        });
+        if (!isAllRegion) {
+          const offs = aucData.provinces[selectedProv] || [];
+          document.getElementById('officeSectionTitle').textContent = `2. เลือก กอง / กฟฟ. ใน ${selectedProv}`;
+          document.getElementById('officeCountBadge').textContent = `${offs.length} หน่วย`;
 
-        const od = aucData.offices[selectedOffice];
+          const offWrap = document.getElementById('officeButtons');
+          offWrap.innerHTML = offs.map(o => {
+            const active = (o === selectedOffice) ? 'active' : '';
+            return `<button type="button" class="pill-btn office ${active}" data-off="${o.replace(/"/g, '&quot;')}">${o}</button>`;
+          }).join('');
+          offWrap.querySelectorAll('button').forEach(btn => {
+            btn.onclick = () => {
+              selectedOffice = btn.getAttribute('data-off');
+              renderView();
+            };
+          });
+        }
+
+        const od = getCurrentOfficeData();
         if (!od) {
           document.getElementById('contentArea').innerHTML = '<div class="state-box">ไม่พบข้อมูลหน่วยงานที่เลือก</div>';
           return;
@@ -811,9 +905,10 @@
       };
 
       window.__openWbsModal = async function (critIdx) {
-        const od = aucData && aucData.offices && aucData.offices[selectedOffice];
+        const od = getCurrentOfficeData();
         const row = od && od.items && od.items[critIdx];
         if (!row) return;
+        const isAllRegion = (selectedOffice === ALL_REGION_KEY);
 
         const critLabel = String(row.c || '');
         const critUp = critLabel.toUpperCase();
@@ -838,7 +933,7 @@
           const allWbs = await ensureWbsDataLoaded();
           const offKey = String(selectedOffice || '').trim();
           const filtered = allWbs.filter(w => {
-            if (String(w.office || '').trim() !== offKey) return false;
+            if (!isAllRegion && String(w.office || '').trim() !== offKey) return false;
             if (!matchWbsCriteria(critLabel, w.criteria)) return false;
             const sap = String(w.statusSap || '').toUpperCase().trim();
             const isClosedSap = isCrit4
@@ -867,10 +962,13 @@
             const sap = String(w.statusSap || '-').trim() || '-';
             const sapCls = sapPillClass(sap);
             const aucVal = Number(w.cn41ActualCost) || 0;
+            const offTag = (isAllRegion && w.office)
+              ? `<div class="wbs-office-tag">🏢 ${escapeHtml(w.office)}</div>`
+              : '';
             return `
               <tr>
                 <td><span class="wbs-rank">${i + 1}</span><span class="wbs-code">${wbsCode}</span></td>
-                <td><div class="wbs-desc">${desc}</div></td>
+                <td><div class="wbs-desc">${desc}${offTag}</div></td>
                 <td style="text-align:center; white-space:nowrap;"><span class="sap-pill ${sapCls}">${escapeHtml(sap)}</span></td>
                 <td class="wbs-val">${fmt(aucVal)}</td>
               </tr>

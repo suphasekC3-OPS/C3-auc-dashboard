@@ -210,6 +210,82 @@
       });
     });
 
+    // คำนวณยอดรวมทั้งเขต "กฟก.3 (ทั้งหมด)" (41 หน่วยงาน) เพื่อใช้เป็น Default ใน LINE View
+    const allRegionItems = LINE_CRITERIA_DEFS.map(cd => {
+      const matchedRep = reportRows.filter(r => cd.match(String(r.criteria || '')));
+      let totalJobs = 0, totalVal = 0, baseClosedJobs = 0, baseClosedVal = 0, baseRemJobs = 0, baseRemVal = 0;
+      matchedRep.forEach(r => {
+        totalJobs += Number(r.totalJobs) || 0;
+        totalVal += Number(r.totalValue) || 0;
+        baseClosedJobs += Number(r.closedJobs) || 0;
+        baseClosedVal += Number(r.closedValue) || 0;
+        const rv = Number(r.remainingValue);
+        baseRemVal += (!isNaN(rv) ? rv : Math.max(0, (Number(r.totalValue) || 0) - (Number(r.closedValue) || 0)));
+        const rj = Number(r.remainingJobs);
+        baseRemJobs += (!isNaN(rj) ? rj : Math.max(0, (Number(r.totalJobs) || 0) - (Number(r.closedJobs) || 0)));
+      });
+
+      const targetRatio = targetRatios[cd.key] || 1;
+      const isFivePct = (typeof window.isTargetFivePctEnabled === 'function')
+        ? window.isTargetFivePctEnabled(fivePctCfg, cd.key)
+        : true;
+      const fpRate = isFivePct ? 0.05 : 0;
+
+      const reqValRaw = Math.max(0, (totalVal * targetRatio) - baseClosedVal + (fpRate * baseRemVal));
+      const reqJobsRaw = Math.max(0, Math.ceil((totalJobs * targetRatio) - baseClosedJobs + (fpRate * baseRemJobs)));
+
+      let sapCount = 0;
+      let sapAuc = 0;
+      let totalCostInc = 0;
+      const isCrit4 = (cd.key === '4');
+      wbsRows.forEach(w => {
+        if (!cd.match(String(w.criteria || ''))) return;
+        const inc = Number(w.cn41CostInc);
+        if (!isNaN(inc)) totalCostInc += inc;
+        const sap = String(w.statusSap || '').toUpperCase().trim();
+        const isClosedSap = isCrit4
+          ? (sap === 'CLSD F2' || sap.includes('F2') || sap.includes('CLSD 2'))
+          : (sap === 'CLSD F4' || sap.includes('F4') || sap.includes('CLSD 4'));
+        if (isClosedSap) {
+          sapCount++;
+          sapAuc += Number(w.cn41ActualCost) || 0;
+        }
+      });
+
+      const netTotalVal = Math.max(0, totalVal + totalCostInc);
+      const netClosedVal = baseClosedVal + sapAuc;
+      const netTotalJobs = totalJobs;
+      const netClosedJobs = baseClosedJobs + sapCount;
+      const actualClosedPct = cd.ju
+        ? (netTotalJobs > 0 ? round2((netClosedJobs / netTotalJobs) * 100) : 0)
+        : (netTotalVal > 0 ? round2((netClosedVal / netTotalVal) * 100) : 0);
+
+      const gapValRaw = Math.max(0, reqValRaw - sapAuc);
+      const gapJobsRaw = Math.max(0, reqJobsRaw - sapCount);
+
+      return {
+        c: cd.label,
+        pct: Math.round(targetRatio * 100),
+        aPct: actualClosedPct,
+        fp: isFivePct ? 5 : 0,
+        ju: cd.ju,
+        aJ: totalJobs,
+        tJ: reqJobsRaw,
+        tV: round2(reqValRaw / 1e6),
+        cJ: sapCount,
+        cV: round2(sapAuc / 1e6),
+        gJ: gapJobsRaw,
+        gV: round2(gapValRaw / 1e6)
+      };
+    });
+
+    offices['กฟก.3 (ทั้งหมด)'] = {
+      prov: 'กฟก.3 (ทั้งหมด)',
+      bm: latestInfo.name,
+      tm: nextMonthName,
+      items: allRegionItems
+    };
+
     return {
       sapDate: getCurrentSapDateLabel(),
       baseMonth: latestInfo.name,

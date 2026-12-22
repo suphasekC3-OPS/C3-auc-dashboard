@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_view_default_all_region',
+      timestamp: '2026-12-22 10:45:00',
+      timestampTh: '22 ธ.ค. 2569, 10:45 น.',
+      type: 'EDIT',
+      typeBadge: 'ตั้งค่าเริ่มต้น LINE View เป็น กฟก.3 (ทั้งหมด)',
+      badgeClass: 'badge-type-edit',
+      title: 'เพิ่มปุ่มและค่าเริ่มต้นพื้นที่ "กฟก.3 (ทั้งหมด)" ใน LINE View พร้อมซิงก์ยอดรวมทั้งเขต',
+      targetSubject: 'หน้าเว็บ LINE View (line_view.html) และตัวสร้างข้อมูลซิงก์ (js/line_sync.js)',
+      storageFile: 'line_view.html, js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: '1) js/line_sync.js: เพิ่มสรุปภาพรวมทั้งเขต offices["กฟก.3 (ทั้งหมด)"] รวมทุกเกณฑ์วัด (คำนวณยอดปิดสะสม % และยอดปิดเพิ่มตามเป้าตรงกับ Dashboard)\n2) line_view.html: เพิ่มปุ่ม "กฟก.3 (ทั้งหมด)" เป็นปุ่มแรกและค่าเริ่มต้น, ซ่อนแถวเลือก กฟฟ. ย่อยขณะดูภาพรวมทั้งเขต, และรองรับปุ่ม "📋 ดูงาน" แสดง WBS ทั้ง กฟก.3 พร้อมป้ายชื่อ กฟฟ. ในแต่ละงาน',
+      details: '• js/line_sync.js: เพิ่ม allRegionItems ลง offices["กฟก.3 (ทั้งหมด)"]\n• line_view.html: ตั้ง ALL_REGION_KEY = "กฟก.3 (ทั้งหมด)" เป็น Default, ปรับ resolveInitialSelection(), getCurrentOfficeData(), renderView(), __openWbsModal()\n• index.html: อัปเดต Cache Buster js/line_sync.js และ js/data_history.js เป็น ?v=20261222_1045',
+      sourceFile: 'คำสั่งผู้ใช้งาน (ให้ default แสดงพื้นที่ กฟก.3 (ทั้งหมด))',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_import_nov_f01_f03',
       timestamp: '2026-12-22 10:30:00',
       timestampTh: '22 ธ.ค. 2569, 10:30 น.',
