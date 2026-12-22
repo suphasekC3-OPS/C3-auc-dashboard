@@ -659,16 +659,16 @@
   const BASE_AUDIT_LOGS = [
     {
       id: 'log_000_restore_data_history_tail_dec22',
-      timestamp: '2026-12-22 15:40:00',
-      timestampTh: '22 ธ.ค. 2569, 15:40 น.',
+      timestamp: '2026-12-22 15:48:00',
+      timestampTh: '22 ธ.ค. 2569, 15:48 น.',
       type: 'EDIT',
       typeBadge: 'กู้คืนหน้าประวัติการนำเข้า & แก้ไขข้อมูล',
       badgeClass: 'badge-type-edit',
       title: 'แก้ไข SyntaxError ท้ายไฟล์ js/data_history.js และย้ายประวัติเก่าลง Archive ให้หน้าประวัติแสดงผลครบ 100%',
       targetSubject: 'เมนูประวัติการนำเข้า & แก้ไขข้อมูล (js/data_history.js, js/data_history_archive.js)',
       storageFile: 'js/data_history.js, js/data_history_archive.js, index.html',
-      changeSummary: 'ย้ายบันทึกประวัติเก่า (ต.ค.-พ.ย. 69) ไปเก็บใน window.ARCHIVED_AUDIT_LOGS (js/data_history_archive.js) และกู้คืนฟังก์ชันเรนเดอร์หน้าประวัติ/แค็ตตาล็อก/Model View ท้ายไฟล์ js/data_history.js (ลดขนาดเหลือ 213.9 KB ปลอดภัยจากการถูก Diff Truncation) พร้อมแก้จุดปิด Object ที่ขาดหายจนหน้าประวัติกลับมาแสดงผลครบ 100%',
-      details: '• สำรองไฟล์ที่เสียหายไว้ที่ scratch/data_history.bak_broken_truncated.js และ archive เดิมที่ scratch/data_history_archive.bak_before_dec22.js\n• คงบันทึกเดือน ธ.ค. 69 + โค้ดเรนเดอร์ทั้งหมดใน js/data_history.js (2,392 บรรทัด / ~214 KB) และย้ายบันทึก พ.ย.-ต.ค. ไปรวมใน js/data_history_archive.js ครบถ้วนไม่ตกหล่น\n• อัปเดต Cache Buster js/data_history_archive.js และ js/data_history.js ใน index.html เป็น ?v=20261222_1545',
+      changeSummary: 'ย้ายบันทึกประวัติเก่า (ต.ค.-พ.ย. 69) ไปเก็บใน window.ARCHIVED_AUDIT_LOGS (js/data_history_archive.js) และกู้คืนฟังก์ชันเรนเดอร์หน้าประวัติ/แค็ตตาล็อก/Model View ท้ายไฟล์ js/data_history.js (ลดขนาดเหลือ ~214 KB ปลอดภัยจากการถูก Diff Truncation) พร้อมแก้จุดปิด Object ที่ขาดหาย และอัปเดตการ์ดสรุป KPI + ผัง Model View เป็นข้อมูล 22 ธ.ค. 2569 (1,205 รายการ WBS / เดือน พ.ย.)',
+      details: '• สำรองไฟล์ที่เสียหายไว้ที่ scratch/data_history.bak_broken_truncated.js และ archive เดิมที่ scratch/data_history_archive.bak_before_dec22.js\n• คงบันทึกเดือน ธ.ค. 69 + โค้ดเรนเดอร์ทั้งหมดใน js/data_history.js และย้ายบันทึก พ.ย.-ต.ค. ไปรวมใน js/data_history_archive.js ครบถ้วนไม่ตกหล่น\n• อัปเดตการ์ดสรุป KPI ด้านบนและการ์ดผัง Model View ใน renderDataHistoryTab() จาก 25 พ.ย. 69 / 1,614 / เดือน ต.ค. เป็น 22 ธ.ค. 2569 / 1,205 งาน / เดือน พ.ย. (js/data_nov.js)\n• อัปเดต Cache Buster js/data_history.js ใน index.html เป็น ?v=20261222_1548',
       sourceFile: 'คำสั่งผู้ใช้งาน (แก้ไขหน้าประวัติการนำเข้า ไม่มีข้อมูลมาแสดงเลย)',
       author: 'ผู้ดูแลระบบ (System Admin)',
       impactLevel: 'วิกฤต'
@@ -1484,18 +1484,18 @@
           <div class="dh-stat-card">
             <div class="dh-stat-icon" style="background:rgba(139,92,246,0.15); color:#A78BFA;">📅</div>
             <div class="dh-stat-body">
-              <div class="dh-stat-val">25 พ.ย. 2569</div>
+              <div class="dh-stat-val">22 ธ.ค. 2569</div>
               <div class="dh-stat-label">นำเข้าข้อมูล WBS &amp; พัสดุล่าสุด</div>
-              <div class="dh-stat-sub">1,614 รายการ WBS (ผสานไฟล์ 03, 04, 05, 06, 07, 08)</div>
+              <div class="dh-stat-sub">1,205 รายการ WBS (ผสานไฟล์ 03, 04, 05, 06, 07, 08)</div>
             </div>
           </div>
 
           <div class="dh-stat-card">
             <div class="dh-stat-icon" style="background:rgba(245,158,11,0.15); color:#FBBF24;">🛠️</div>
             <div class="dh-stat-body">
-              <div class="dh-stat-val">25 พ.ย. 2569</div>
+              <div class="dh-stat-val">22 ธ.ค. 2569</div>
               <div class="dh-stat-label">แก้ไขข้อมูล / ตัวกรองล่าสุด</div>
-              <div class="dh-stat-sub">อัปเดตไฟล์ 01 เดือน ต.ค. และไฟล์ 03 WBS คงเหลือ 1,614 งาน (25 พ.ย. 69)</div>
+              <div class="dh-stat-sub">อัปเดตไฟล์ 01 เดือน พ.ย. และไฟล์ 03-08 (1,205 งาน / 33,212 รายการพัสดุ)</div>
             </div>
           </div>
 
@@ -1504,7 +1504,7 @@
             <div class="dh-stat-body">
               <div class="dh-stat-val">${totalStorageFiles} แหล่งจัดเก็บ</div>
               <div class="dh-stat-label">ไฟล์จัดเก็บในระบบ (System Storage)</div>
-              <div class="dh-stat-sub">js/data_wbs.js, js/data_oct.js, kpi_matrix.js</div>
+              <div class="dh-stat-sub">js/data_wbs.js, js/data_nov.js, js/data_materials_07.js</div>
             </div>
           </div>
         </div>
@@ -1566,28 +1566,28 @@
                 <div class="dh-stage-cards">
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_03', 'source')">
                     <div class="dh-node-badge" style="background:#EC4899;">ไฟล์ 03</div>
-                    <div class="dh-node-title">WBS คงเหลือ (1,614 รายการ)</div>
-                    <div class="dh-node-meta">นำเข้า: 25 พ.ย. 69 • 85.3 KB</div>
+                    <div class="dh-node-title">WBS คงเหลือ (1,205 รายการ)</div>
+                    <div class="dh-node-meta">นำเข้า: 22 ธ.ค. 69 • 68.8 KB</div>
                   </div>
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_04', 'source')">
                     <div class="dh-node-badge" style="background:#8B5CF6;">ไฟล์ 04</div>
                     <div class="dh-node-title">ZBUDR064 (%พัสดุ/สถานะ SAP)</div>
-                    <div class="dh-node-meta">นำเข้า: 18 ธ.ค. 69 • 265.8 KB</div>
+                    <div class="dh-node-meta">นำเข้า: 22 ธ.ค. 69 • 202.4 KB</div>
                   </div>
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_06', 'source')">
                     <div class="dh-node-badge" style="background:#F59E0B;">ไฟล์ 06</div>
                     <div class="dh-node-title">CN41 (มูลค่า AUC บาท)</div>
-                    <div class="dh-node-meta">นำเข้า: 14 ธ.ค. 69 • 126.7 KB</div>
+                    <div class="dh-node-meta">นำเข้า: 22 ธ.ค. 69 • 97.3 KB</div>
                   </div>
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_07', 'source')">
                     <div class="dh-node-badge" style="background:#0EA5E9;">ไฟล์ 07</div>
                     <div class="dh-node-title">CN52N พัสดุ (Mvt 281 / รหัส 1*)</div>
-                    <div class="dh-node-meta">นำเข้า: 15 ธ.ค. 69 • 3.74 MB</div>
+                    <div class="dh-node-meta">นำเข้า: 22 ธ.ค. 69 • 3.57 MB</div>
                   </div>
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_08', 'source')">
                     <div class="dh-node-badge" style="background:#10B981;">ไฟล์ 08</div>
                     <div class="dh-node-title">MB52 พัสดุคงเหลือ (SLoc 0021/0022)</div>
-                    <div class="dh-node-meta">นำเข้า: 18 ธ.ค. 69 • 210.9 KB</div>
+                    <div class="dh-node-meta">นำเข้า: 22 ธ.ค. 69 • 211.2 KB</div>
                   </div>
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_sheet', 'source')">
                     <div class="dh-node-badge" style="background:#10B981;">G-Sheet</div>
@@ -1599,10 +1599,10 @@
                     <div class="dh-node-title">KPI Matrix (เกณฑ์วัด 8 ข้อ)</div>
                     <div class="dh-node-meta">นำเข้า: 3 ต.ค. 69 • 17.4 KB</div>
                   </div>
-                  <div class="dh-flow-node" onclick="window.openModelViewModal('src_01_oct', 'source')">
+                  <div class="dh-flow-node" onclick="window.openModelViewModal('src_01_nov', 'source')">
                     <div class="dh-node-badge" style="background:#EC4899;">ไฟล์ 01</div>
-                    <div class="dh-node-title">รายงาน AUC เดือน ต.ค. (ล่าสุด)</div>
-                    <div class="dh-node-meta">นำเข้า: 25 พ.ย. 69 • 44.3 KB</div>
+                    <div class="dh-node-title">รายงาน AUC เดือน พ.ย. (ล่าสุด)</div>
+                    <div class="dh-node-meta">นำเข้า: 22 ธ.ค. 69 • 43.8 KB</div>
                   </div>
                 </div>
               </div>
@@ -1665,12 +1665,12 @@
                   <div class="dh-flow-node storage-node" onclick="window.openModelViewModal('src_03', 'source')">
                     <div class="dh-node-badge" style="background:#10B981;">js/data_wbs.js</div>
                     <div class="dh-node-title">window.AUC_WBS_REMAINING_DATA</div>
-                    <div class="dh-node-meta">1,614 รายการ WBS • 1.89 MB</div>
+                    <div class="dh-node-meta">1,205 รายการ WBS • 1.41 MB</div>
                   </div>
-                  <div class="dh-flow-node storage-node" onclick="window.openModelViewModal('src_01_oct', 'source')">
-                    <div class="dh-node-badge" style="background:#EC4899;">js/data_oct.js</div>
-                    <div class="dh-node-title">window.AUC_DATA_OCT (ต.ค.)</div>
-                    <div class="dh-node-meta">368 รายการ • 193.4 KB</div>
+                  <div class="dh-flow-node storage-node" onclick="window.openModelViewModal('src_01_nov', 'source')">
+                    <div class="dh-node-badge" style="background:#EC4899;">js/data_nov.js</div>
+                    <div class="dh-node-title">window.AUC_DATA_NOV (พ.ย.)</div>
+                    <div class="dh-node-meta">368 รายการ • 193.1 KB</div>
                   </div>
                   <div class="dh-flow-node storage-node" onclick="window.openModelViewModal('src_02', 'source')">
                     <div class="dh-node-badge" style="background:#3B82F6;">js/kpi_matrix.js</div>
