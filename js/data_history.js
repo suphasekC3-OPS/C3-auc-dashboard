@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_view_move_all_region_last_default_npt',
+      timestamp: '2026-12-22 15:35:00',
+      timestampTh: '22 ธ.ค. 2569, 15:35 น.',
+      type: 'EDIT',
+      typeBadge: 'จัดตำแหน่งปุ่ม กฟก.3 & ตั้งค่าเริ่มต้น นครปฐม',
+      badgeClass: 'badge-type-edit',
+      title: 'ย้ายปุ่ม "กฟก.3 (ทั้งหมด)" ไปท้ายสุดของแถบเลือกพื้นที่ และเปลี่ยนค่าเริ่มต้นเป็น "นครปฐม"',
+      targetSubject: 'หน้าเว็บ LINE View (line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'ปรับลำดับปุ่มพื้นที่ใน line_view.html เป็น [นครปฐม, สุพรรณบุรี, กาญจนบุรี, สมุทรสาคร, กอง/กฟก.3, กฟก.3 (ทั้งหมด)] และตั้งค่าเริ่มต้นเป็น นครปฐม -> กฟจ.นครปฐม',
+      details: '• line_view.html: ย้าย ALL_REGION_KEY ไปต่อท้ายใน provs และตั้ง default resolveInitialSelection() / renderView() เป็น นครปฐม (กฟจ.นครปฐม)\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261222_1535',
+      sourceFile: 'คำสั่งผู้ใช้งาน (ย้ายปุ่ม กฟก.3 (ทั้งหมด) ไว้ด้านหลังสุด และเปลี่ยน default เป็น นครปฐม)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_update_f07_f08_dec22_1527',
       timestamp: '2026-12-22 15:27:00',
       timestampTh: '22 ธ.ค. 2569, 15:27 น.',

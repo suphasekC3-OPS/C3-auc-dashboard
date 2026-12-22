@@ -669,14 +669,26 @@
             selectedProv = aucData.offices[qOff].prov || ALL_REGION_KEY;
             return;
           }
-          if (qProv && qProv !== ALL_REGION_KEY && aucData.provinces && aucData.provinces[qProv]) {
+          if (qProv === ALL_REGION_KEY) {
+            selectedProv = ALL_REGION_KEY;
+            selectedOffice = ALL_REGION_KEY;
+            return;
+          }
+          if (qProv && aucData.provinces && aucData.provinces[qProv]) {
             selectedProv = qProv;
             selectedOffice = aucData.provinces[qProv][0] || '';
             return;
           }
         } catch (_) {}
-        selectedProv = ALL_REGION_KEY;
-        selectedOffice = ALL_REGION_KEY;
+        const realProvs = Object.keys(aucData.provinces || {}).filter(p => p !== ALL_REGION_KEY);
+        const defProv = realProvs.includes('นครปฐม') ? 'นครปฐม' : (realProvs[0] || ALL_REGION_KEY);
+        selectedProv = defProv;
+        if (defProv === ALL_REGION_KEY) {
+          selectedOffice = ALL_REGION_KEY;
+        } else {
+          const list = (aucData.provinces && aucData.provinces[defProv]) || [];
+          selectedOffice = list[0] || '';
+        }
       }
 
       function buildAllRegionFallback() {
@@ -753,10 +765,11 @@
         document.getElementById('topMetaText').textContent =
           `ข้อมูล SAP ${aucData.sapDate || 'ล่าสุด'} • ซิงก์เมื่อ ${aucData.syncedAt || aucData.generatedAt || '-'}`;
 
-        const provs = [ALL_REGION_KEY].concat(Object.keys(aucData.provinces).filter(p => p !== ALL_REGION_KEY));
+        const realProvs = Object.keys(aucData.provinces).filter(p => p !== ALL_REGION_KEY);
+        const provs = realProvs.concat([ALL_REGION_KEY]);
         if (!selectedProv || (!provs.includes(selectedProv))) {
-          selectedProv = ALL_REGION_KEY;
-          selectedOffice = ALL_REGION_KEY;
+          selectedProv = realProvs.includes('นครปฐม') ? 'นครปฐม' : (provs[0] || ALL_REGION_KEY);
+          selectedOffice = (selectedProv === ALL_REGION_KEY) ? ALL_REGION_KEY : ((aucData.provinces[selectedProv] || [])[0] || '');
         }
         const provWrap = document.getElementById('provButtons');
         provWrap.innerHTML = provs.map(p => {
