@@ -95,11 +95,11 @@
       groupNo: '04',
       name: '04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx',
       category: 'SAP ZBUDR064 & Costs',
-      importDate: '2026-12-18 09:43:43',
-      importDateTh: '18 ธ.ค. 2569, 09:43 น.',
-      lastModifiedTh: '18 ธ.ค. 2569, 09:43 น. (ไฟล์ล่าสุด)',
-      sizeText: '265.8 KB',
-      recordCount: 1614,
+      importDate: '2026-12-22 11:05:00',
+      importDateTh: '22 ธ.ค. 2569, 11:05 น.',
+      lastModifiedTh: '22 ธ.ค. 2569, 10:45 น. (ไฟล์ล่าสุด)',
+      sizeText: '202.4 KB',
+      recordCount: 1205,
       status: 'active',
       statusText: 'ผสานข้อมูลสำเร็จ',
       storageFile: 'js/data_wbs.js',
@@ -527,7 +527,7 @@
       role: 'จัดเก็บข้อมูลหลักงาน WBS (ไฟล์ 03 ฐาน พ.ย. 69 + 04 + 05 + 06 + Google Sheet)',
       recordsCount: '1,205 รายการ (41 คอลัมน์)',
       fileSize: '1.41 MB',
-      updatedAt: '22 ธ.ค. 2569, 10:30 น.',
+      updatedAt: '22 ธ.ค. 2569, 11:05 น.',
       status: '100% ฐานข้อมูลอัปเดตล่าสุด',
       variable: 'window.AUC_WBS_REMAINING_DATA'
     },
@@ -577,7 +577,7 @@
       role: 'ฐานข้อมูลสรุปผลงานระดับผู้บริหารเดือน พ.ย. 2569 (8 เกณฑ์วัด, 3.3 TECO D2 = 100%, คงเหลือ 1,205 งาน)',
       recordsCount: '368 รายการ',
       fileSize: '193.1 KB',
-      updatedAt: '22 ธ.ค. 2569, 10:30 น.',
+      updatedAt: '22 ธ.ค. 2569, 11:05 น.',
       status: 'Active Month',
       variable: 'window.AUC_DATA_NOV'
     },
@@ -657,6 +657,22 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_update_f04_dec22_1045',
+      timestamp: '2026-12-22 11:05:00',
+      timestampTh: '22 ธ.ค. 2569, 11:05 น.',
+      type: 'IMPORT',
+      typeBadge: 'อัปเดตไฟล์ 04 ZBUDR064 (SAP ล่าสุด)',
+      badgeClass: 'badge-type-import',
+      title: 'อัปเดตข้อมูลสถานะ SAP & % เบิกจ่ายจากไฟล์ 04 WBS ZBUDR064 ล่าสุด (22 ธ.ค. 69, 10:45 น.)',
+      targetSubject: 'ฐานข้อมูลงาน WBS (js/data_wbs.js) และป้ายวันที่ไฟล์ 04 ทุกจุดในระบบ',
+      storageFile: 'js/data_wbs.js, js/wbs.js, js/materials.js, line_view.html, index.html, js/data_history.js',
+      changeSummary: 'ผสานข้อมูลไฟล์ 04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx (แก้ไข 22 ธ.ค. 2569 10:45 น., 202.4 KB, 1,205 รายการ จับคู่ตรง 1,205/1,205 งาน) พบเปลี่ยนสถานะ SAP 65 งาน (CLSD F4: 29 -> 43 งาน +4.61 ลบ., CLSD F2: 9 -> 11 งาน +0.84 ลบ.) และอัปเดตวันที่ไฟล์ 04 ครบทุกจุดใน UI',
+      details: '• สำรองข้อมูลเดิมที่ scratch/data_wbs.bak_before_f4_dec22.js\n• จับคู่ WBS 1,205/1,205 (Unmatched=0), สถานะย่อเปลี่ยน 65 งาน (สถานะเต็ม 75 งาน), %เบิกพัสดุเปลี่ยน 72 งาน, %เบิก คชจ. เปลี่ยน 22 งาน\n• เปลี่ยนสถานะหลัก: TECO D2->TECO D3 (16), REL D1->TECO D2 (12), TECO D2->CLSD F4 (10), REL C1->TECO D2 (5), งานใหม่->TECO D9 (4), TECO D2->CLSD F2 (2), REL D2->CLSD F4 (2)\n• รวม CLSD F4: 43 งาน (12,207,698.11 บ.) | CLSD F2: 11 งาน (2,309,632.43 บ.)\n• อัปเดตวันที่เป็น 22 ธ.ค. 69 / 10:45 น. ใน index.html, js/wbs.js, js/materials.js, js/data_history.js และ Cache Buster ?v=20261222_1105',
+      sourceFile: '04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx (22 ธ.ค. 2569 10:45 น.)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
     {
       id: 'log_000_line_view_default_all_region',
       timestamp: '2026-12-22 10:45:00',
