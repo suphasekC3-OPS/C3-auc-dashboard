@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_fix_line_view_syntax_dec23',
+      timestamp: '2026-12-23 11:16:00',
+      timestampTh: '23 ธ.ค. 2569, 11:16 น.',
+      type: 'EDIT',
+      typeBadge: 'แก้ไขอาการค้างหน้ากำลังโหลดใน line_view.html',
+      badgeClass: 'badge-type-edit',
+      title: 'กู้คืน line_view.html จากเวอร์ชัน a284f1f แก้ SyntaxError (LV_BUILD_VERSION & textCo ntent) ให้โหลดข้อมูล GAS ได้ทันที',
+      targetSubject: 'หน้า LINE View (line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'แก้ไขอาการ line_view.html ค้างที่หน้าจอ "กำลังดึงข้อมูลล่าสุดจาก Google Apps Script..." โดยพบว่าในรอบ commit c9b2be6 ไฟล์ถูกจัดรูปแบบใหม่จนเกิด SyntaxError ที่บรรทัด 879 (LV_BUILD_VERSION = 1055\';) และ textCo ntent จึงกู้คืนจาก commit a284f1f ที่สมบูรณ์พร้อมตั้ง LV_BUILD_VERSION = \'20261223_1116\'',
+      details: '• line_view.html: คืนโค้ดจาก a284f1f และอัปเดต LV_BUILD_VERSION = \'20261223_1116\' พร้อมทดสอบเปิดกับ Google Apps Script URL จริงจนแสดงข้อมูล SAP ครบ 100%\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261223_1116',
+      sourceFile: 'ภาพอาการค้างหน้ากำลังดึงข้อมูลล่าสุดจาก Google Apps Script (เกิดอะไร)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'วิกฤต'
+    },
+    {
       id: 'log_000_line_save_btn_auto_revert_dec23',
       timestamp: '2026-12-23 11:12:00',
       timestampTh: '23 ธ.ค. 2569, 11:12 น.',
