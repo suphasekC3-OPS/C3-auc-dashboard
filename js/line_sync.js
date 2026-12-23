@@ -585,41 +585,8 @@ function handleLineEvent_(ev, aucData) {
     if (ev.type === 'leave') { removeJoinedGroup_(targetId); return; }
     saveJoinedGroup_(targetId);
   }
-  if (!ev.replyToken) return;
-  if (!aucData || !aucData.provinces || !aucData.offices) {
-    if (ev.type === 'message' || ev.type === 'postback' || ev.type === 'follow') {
-      replyLine_(ev.replyToken, [{ type: 'text', text: 'ยังไม่มีข้อมูลในระบบบอทครับ กรุณากดปุ่ม "LINE Bot" -> "ส่งข้อมูลล่าสุดเข้า LINE Bot" บนหน้า Dashboard ก่อนนะครับ' }]);
-    }
-    return;
-  }
-  if (ev.type === 'follow' || ev.type === 'join') { replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, '', '', false)]); return; }
-  if (ev.type === 'postback' && ev.postback && ev.postback.data) {
-    var params = parseQueryString_(ev.postback.data);
-    replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, params.prov || '', params.office || '', false)]);
-    return;
-  }
-  if (ev.type === 'message' && ev.message && ev.message.type === 'text') {
-    var txt = String(ev.message.text || '').trim();
-    var lower = txt.toLowerCase();
-    if (aucData.offices[txt]) { replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, aucData.offices[txt].prov, txt, false)]); return; }
-    var officeNames = Object.keys(aucData.offices), matched = [];
-    for (var i = 0; i < officeNames.length; i++) {
-      var oName = officeNames[i], shortO = oName.replace(/^กฟ[จส]\\./, '');
-      if (txt === shortO || (txt.length >= 3 && oName.indexOf(txt) !== -1)) matched.push(oName);
-    }
-    if (matched.length === 1) { replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, aucData.offices[matched[0]].prov, matched[0], false)]); return; }
-    var provNames = Object.keys(aucData.provinces);
-    for (var p = 0; p < provNames.length; p++) {
-      if (txt === provNames[p] || (txt.length >= 3 && provNames[p].indexOf(txt) !== -1)) {
-        replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, provNames[p], '', false)]); return;
-      }
-    }
-    var triggers = ['รายงาน', 'กฟฟ', 'auc', 'สรุป', 'เมนู', 'menu', 'จังหวัด', 'เช็คยอด', 'เป้า', 'หน้าเดียว'];
-    var isTrigger = triggers.some(function (t) { return lower.indexOf(t) !== -1; });
-    if (isTrigger || (ev.source && ev.source.type === 'user')) {
-      replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, '', '', false)]);
-    }
-  }
+  // ปิดการตอบกลับคำสั่งพิมพ์ในแชททั้งหมด (แสดงผลเฉพาะการกดส่งจากหน้า Dashboard เท่านั้น)
+  return;
 }
 
 function buildSinglePageLauncherFlex_(aucData, optProv, optOffice, isPushUpdate) {

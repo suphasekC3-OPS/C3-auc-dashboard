@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_disable_line_text_commands_dec23',
+      timestamp: '2026-12-23 10:42:00',
+      timestampTh: '23 ธ.ค. 2569, 10:42 น.',
+      type: 'EDIT',
+      typeBadge: 'ปิดการพิมพ์คำสั่งใน LINE (ส่งจาก Dashboard เท่านั้น)',
+      badgeClass: 'badge-type-edit',
+      title: 'ยกเลิกการตอบกลับคำสั่งพิมพ์ในแชท LINE (handleLineEvent_) ให้เหลือเฉพาะการกดส่งจากหน้า Dashboard เท่านั้น',
+      targetSubject: 'เทมเพลต Code.gs ของบอท LINE (js/line_sync.js)',
+      storageFile: 'js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'ปรับฟังก์ชัน handleLineEvent_() ในเทมเพลต Code.gs ของ js/line_sync.js ให้ยังคงบันทึก Group/Room ID เงียบๆ เมื่ออยู่/เข้ากลุ่ม (เพื่อให้กดส่งจาก Dashboard เข้ากลุ่มได้ครบ) แต่ยกเลิกการตอบกลับคำสั่งพิมพ์ข้อความ, follow, join และ postback ทั้งหมด เพื่อไม่ให้บอทแสดงการ์ดจากการพิมพ์ในแชท เหลือเพียงการกด "ส่งข้อมูลล่าสุดเข้า LINE Bot" จากหน้า Dashboard เท่านั้น',
+      details: '• js/line_sync.js (handleLineEvent_): คง saveJoinedGroup_/removeJoinedGroup_ และตัด logic ตอบกลับด้วย replyLine_ ออกทั้งหมด\n• index.html: อัปเดต Cache Buster js/line_sync.js และ js/data_history.js เป็น ?v=20261223_1042',
+      sourceFile: 'คำสั่งผู้ใช้งาน (ให้ยกเลิกการพิมพ์คำสั่งใน LINE ให้คงเหลือ กดส่งจากผมอย่างเดียว ถึงจะแสดงขึ้นมา)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_add_kpi5_label_line_view_dec23',
       timestamp: '2026-12-23 10:25:00',
       timestampTh: '23 ธ.ค. 2569, 10:25 น.',
