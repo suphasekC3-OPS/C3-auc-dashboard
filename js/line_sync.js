@@ -324,7 +324,7 @@
   }
 
   function getNotifyLineMode() {
-    try { return localStorage.getItem(STORAGE_LINE_NOTIFY_MODE_KEY) || 'all'; } catch (_) { return 'all'; }
+    try { return localStorage.getItem(STORAGE_LINE_NOTIFY_MODE_KEY) || 'broadcast'; } catch (_) { return 'broadcast'; }
   }
 
   function isGitHubPagesReadonlyHost() {
@@ -538,7 +538,7 @@ function doPost(e) {
     var notifyResult = { sent: false, broadcastOk: false, groupsSent: 0, errors: [] };
     if (body.notifyLine && isTokenConfigured_()) {
       var cardMsg = buildSinglePageLauncherFlex_(body.data, '', '', true);
-      var mode = String(body.notifyMode || 'all');
+      var mode = String(body.notifyMode || 'broadcast');
       if (mode === 'all' || mode === 'broadcast') {
         var bRes = broadcastLine_([cardMsg]);
         notifyResult.broadcastOk = bRes.ok;
@@ -922,9 +922,9 @@ function jsonOut_(obj) {
                   <span>📢 ส่งการ์ดเข้า LINE ทันทีเมื่อกดปุ่มส่งข้อมูล</span>
                 </label>
                 <select id="lineBotNotifyModeSelect" style="padding:4px 8px; border-radius:6px; border:1px solid rgba(6,199,85,0.35); background:#0B1020; color:#E2E8F0; font-size:0.75rem;">
-                  <option value="all">เพื่อนบอท + กลุ่มที่เชิญ</option>
+                  <option value="broadcast" selected>เฉพาะเพื่อนบอท</option>
                   <option value="groups">เฉพาะกลุ่มที่เชิญ</option>
-                  <option value="broadcast">เฉพาะเพื่อนบอท</option>
+                  <option value="all">เพื่อนบอท + กลุ่มที่เชิญ</option>
                 </select>
               </div>
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">

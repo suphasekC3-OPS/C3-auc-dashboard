@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_default_line_broadcast_dec23',
+      timestamp: '2026-12-23 11:00:00',
+      timestampTh: '23 ธ.ค. 2569, 11:00 น.',
+      type: 'CONFIG',
+      typeBadge: 'ตั้งค่าเริ่มต้น LINE Bot เป็น เฉพาะเพื่อนบอท',
+      badgeClass: 'badge-type-config',
+      title: 'กำหนดค่าเริ่มต้น (Default) การส่งการ์ด LINE Bot เป็น "เฉพาะเพื่อนบอท" (broadcast)',
+      targetSubject: 'หน้าต่างตั้งค่า & ซิงก์ LINE Bot (js/line_sync.js)',
+      storageFile: 'js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'เปลี่ยนค่าเริ่มต้นของ getNotifyLineMode(), เทมเพลต Code.gs และตัวเลือก #lineBotNotifyModeSelect จาก "เพื่อนบอท + กลุ่มที่เชิญ" (all) เป็น "เฉพาะเพื่อนบอท" (broadcast) พร้อมอัปเดต Cache Buster ?v=20261223_1100',
+      details: '• js/line_sync.js: getNotifyLineMode() fallback = "broadcast", Code.gs default mode = "broadcast", ย้าย <option value="broadcast" selected>เฉพาะเพื่อนบอท</option> ขึ้นตัวแรก\n• index.html: อัปเดต Cache Buster js/line_sync.js และ js/data_history.js เป็น ?v=20261223_1100',
+      sourceFile: 'คำสั่งผู้ใช้งาน (ให้ default เฉพาะเพื่อนบอท)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_rename_line_header_title_dec23',
       timestamp: '2026-12-23 10:55:00',
       timestampTh: '23 ธ.ค. 2569, 10:55 น.',
