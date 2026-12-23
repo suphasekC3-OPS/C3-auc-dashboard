@@ -59,6 +59,7 @@
 
   // TARGET BUFFER CONFIGURATION (+5% คงเหลือ เกณฑ์ 1.1 - 5)
   const STORAGE_FIVE_PCT_KEY = 'PEA_AUC_TARGET_FIVE_PERCENT_CONFIG_V1';
+  const STORAGE_FIVE_PCT_VERSION_KEY = 'PEA_AUC_TARGET_FIVE_PERCENT_VERSION_V1';
 
   const TARGET_FIVE_PCT_ITEMS = [
     { key: '1.1', code: 'ข้อ 1.1', name: 'ข้อ 1.1 งบ C.1 ก่อน 69', shortName: 'ข้อ 1.1 งบ C.1 ก่อน 69', type: 'val', chip: 'gold', unitLabel: '💰 มูลค่า' },
@@ -85,14 +86,51 @@
 
   function getDefaultTargetFivePctConfig() {
     const cfg = {};
-    TARGET_FIVE_PCT_ITEMS.forEach(it => { cfg[it.key] = true; });
-    [1, 2, 3, 4, 5].forEach(c => { cfg[c] = true; });
+    const shared = (typeof window.DEFAULT_TARGET_FIVE_PCT_CONFIG === 'object' && window.DEFAULT_TARGET_FIVE_PCT_CONFIG && window.DEFAULT_TARGET_FIVE_PCT_CONFIG.config)
+      ? window.DEFAULT_TARGET_FIVE_PCT_CONFIG.config
+      : null;
+    TARGET_FIVE_PCT_ITEMS.forEach(it => {
+      if (shared && shared[it.key] !== undefined) {
+        cfg[it.key] = Boolean(shared[it.key]);
+      } else if (shared && shared[it.key.split('.')[0]] !== undefined) {
+        cfg[it.key] = Boolean(shared[it.key.split('.')[0]]);
+      } else {
+        cfg[it.key] = true;
+      }
+    });
+    [1, 2, 3, 4, 5].forEach(c => {
+      const cs = String(c);
+      if (shared && shared[cs] !== undefined) {
+        cfg[c] = Boolean(shared[cs]);
+      } else if (shared && shared[c] !== undefined) {
+        cfg[c] = Boolean(shared[c]);
+      } else {
+        cfg[c] = true;
+      }
+    });
     return cfg;
   }
 
   function loadTargetFivePctConfig() {
     const defaults = getDefaultTargetFivePctConfig();
     try {
+      const sharedObj = (typeof window.DEFAULT_TARGET_FIVE_PCT_CONFIG === 'object' && window.DEFAULT_TARGET_FIVE_PCT_CONFIG)
+        ? window.DEFAULT_TARGET_FIVE_PCT_CONFIG
+        : null;
+      const remoteEpoch = Number((sharedObj && sharedObj.versionEpoch) || 0);
+      const localEpoch = Number(localStorage.getItem(STORAGE_FIVE_PCT_VERSION_KEY) || 0);
+
+      if (remoteEpoch > localEpoch) {
+        try {
+          localStorage.setItem(STORAGE_FIVE_PCT_KEY, JSON.stringify(defaults));
+          localStorage.setItem(STORAGE_FIVE_PCT_VERSION_KEY, String(remoteEpoch));
+          if (sharedObj && sharedObj.savedAtTh) {
+            localStorage.setItem(STORAGE_FIVE_PCT_SAVED_AT_KEY, String(sharedObj.savedAtTh));
+          }
+        } catch (_) {}
+        return defaults;
+      }
+
       const raw = localStorage.getItem(STORAGE_FIVE_PCT_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
@@ -136,8 +174,17 @@
 
   function getTargetFivePctSavedAt() {
     try {
+      const sharedObj = (typeof window.DEFAULT_TARGET_FIVE_PCT_CONFIG === 'object' && window.DEFAULT_TARGET_FIVE_PCT_CONFIG)
+        ? window.DEFAULT_TARGET_FIVE_PCT_CONFIG
+        : null;
+      const remoteEpoch = Number((sharedObj && sharedObj.versionEpoch) || 0);
+      const localEpoch = Number(localStorage.getItem(STORAGE_FIVE_PCT_VERSION_KEY) || 0);
+      if (remoteEpoch > localEpoch && sharedObj && sharedObj.savedAtTh) {
+        return String(sharedObj.savedAtTh);
+      }
       const saved = localStorage.getItem(STORAGE_FIVE_PCT_SAVED_AT_KEY);
       if (saved && saved.trim()) return saved.trim();
+      if (sharedObj && sharedObj.savedAtTh) return String(sharedObj.savedAtTh);
     } catch (e) {
       console.warn('getTargetFivePctSavedAt error:', e);
     }
@@ -395,9 +442,12 @@
     if (icon) icon.textContent = window.isKpiBadgeCfgUnlocked() ? '🔓' : '🔒';
   });
 
-  function saveTargetFivePctConfig(cfg) {
+  function saveTargetFivePctConfig(cfg, versionEpoch) {
     try {
       localStorage.setItem(STORAGE_FIVE_PCT_KEY, JSON.stringify(cfg));
+      if (versionEpoch) {
+        localStorage.setItem(STORAGE_FIVE_PCT_VERSION_KEY, String(versionEpoch));
+      }
     } catch (e) {
       console.warn('saveTargetFivePctConfig error:', e);
     }
@@ -3572,9 +3622,10 @@
     }
   };
 
-  window.saveTargetFivePctConfigFromUI = function () {
+  window.saveTargetFivePctConfigFromUI = async function () {
     const cfg = getTargetFivePctConfig();
-    saveTargetFivePctConfig(cfg);
+    const versionEpoch = Date.now();
+    saveTargetFivePctConfig(cfg, versionEpoch);
     state.targetFivePctConfig = cfg;
 
     // Save and format latest save timestamp
@@ -3618,7 +3669,52 @@
       if (w) w.classList.remove('just-updated');
     }, 2200);
 
-    if (typeof window.showToast === 'function') {
+    if (!isGitHubPagesReadonlyHost()) {
+      const payload = {
+        versionEpoch,
+        savedAtTh: nowStr,
+        config: cfg
+      };
+      const saveTask = (async () => {
+        try {
+          const controller = new AbortController();
+          const tid = setTimeout(() => controller.abort(), 5000);
+          const resp = await fetch('http://localhost:8089/api/save-five-pct-config', {
+            method: 'POST',
+            mode: 'cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+          clearTimeout(tid);
+          const resJson = await resp.json().catch(() => null);
+          if (resp.ok && resJson && resJson.saved) {
+            window.DEFAULT_TARGET_FIVE_PCT_CONFIG = {
+              versionEpoch,
+              savedAtTh: nowStr,
+              config: { ...cfg }
+            };
+            return true;
+          }
+          return false;
+        } catch (err) {
+          console.warn('save-five-pct-config sync skipped:', err);
+          return false;
+        }
+      })();
+      window._pendingFivePctFileSavePromise = saveTask;
+      const syncedToFile = await saveTask;
+      if (window._pendingFivePctFileSavePromise === saveTask) {
+        window._pendingFivePctFileSavePromise = null;
+      }
+      if (typeof window.showToast === 'function') {
+        if (syncedToFile) {
+          window.showToast(`💾 บันทึกการตั้งค่า & อัปเดตไฟล์ระบบแล้ว (${nowStr}) — กด "Update to Github" เพื่อเผยแพร่ให้ทุกคนได้เลย`, 'success');
+        } else {
+          window.showToast(`💾 บันทึกเฉพาะในเบราว์เซอร์นี้แล้ว (${nowStr}) — ⚠️ ยังไม่ได้เขียนลงไฟล์ (ไม่ได้เปิด Sync Server พอร์ต 8089)`, 'info');
+        }
+      }
+    } else if (typeof window.showToast === 'function') {
       window.showToast(`💾 บันทึกการตั้งค่า +5% คงเหลือเรียบร้อยแล้ว (${nowStr})`, 'success');
     }
   };
@@ -10777,6 +10873,9 @@
 
   window.triggerUpdateToGithubDesktop = async function () {
     if (isGitHubPagesReadonlyHost()) return;
+    if (window._pendingFivePctFileSavePromise) {
+      try { await window._pendingFivePctFileSavePromise; } catch (_) {}
+    }
     const btn = document.getElementById('btnUpdateGithubDesktop');
     const titleEl = document.getElementById('githubBtnTitle');
     const lastEl = document.getElementById('githubLastUpdateText');

@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_shared_five_pct_github_sync_dec23',
+      timestamp: '2026-12-23 11:36:00',
+      timestampTh: '23 ธ.ค. 2569, 11:36 น.',
+      type: 'EDIT',
+      typeBadge: 'เชื่อม Save การ์ด +5% เข้ากับการอัปเดต GitHub',
+      badgeClass: 'badge-type-edit',
+      title: 'เชื่อมปุ่มบันทึกตั้งค่า +5% คงเหลือเข้าไฟล์ js/data_five_pct_config.js เพื่อเผยแพร่ให้ทุกคนผ่าน Update to Github',
+      targetSubject: 'การ์ดตั้งค่า +5% คงเหลือ & ปุ่ม Update to Github',
+      storageFile: 'js/data_five_pct_config.js, js/app.js, scratch/serve.ps1, index.html, js/data_history.js',
+      changeSummary: 'เพิ่มระบบบันทึกค่าตั้งค่า +5% คงเหลือจากปุ่ม 💾 บันทึกการตั้งค่า (Save) บนหน้าหลักผ่าน Local Sync Server (localhost:8089/api/save-five-pct-config) ลงไฟล์ js/data_five_pct_config.js พร้อมอัปเดต ?v= Cache Buster ใน index.html อัตโนมัติ เพื่อให้เมื่อกดปุ่ม Update to Github ทุกคนที่เปิดลิงก์เว็บสาธารณะจะเห็นค่าตั้งค่าและเวลาบันทึกล่าสุดตรงกันทันที',
+      details: '• js/data_five_pct_config.js: สร้างไฟล์เก็บค่ามาตรฐาน window.DEFAULT_TARGET_FIVE_PCT_CONFIG (versionEpoch, savedAtTh, config)\n• scratch/serve.ps1: เพิ่ม endpoint POST /api/save-five-pct-config เขียนไฟล์ js/data_five_pct_config.js และอัปเดต ?v= ใน index.html\n• js/app.js: ปรับ getDefaultTargetFivePctConfig(), loadTargetFivePctConfig(), getTargetFivePctSavedAt() ให้ซิงก์ค่าที่เผยแพร่ใหม่กว่าด้วย versionEpoch และปรับ saveTargetFivePctConfigFromUI() / triggerUpdateToGithubDesktop() ให้ส่งค่าและรอคิวบันทึกก่อน Push\n• index.html: โหลด js/data_five_pct_config.js ก่อน js/app.js พร้อมอัปเดต Cache Buster ?v=20261223_1136',
+      sourceFile: 'คำสั่งผู้ใช้งาน: เชื่อม Save ตั้งค่า +5% คงเหลือกับปุ่ม Update to Github (แบบที่ 1)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
+    {
       id: 'log_000_fix_line_view_syntax_dec23',
       timestamp: '2026-12-23 11:16:00',
       timestampTh: '23 ธ.ค. 2569, 11:16 น.',
