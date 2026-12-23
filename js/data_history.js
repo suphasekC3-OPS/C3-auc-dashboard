@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_save_btn_feedback_dec23',
+      timestamp: '2026-12-23 11:08:00',
+      timestampTh: '23 ธ.ค. 2569, 11:08 น.',
+      type: 'EDIT',
+      typeBadge: 'เพิ่มสถานะปุ่ม Save & เวลา Save ล่าสุดใน LINE Bot',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับปุ่ม "💾 บันทึก URL" (#btnSaveLineUrlOnly) ให้เปลี่ยนสีเป็น "✓ Save แล้ว" และแสดงวันเวลาที่ Save ล่าสุด',
+      targetSubject: 'หน้าต่างตั้งค่า & ซิงก์ LINE Bot (js/line_sync.js)',
+      storageFile: 'js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'เพิ่มปุ่ม #btnSaveLineUrlOnly และป้าย #lineBotSaveTimeMeta ใน Modal LINE Bot: เมื่อกดปุ่ม "💾 บันทึก URL" ปุ่มจะเปลี่ยนสีเป็นฟ้าสว่างพร้อมข้อความ "✓ Save แล้ว" และบันทึก/แสดง "Save ล่าสุด: วัน เดือน ปี, เวลา น." เก็บถาวรใน localStorage (AUC_LINE_BOT_LAST_SAVE_V1) พร้อมอัปเดต Cache Buster ?v=20261223_1108',
+      details: '• js/line_sync.js: เพิ่ม STORAGE_LINE_LAST_SAVE_KEY, ฟังก์ชัน setSaveUrlBtnState(), updateSaveTimeMeta() และอัปเดต saveLineBotSettingsOnly()\n• index.html: อัปเดต Cache Buster js/line_sync.js และ js/data_history.js เป็น ?v=20261223_1108',
+      sourceFile: 'คำสั่งผู้ใช้งาน (แก้ไขวงแดง ให้กดปุ่มแล้วเปลี่ยนสีว่า save และแสดง วันที่/เวลาล่าสุดการ save)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_rename_line_push_card_header_dec23',
       timestamp: '2026-12-23 11:05:00',
       timestampTh: '23 ธ.ค. 2569, 11:05 น.',

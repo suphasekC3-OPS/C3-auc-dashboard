@@ -9,6 +9,7 @@
   const STORAGE_LINE_URL_KEY = 'AUC_LINE_BOT_GAS_URL_V1';
   const STORAGE_LINE_KEY_KEY = 'AUC_LINE_BOT_SYNC_KEY_V1';
   const STORAGE_LINE_LAST_SYNC_KEY = 'AUC_LINE_BOT_LAST_SYNC_V1';
+  const STORAGE_LINE_LAST_SAVE_KEY = 'AUC_LINE_BOT_LAST_SAVE_V1';
   const STORAGE_LINE_NOTIFY_KEY = 'AUC_LINE_BOT_NOTIFY_LINE_V1';
   const STORAGE_LINE_NOTIFY_MODE_KEY = 'AUC_LINE_BOT_NOTIFY_MODE_V1';
   const DEFAULT_SYNC_SECRET = 'PEA_C3_AUC_2569';
@@ -939,15 +940,18 @@ function jsonOut_(obj) {
               </div>
             </div>
 
-            <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:8px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.08);">
-              <button type="button" onclick="window.saveLineBotSettingsOnly()"
-                style="padding:8px 12px; border-radius:8px; border:1px solid rgba(148,163,184,0.35); background:rgba(255,255,255,0.06); color:#E2E8F0; font-weight:600; cursor:pointer; font-size:0.8rem;">
-                💾 บันทึก URL
-              </button>
-              <button type="button" id="btnDoLineBotSyncNow" onclick="window.saveAndSyncLineBotNow()"
-                style="padding:8px 16px; border-radius:8px; border:none; background:linear-gradient(135deg, #06C755 0%, #059669 100%); color:#FFFFFF; font-weight:800; cursor:pointer; font-size:0.82rem;">
-                🚀 ส่งข้อมูลล่าสุดเข้า LINE Bot
-              </button>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.08);">
+              <div id="lineBotSaveTimeMeta" style="font-size:0.74rem; color:#94A3B8; flex:1; min-width:160px;"></div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <button type="button" id="btnSaveLineUrlOnly" onclick="window.saveLineBotSettingsOnly()"
+                  style="padding:8px 12px; border-radius:8px; border:1px solid rgba(148,163,184,0.35); background:rgba(255,255,255,0.06); color:#E2E8F0; font-weight:600; cursor:pointer; font-size:0.8rem; transition:all 0.15s ease;">
+                  💾 บันทึก URL
+                </button>
+                <button type="button" id="btnDoLineBotSyncNow" onclick="window.saveAndSyncLineBotNow()"
+                  style="padding:8px 16px; border-radius:8px; border:none; background:linear-gradient(135deg, #06C755 0%, #059669 100%); color:#FFFFFF; font-weight:800; cursor:pointer; font-size:0.82rem;">
+                  🚀 ส่งข้อมูลล่าสุดเข้า LINE Bot
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -979,6 +983,8 @@ function jsonOut_(obj) {
         ? `ข้อมูลพร้อมส่ง: <strong>${offCnt}</strong> หน่วยงาน (SAP ${payload.sapDate}) • ซิงก์ล่าสุด: <strong style="color:#34D399;">${lastSync}</strong>`
         : `ข้อมูลพร้อมส่ง: <strong>${offCnt}</strong> หน่วยงาน (SAP ${payload.sapDate})`;
     }
+    setSaveUrlBtnState(false);
+    updateSaveTimeMeta();
 
     modal.style.display = 'flex';
   };
@@ -1045,10 +1051,44 @@ function jsonOut_(obj) {
     updateHeaderLineButtonStatus();
   }
 
+  function setSaveUrlBtnState(isSaved) {
+    const btn = document.getElementById('btnSaveLineUrlOnly');
+    if (!btn) return;
+    if (isSaved) {
+      btn.textContent = '✓ Save แล้ว';
+      btn.style.background = 'linear-gradient(135deg, #0284C7 0%, #0369A1 100%)';
+      btn.style.borderColor = '#38BDF8';
+      btn.style.color = '#FFFFFF';
+      btn.style.fontWeight = '700';
+      btn.style.boxShadow = '0 0 12px rgba(56,189,248,0.35)';
+    } else {
+      btn.textContent = '💾 บันทึก URL';
+      btn.style.background = 'rgba(255,255,255,0.06)';
+      btn.style.borderColor = 'rgba(148,163,184,0.35)';
+      btn.style.color = '#E2E8F0';
+      btn.style.fontWeight = '600';
+      btn.style.boxShadow = 'none';
+    }
+  }
+
+  function updateSaveTimeMeta() {
+    const el = document.getElementById('lineBotSaveTimeMeta');
+    if (!el) return;
+    let lastSave = '';
+    try { lastSave = localStorage.getItem(STORAGE_LINE_LAST_SAVE_KEY) || ''; } catch (_) { }
+    el.innerHTML = lastSave
+      ? `Save ล่าสุด: <strong style="color:#38BDF8;">${lastSave}</strong>`
+      : '';
+  }
+
   window.saveLineBotSettingsOnly = function () {
     if (isGitHubPagesReadonlyHost()) return;
     persistLineModalInputs();
-    if (window.showToast) window.showToast('💾 บันทึกการตั้งค่า LINE Bot เรียบร้อยแล้ว', 'success');
+    const savedAt = formatThaiDateTimeShort(new Date());
+    try { localStorage.setItem(STORAGE_LINE_LAST_SAVE_KEY, savedAt); } catch (_) { }
+    setSaveUrlBtnState(true);
+    updateSaveTimeMeta();
+    if (window.showToast) window.showToast('💾 บันทึกการตั้งค่า LINE Bot เรียบร้อยแล้ว (' + savedAt + ')', 'success');
   };
 
   window.saveAndSyncLineBotNow = function () {
