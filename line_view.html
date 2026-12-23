@@ -506,6 +506,17 @@
     .txt-muted { color: #94A3B8; font-weight: 600; }
     .txt-ok { color: #059669; }
     .bg-ok { background: rgba(16, 185, 129, 0.08); color: #059669; font-weight: 800; font-size: 11px; }
+    .gap-kpi-badge {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: #D1FAE5;
+      color: #047857;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
     .bg-gap { background: rgba(239, 68, 68, 0.07); color: #DC2626; font-weight: 800; font-size: 11px; }
     .bg-nowork { background: #F8FAFC; color: #94A3B8; font-weight: 600; font-size: 10.5px; }
     @media (max-width: 480px) {
@@ -614,7 +625,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261223_1010';
+      const LV_BUILD_VERSION = '20261223_1025';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -968,7 +979,11 @@
             : (hasAPct
                 ? `<span class="pct-pill ${(!isNaN(tgtPctNum) && aPctNum >= tgtPctNum) ? 'ok' : 'warn'}">${fmt(aPctNum)}%</span>`
                 : '');
-          const gapText = noWork ? 'ไม่มีงาน' : (hit ? '✓ บรรลุ' : (r.ju ? `${gapJ} งาน` : `${fmt(gapV)} ลบ.`));
+          const gapHtml = noWork
+            ? 'ไม่มีงาน'
+            : (hit
+                ? '<div class="stack-cell"><span>✓ บรรลุ</span><span class="gap-kpi-badge">KPI = 5</span></div>'
+                : (r.ju ? `${gapJ} งาน` : `${fmt(gapV)} ลบ.`));
           const gapCls = noWork ? 'bg-nowork' : (hit ? 'bg-ok' : 'bg-gap');
           const remWbsJobs = (r.wJ !== undefined && r.wJ !== null && !isNaN(Number(r.wJ))) ? Number(r.wJ) : null;
           const remCntHtml = (remWbsJobs !== null) ? `<span class="btn-wbs-cnt">${remWbsJobs.toLocaleString('th-TH')} งาน</span>` : '';
@@ -996,7 +1011,7 @@
                   <div class="cell-main ${noWork ? 'txt-muted' : 'txt-ok'}">${clsText}</div>
                 </div>
               </td>
-              <td class="num ${gapCls}">${gapText}</td>
+              <td class="num ${gapCls}">${gapHtml}</td>
               <td class="action-cell">${actionCell}</td>
             </tr>
           `;

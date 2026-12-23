@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_add_kpi5_label_line_view_dec23',
+      timestamp: '2026-12-23 10:25:00',
+      timestampTh: '23 ธ.ค. 2569, 10:25 น.',
+      type: 'EDIT',
+      typeBadge: 'เพิ่มข้อความ KPI = 5 ในช่องบรรลุเป้า LINE View',
+      badgeClass: 'badge-type-edit',
+      title: 'เพิ่มป้ายข้อความ "KPI = 5" ใต้คำว่า "✓ บรรลุ" ในคอลัมน์คงเหลือของ line_view.html และ Flex Message ใน js/line_sync.js',
+      targetSubject: 'คอลัมน์คงเหลือจากเป้า (line_view.html, js/line_sync.js)',
+      storageFile: 'line_view.html, js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'ปรับการแสดงผลในคอลัมน์ "คงเหลือ จากเป้า" เมื่อเกณฑ์วัดบรรลุเป้าหมาย (hit = true): แสดง "✓ บรรลุ" พร้อมป้าย "KPI = 5" (.gap-kpi-badge) ทั้งในหน้าเว็บ line_view.html และในเทมเพลต Flex Message (Code.gs) ของ js/line_sync.js พร้อมอัปเดต LV_BUILD_VERSION = 20261223_1025 และ Cache Buster',
+      details: '• line_view.html: เพิ่ม .gap-kpi-badge แสดงป้าย "KPI = 5" ใต้ "✓ บรรลุ" และอัปเดต LV_BUILD_VERSION เป็น 20261223_1025\n• js/line_sync.js: ปรับ gapText ในเทมเพลต Flex Message เป็น "✓ บรรลุ\\nKPI = 5" พร้อม wrap: true\n• index.html: อัปเดต Cache Buster js/line_sync.js และ js/data_history.js เป็น ?v=20261223_1025',
+      sourceFile: 'คำสั่งผู้ใช้งาน (ในไลน์ ในคอลัมคงเหลือ หากบรรลุเป้า ให้เพิ่มข้อความ KPI = 5)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_auto_refresh_line_view_dec23',
       timestamp: '2026-12-23 10:10:00',
       timestampTh: '23 ธ.ค. 2569, 10:10 น.',
