@@ -625,7 +625,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261223_1116';
+      const LV_BUILD_VERSION = '20261223_1150';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -633,6 +633,7 @@
       let selectedOffice = '';
       let wbsLoaderPromise = null;
       let wbsBustTs = Date.now();
+      let wbsDataSourceLabel = '';
       let lastSyncStamp = '';
       let lastDataFetchAt = 0;
       let isCheckingAppUpdate = false;
@@ -651,7 +652,28 @@
           .replace(/'/g, '&#39;');
       }
 
+      function getSyncedWbsList() {
+        const pack = aucData && aucData.wbsPack;
+        if (!pack || !Array.isArray(pack.rows)) return null;
+        const offs = Array.isArray(pack.offs) ? pack.offs : [];
+        const crits = Array.isArray(pack.crits) ? pack.crits : [];
+        return pack.rows.map(r => ({
+          wbs: r[0] || '',
+          office: offs[r[1]] || '',
+          criteria: crits[r[2]] || '',
+          description: r[3] || '',
+          statusSap: r[4] || '',
+          cn41ActualCost: Number(r[5]) || 0
+        }));
+      }
+
       function ensureWbsDataLoaded() {
+        const syncedList = getSyncedWbsList();
+        if (syncedList) {
+          wbsDataSourceLabel = 'จาก Index ที่ซิงก์ล่าสุด';
+          return Promise.resolve(syncedList);
+        }
+        wbsDataSourceLabel = 'จากไฟล์ GitHub (สำรอง)';
         if (Array.isArray(window.AUC_WBS_REMAINING_DATA) && window.AUC_WBS_REMAINING_DATA.length > 0) {
           return Promise.resolve(window.AUC_WBS_REMAINING_DATA);
         }
@@ -1103,10 +1125,12 @@
           filtered.sort((a, b) => (Number(b.cn41ActualCost) || 0) - (Number(a.cn41ActualCost) || 0));
 
           const totalAuc = filtered.reduce((acc, w) => acc + (Number(w.cn41ActualCost) || 0), 0);
+          const sumElTag = wbsDataSourceLabel ? `<span>แหล่งข้อมูล: <b>${escapeHtml(wbsDataSourceLabel)}</b></span>` : '';
           sumEl.innerHTML = `
             <span>พบทั้งหมด <b>${filtered.length.toLocaleString('th-TH')}</b> งาน</span>
             <span>มูลค่า AUC รวม <b>${fmt(totalAuc)}</b> บ. (${fmt(totalAuc / 1e6)} ลบ.)</span>
             <span>เรียงมูลค่ามากสุดอยู่บนสุด</span>
+            ${sumElTag}
           `;
 
           if (filtered.length === 0) {

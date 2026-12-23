@@ -295,13 +295,54 @@
       items: allRegionItems
     };
 
+    const wbsOffs = [];
+    const wbsOffIdxMap = {};
+    const wbsCrits = [];
+    const wbsCritIdxMap = {};
+    const wbsPackRows = [];
+    wbsRows.forEach(w => {
+      const critRaw = String(w.criteria || '').trim();
+      const critUp = critRaw.toUpperCase();
+      const isC4 = critRaw.includes('ข้อ 4') || critRaw.includes('ข้อ4') || critUp.includes('C02');
+      const sapRaw = String(w.statusSap || '').trim();
+      const sapUp = sapRaw.toUpperCase();
+      const isClosedSap = isC4
+        ? (sapUp === 'CLSD F2' || sapUp.includes('F2') || sapUp.includes('CLSD 2'))
+        : (sapUp === 'CLSD F4' || sapUp.includes('F4') || sapUp.includes('CLSD 4'));
+      if (isClosedSap) return;
+
+      const offStr = String(w.office || '').trim();
+      if (wbsOffIdxMap[offStr] === undefined) {
+        wbsOffIdxMap[offStr] = wbsOffs.length;
+        wbsOffs.push(offStr);
+      }
+      if (wbsCritIdxMap[critRaw] === undefined) {
+        wbsCritIdxMap[critRaw] = wbsCrits.length;
+        wbsCrits.push(critRaw);
+      }
+      const aucNum = Math.round((Number(w.cn41ActualCost) || 0) * 100) / 100;
+      wbsPackRows.push([
+        String(w.wbs || '').trim(),
+        wbsOffIdxMap[offStr],
+        wbsCritIdxMap[critRaw],
+        String(w.description || w.cn41ObjDesc || '').trim(),
+        sapRaw,
+        aucNum
+      ]);
+    });
+
     return {
       sapDate: getCurrentSapDateLabel(),
       baseMonth: latestInfo.name,
       targetMonth: nextMonthName,
       generatedAt: formatThaiDateTimeShort(new Date()),
       provinces: provinces,
-      offices: offices
+      offices: offices,
+      wbsPack: {
+        offs: wbsOffs,
+        crits: wbsCrits,
+        rows: wbsPackRows
+      }
     };
   };
 
@@ -509,7 +550,8 @@ function doGet(e) {
       sapDate: saved.sapDate || '-',
       syncedAt: saved.syncedAt || saved.generatedAt || '-',
       provinces: saved.provinces || {},
-      offices: saved.offices || {}
+      offices: saved.offices || {},
+      wbsPack: saved.wbsPack || null
     });
   }
   return jsonOut_({
@@ -836,7 +878,7 @@ function fmtNum_(n) {
 
 function saveAucData_(obj) {
   var props = PropertiesService.getScriptProperties(), str = JSON.stringify(obj);
-  var chunkSize = 7500, totalChunks = Math.ceil(str.length / chunkSize);
+  var chunkSize = 2500, totalChunks = Math.ceil(str.length / chunkSize);
   var oldCount = Number(props.getProperty(DATA_PROP_PREFIX + '_CHUNKS') || 0), map = {};
   map[DATA_PROP_PREFIX + '_CHUNKS'] = String(totalChunks);
   for (var i = 0; i < totalChunks; i++) map[DATA_PROP_PREFIX + '_' + i] = str.substr(i * chunkSize, chunkSize);

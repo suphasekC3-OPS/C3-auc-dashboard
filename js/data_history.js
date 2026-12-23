@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_wbs_from_index_sync_dec23',
+      timestamp: '2026-12-23 11:50:00',
+      timestampTh: '23 ธ.ค. 2569, 11:50 น.',
+      type: 'EDIT',
+      typeBadge: 'ให้ปุ่มดูงานคงเหลือใน LINE ดึงข้อมูลจากหน้า Index',
+      badgeClass: 'badge-type-edit',
+      title: 'ซิงก์รายชื่อ WBS คงเหลือจากหน้า Index เข้า Google Apps Script เพื่อใช้ใน line_view.html โดยตรง',
+      targetSubject: 'ปุ่มดูงานคงเหลือใน LINE View (line_view.html) และระบบซิงก์ (js/line_sync.js)',
+      storageFile: 'js/line_sync.js, line_view.html, index.html, js/data_history.js',
+      changeSummary: 'ปรับให้การกดส่งข้อมูลเข้า LINE Bot (buildLineBotSyncPayload) แนบข้อมูล WBS งานคงเหลือแบบบีบอัด (wbsPack: ตารางอ้างอิง offs/crits + เฉพาะงานที่ยังไม่ปิด CLSD) ส่งไปเก็บใน Google Apps Script พร้อมปรับ saveAucData_ ใน Code.gs เป็น chunkSize = 2500 เพื่อความปลอดภัยของ UTF-8 และให้ line_view.html อ่านรายการ WBS จาก Index ที่ซิงก์ก่อนเป็นอันดับแรก (ยังคงไฟล์ GitHub js/data_wbs.js เป็นตัวสำรอง)',
+      details: '• js/line_sync.js: เพิ่ม wbsPack (offs, crits, rows) ใน buildLineBotSyncPayload(), ส่ง wbsPack ผ่าน doGet?action=get_data ใน Code.gs template, และปรับ chunkSize เป็น 2500 ตัวอักษร\n• line_view.html: เพิ่ม getSyncedWbsList() ใน ensureWbsDataLoaded() อ่านจาก aucData.wbsPack ก่อนและแสดงแหล่งข้อมูลในสรุปหัวตาราง, อัปเดต LV_BUILD_VERSION = \'20261223_1150\'\n• index.html: อัปเดต Cache Buster line_sync.js และ data_history.js เป็น ?v=20261223_1150',
+      sourceFile: 'คำสั่งผู้ใช้งาน: รายการ WBS เมื่อกดปุ่ม "ดูงานคงเหลือ" ให้ดึงจาก index (ทำเลย)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
+    {
       id: 'log_000_shared_five_pct_github_sync_dec23',
       timestamp: '2026-12-23 11:36:00',
       timestampTh: '23 ธ.ค. 2569, 11:36 น.',
