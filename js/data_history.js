@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_revert_share_card_to_link_dec23',
+      timestamp: '2026-12-23 09:50:00',
+      timestampTh: '23 ธ.ค. 2569, 09:50 น.',
+      type: 'EDIT',
+      typeBadge: 'ยกเลิกปุ่มแชร์การ์ด กลับเป็นปุ่มแชร์ลิงก์',
+      badgeClass: 'badge-type-edit',
+      title: 'ยกเลิกคำสั่งล่าสุด: คืนค่าปุ่ม "🔗 แชร์ลิงก์" ใน line_view.html กลับสู่เวอร์ชันก่อนเพิ่มปุ่มแชร์การ์ดรูปภาพ (b09c5f0)',
+      targetSubject: 'ส่วนหัว LINE View (line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'ตามคำสั่งผู้ใช้งาน: "ยกเลิกคำสังล่าสุด" คืนค่า line_view.html กลับเป็นปุ่ม "🔗 แชร์ลิงก์" (shareLineViewLink) ร่วมกับ "↺ คืนค่าเดิม" และ "🔄 รีเฟรช" ตามเดิม นำฟังก์ชันสร้างการ์ดรูปภาพ PNG และหน้าต่าง #shareCardModal ออกทั้งหมด พร้อมอัปเดต Cache Buster ?v=20261223_0950',
+      details: '• line_view.html: คืนไฟล์ตรงตาม commit b09c5f0 (44,145 bytes, มีปุ่ม 🔗 แชร์ลิงก์ + ↺ คืนค่าเดิม + 🔄 รีเฟรช)\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261223_0950',
+      sourceFile: 'คำสั่งผู้ใช้งาน (ยกเลิกคำสังล่าสุด)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_share_card_image_line_view_dec23',
       timestamp: '2026-12-23 09:45:00',
       timestampTh: '23 ธ.ค. 2569, 09:45 น.',
