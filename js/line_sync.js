@@ -690,7 +690,7 @@ function buildOfficeSummaryFlex_(aucData, offName, offData) {
     var hit = !noWork && (r.ju ? (gapJ <= 0) : (gapV <= 0.005));
     var tgtText = r.ju ? (String(r.tJ) + ' งาน') : (fmtNum_(r.tV) + ' ลบ.');
     var clsText = r.ju ? (String(r.cJ) + ' งาน') : (fmtNum_(r.cV) + ' ลบ.');
-    var gapText = noWork ? 'ไม่มีงาน' : (hit ? '✓ บรรลุ\nKPI = 5' : (r.ju ? (String(gapJ) + ' งาน') : (fmtNum_(gapV) + ' ลบ.')));
+    var gapText = noWork ? 'ไม่มีงาน' : (hit ? '✓ บรรลุ\\nKPI = 5' : (r.ju ? (String(gapJ) + ' งาน') : (fmtNum_(gapV) + ' ลบ.')));
     var gapColor = noWork ? '#94A3B8' : (hit ? '#059669' : '#DC2626');
     tableContents.push({ type: 'separator', color: '#CBD5E1' });
     tableContents.push({

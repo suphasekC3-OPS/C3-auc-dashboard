@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_fix_code_gs_line206_newline_dec23',
+      timestamp: '2026-12-23 10:48:00',
+      timestampTh: '23 ธ.ค. 2569, 10:48 น.',
+      type: 'EDIT',
+      typeBadge: 'แก้บั๊ก SyntaxError บรรทัด 206 ใน Code.gs',
+      badgeClass: 'badge-type-edit',
+      title: 'แก้ไข SyntaxError บรรทัด 206 ในเทมเพลต Code.gs (js/line_sync.js) ให้ \\n ถูก escape ถูกต้อง',
+      targetSubject: 'เทมเพลต Code.gs (js/line_sync.js)',
+      storageFile: 'js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'แก้ไข SyntaxError: Invalid or unexpected token ที่บรรทัด 206 ของไฟล์ รหัส.gs ใน Google Apps Script เนื่องจากข้อความ "✓ บรรลุ\\nKPI = 5" อยู่ใน Template Literal จึงเปลี่ยน \\n เป็น \\\\n เพื่อให้คัดลอกเป็นสตริงบรรทัดเดียวที่ถูกต้อง 100% พร้อมทดสอบ Compile โค้ด Code.gs จริงทั้งไฟล์และอัปเดต Cache Buster ?v=20261223_1048',
+      details: '• js/line_sync.js: เปลี่ยน \'✓ บรรลุ\\nKPI = 5\' เป็น \'✓ บรรลุ\\\\nKPI = 5\' ใน getLineBotGasCodeTemplate()\n• ทดสอบ compileScript บนข้อความ Code.gs ที่สร้างจริงได้ COMPILE_GAS=True (0 errors)\n• index.html: อัปเดต Cache Buster js/line_sync.js และ js/data_history.js เป็น ?v=20261223_1048',
+      sourceFile: 'ภาพแจ้ง SyntaxError บรรทัด: 206 ไฟล์: รหัส.gs จากผู้ใช้งาน',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'วิกฤต'
+    },
+    {
       id: 'log_000_disable_line_text_commands_dec23',
       timestamp: '2026-12-23 10:42:00',
       timestampTh: '23 ธ.ค. 2569, 10:42 น.',
