@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_rename_line_push_card_header_dec23',
+      timestamp: '2026-12-23 11:05:00',
+      timestampTh: '23 ธ.ค. 2569, 11:05 น.',
+      type: 'EDIT',
+      typeBadge: 'เปลี่ยนหัวการ์ด LINE Push เป็น รายงานสถานะ AUC C3',
+      badgeClass: 'badge-type-edit',
+      title: 'แก้ไขหัวข้อการ์ดที่ส่งเข้า LINE (buildSinglePageLauncherFlex_) จาก "อัปเดตข้อมูลงาน AUC ล่าสุด" เป็น "รายงานสถานะ AUC C3"',
+      targetSubject: 'เทมเพลต Flex Message การ์ดแจ้งเตือนใน LINE (js/line_sync.js)',
+      storageFile: 'js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'เปลี่ยน headerTitle และ altText ของการ์ด Push ใน buildSinglePageLauncherFlex_() (js/line_sync.js) จาก "📢 อัปเดตข้อมูลงาน AUC ล่าสุด" เป็น "📢 รายงานสถานะ AUC C3" พร้อมอัปเดต Cache Buster ?v=20261223_1105',
+      details: '• js/line_sync.js: headerTitle = "📢 รายงานสถานะ AUC C3" และ altText = "📢 รายงานสถานะ AUC C3 | SAP ..." เมื่อ isPushUpdate = true\n• index.html: อัปเดต Cache Buster js/line_sync.js และ js/data_history.js เป็น ?v=20261223_1105',
+      sourceFile: 'คำสั่งผู้ใช้งาน (ในไลน์ แก้หัวเป็น รายงานสถานะ AUC C3)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_default_line_broadcast_dec23',
       timestamp: '2026-12-23 11:00:00',
       timestampTh: '23 ธ.ค. 2569, 11:00 น.',
