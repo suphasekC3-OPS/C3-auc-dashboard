@@ -95,10 +95,10 @@
       groupNo: '04',
       name: '04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx',
       category: 'SAP ZBUDR064 & Costs',
-      importDate: '2026-12-22 11:05:00',
-      importDateTh: '22 ธ.ค. 2569, 11:05 น.',
-      lastModifiedTh: '22 ธ.ค. 2569, 10:45 น. (ไฟล์ล่าสุด)',
-      sizeText: '202.4 KB',
+      importDate: '2026-12-23 09:55:00',
+      importDateTh: '23 ธ.ค. 2569, 09:55 น.',
+      lastModifiedTh: '23 ธ.ค. 2569, 09:47 น. (ไฟล์ล่าสุด)',
+      sizeText: '202.5 KB',
       recordCount: 1205,
       status: 'active',
       statusText: 'ผสานข้อมูลสำเร็จ',
@@ -527,7 +527,7 @@
       role: 'จัดเก็บข้อมูลหลักงาน WBS (ไฟล์ 03 ฐาน พ.ย. 69 + 04 + 05 + 06 + Google Sheet)',
       recordsCount: '1,205 รายการ (41 คอลัมน์)',
       fileSize: '1.41 MB',
-      updatedAt: '22 ธ.ค. 2569, 15:15 น.',
+      updatedAt: '23 ธ.ค. 2569, 09:55 น.',
       status: '100% ฐานข้อมูลอัปเดตล่าสุด',
       variable: 'window.AUC_WBS_REMAINING_DATA'
     },
@@ -577,7 +577,7 @@
       role: 'ฐานข้อมูลสรุปผลงานระดับผู้บริหารเดือน พ.ย. 2569 (8 เกณฑ์วัด, 3.3 TECO D2 = 100%, คงเหลือ 1,205 งาน)',
       recordsCount: '368 รายการ',
       fileSize: '193.1 KB',
-      updatedAt: '22 ธ.ค. 2569, 15:15 น.',
+      updatedAt: '22 ธ.ค. 2569, 10:30 น.',
       status: 'Active Month',
       variable: 'window.AUC_DATA_NOV'
     },
@@ -657,6 +657,22 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_update_f04_dec23',
+      timestamp: '2026-12-23 09:55:00',
+      timestampTh: '23 ธ.ค. 2569, 09:55 น.',
+      type: 'IMPORT',
+      typeBadge: 'อัปเดตไฟล์ 04 WBS (23 ธ.ค. 69)',
+      badgeClass: 'badge-type-import',
+      title: 'อัปเดตข้อมูลสถานะ SAP & % เบิกจ่ายจากไฟล์ 04 WBS ZBUDR064 ล่าสุด (23 ธ.ค. 69, 09:47 น.)',
+      targetSubject: 'ฐานข้อมูลงาน WBS คงเหลือ (js/data_wbs.js) และป้ายวันที่สถานะ SAP ครบทุกจุดในระบบ',
+      storageFile: 'js/data_wbs.js, js/wbs.js, js/materials.js, line_view.html, index.html, js/data_history.js',
+      changeSummary: 'ผสานข้อมูลไฟล์ 04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx (แก้ไข 23 ธ.ค. 2569 09:47 น., 202.5 KB, 1,206 แถว จับคู่ตรง 1,205/1,205 งาน) พบเปลี่ยนสถานะ SAP 10 งาน (สถานะเต็ม 12 งาน) | CLSD F4 เพิ่มจาก 43 -> 49 งาน (+6 งาน / +1.35 ลบ.) | CLSD F2 เปลี่ยนจาก 11 -> 10 งาน (-1 งาน ย้ายไป F4)',
+      details: '• สำรองข้อมูลเดิมที่ scratch/data_wbs.bak_before_f4_dec23.js\n• จับคู่ WBS 1,205/1,205 (Unmatched=0), สถานะย่อเปลี่ยน 10 งาน (สถานะเต็ม 12 งาน), %เบิกพัสดุเปลี่ยน 26 งาน, %เบิก คชจ. เปลี่ยน 12 งาน, คชจ.หน้างานอื่นๆ เปลี่ยน 12 งาน\n• การเปลี่ยนสถานะ: TECO D3->CLSD F4 (4), TECO D2->CLSD F4 (1), CLSD F2->CLSD F4 (1), REL C1->TECO D2 (1), REL C3->REL D1 (1), REL B1->TECO D2 (1), REL D1->TECO D2 (1)\n• รวม CLSD F4: 49 งาน (13,834,048.25 บ.) | CLSD F2: 10 งาน (1,584,858.61 บ.)\n• อัปเดตวันที่ไฟล์ 04 เป็น 23 ธ.ค. 69 / 09:47 น. ครบทุกจุด: #wbsHeaderDatesPlain, #wbsKpiSapDateText, .bar-sap-date-plain, .th-sub-date-text, .pill-file-04, js/materials.js (3 จุด), #dataHistoryBadge (23 ธ.ค.), Model View และ Cache Buster (?v=20261223_0955)',
+      sourceFile: '04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx (23 ธ.ค. 2569 09:47 น.)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
     {
       id: 'log_000_revert_share_card_to_link_dec23',
       timestamp: '2026-12-23 09:50:00',
@@ -1596,7 +1612,7 @@
           <div class="dh-stat-card">
             <div class="dh-stat-icon" style="background:rgba(139,92,246,0.15); color:#A78BFA;">📅</div>
             <div class="dh-stat-body">
-              <div class="dh-stat-val">22 ธ.ค. 2569</div>
+              <div class="dh-stat-val">23 ธ.ค. 2569</div>
               <div class="dh-stat-label">นำเข้าข้อมูล WBS &amp; พัสดุล่าสุด</div>
               <div class="dh-stat-sub">1,205 รายการ WBS (ผสานไฟล์ 03, 04, 05, 06, 07, 08)</div>
             </div>
@@ -1605,7 +1621,7 @@
           <div class="dh-stat-card">
             <div class="dh-stat-icon" style="background:rgba(245,158,11,0.15); color:#FBBF24;">🛠️</div>
             <div class="dh-stat-body">
-              <div class="dh-stat-val">22 ธ.ค. 2569</div>
+              <div class="dh-stat-val">23 ธ.ค. 2569</div>
               <div class="dh-stat-label">แก้ไขข้อมูล / ตัวกรองล่าสุด</div>
               <div class="dh-stat-sub">อัปเดตไฟล์ 01 เดือน พ.ย. และไฟล์ 03-08 (1,205 งาน / 33,212 รายการพัสดุ)</div>
             </div>
@@ -1684,7 +1700,7 @@
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_04', 'source')">
                     <div class="dh-node-badge" style="background:#8B5CF6;">ไฟล์ 04</div>
                     <div class="dh-node-title">ZBUDR064 (%พัสดุ/สถานะ SAP)</div>
-                    <div class="dh-node-meta">นำเข้า: 22 ธ.ค. 69 • 202.4 KB</div>
+                    <div class="dh-node-meta">นำเข้า: 23 ธ.ค. 69 • 202.5 KB</div>
                   </div>
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_06', 'source')">
                     <div class="dh-node-badge" style="background:#F59E0B;">ไฟล์ 06</div>
