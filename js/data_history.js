@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_add_share_link_btn_line_view_dec23',
+      timestamp: '2026-12-23 09:02:00',
+      timestampTh: '23 ธ.ค. 2569, 09:02 น.',
+      type: 'EDIT',
+      typeBadge: 'เพิ่มปุ่มแชร์ลิงก์ภายนอกใน LINE View',
+      badgeClass: 'badge-type-edit',
+      title: 'เพิ่มปุ่ม "🔗 แชร์ลิงก์" (.btn-share-link) ข้างปุ่ม "↺ คืนค่าเดิม" บนส่วนหัวของ line_view.html',
+      targetSubject: 'ส่วนหัว LINE View (line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'เพิ่มปุ่ม "🔗 แชร์ลิงก์" หน้าปุ่ม "↺ คืนค่าเดิม" บนแถบหัวสีม่วงของ line_view.html พร้อมฟังก์ชัน buildShareableLineViewUrl() และ shareLineViewLink() สำหรับคัดลอกลิงก์พร้อมพารามิเตอร์ ?gas=...&office=... ลงคลิปบอร์ด (และเปิดเมนู Share บนมือถืออัตโนมัติ) เพื่อส่งต่อให้คนภายนอกเปิดดูได้ทันที',
+      details: '• line_view.html: เพิ่มปุ่ม #btnShareLineView (.btn-share-link) ใน .top-actions, ฟังก์ชัน buildShareableLineViewUrl() (แนบ gas และ office ที่เลือกอยู่), shareLineViewLink() (รองรับ Clipboard API + execCommand fallback + Web Share API บนมือถือ + เปลี่ยนสถานะเป็น ✓ คัดลอกแล้ว 2.2 วินาที)\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261223_0902',
+      sourceFile: 'คำสั่งผู้ใช้งาน (เพิ่มปุ่มแชร์ลิ้งค์ กรอบเหลืองได้ไหม)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_add_reset_btn_line_view_dec22',
       timestamp: '2026-12-22 16:30:00',
       timestampTh: '22 ธ.ค. 2569, 16:30 น.',

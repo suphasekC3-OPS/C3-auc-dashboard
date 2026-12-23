@@ -81,6 +81,16 @@
       border-color: rgba(253, 224, 71, 0.45);
       color: #FEF08A;
     }
+    .btn-share-link {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: rgba(110, 231, 183, 0.65);
+      color: #ECFDF5;
+    }
+    .btn-share-link.copied {
+      background: #10B981;
+      border-color: #6EE7B7;
+      color: #FFFFFF;
+    }
     .picker-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -555,6 +565,7 @@
           <div class="top-sub" id="topMetaText">กำลังโหลดข้อมูลล่าสุดจากระบบ...</div>
         </div>
         <div class="top-actions">
+          <button type="button" class="btn-refresh btn-share-link" id="btnShareLineView" onclick="shareLineViewLink()" title="คัดลอก / แชร์ลิงก์สำหรับเปิดดูภายนอก">🔗 แชร์ลิงก์</button>
           <button type="button" class="btn-refresh btn-reset-def" onclick="resetToDefaultSelection()" title="คืนค่าพื้นที่และ กฟฟ. เริ่มต้น">↺ คืนค่าเดิม</button>
           <button type="button" class="btn-refresh" onclick="loadLatestData()" title="ดึงข้อมูลล่าสุดจากระบบ">🔄 รีเฟรช</button>
         </div>
@@ -705,6 +716,73 @@
         applyDefaultSelection();
         if (typeof window.__closeWbsModal === 'function') window.__closeWbsModal();
         renderView();
+      };
+
+      function buildShareableLineViewUrl() {
+        const base = (window.location.origin && window.location.origin !== 'null' && window.location.protocol !== 'file:')
+          ? (window.location.origin + window.location.pathname)
+          : 'https://suphasekc3-ops.github.io/C3-auc-dashboard/line_view.html';
+        const gasUrl = resolveGasUrl();
+        const params = new URLSearchParams();
+        if (gasUrl) params.set('gas', gasUrl);
+        if (selectedOffice) params.set('office', selectedOffice);
+        const qStr = params.toString();
+        return base + (qStr ? ('?' + qStr) : '');
+      }
+
+      function copyFallbackText(txt) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed; left:-9999px; top:-9999px; opacity:0;';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, txt.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      window.shareLineViewLink = async function () {
+        const url = buildShareableLineViewUrl();
+        const btn = document.getElementById('btnShareLineView');
+        let copied = false;
+
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(url);
+            copied = true;
+          } catch (_) {}
+        }
+        if (!copied) {
+          copied = copyFallbackText(url);
+        }
+
+        const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+        if (isMobile && typeof navigator.share === 'function') {
+          try {
+            const label = selectedOffice ? ('PEA กฟก.3 • ติดตามงาน AUC (' + selectedOffice + ')') : 'PEA กฟก.3 • ติดตามงาน AUC';
+            await navigator.share({ title: label, text: label, url: url });
+          } catch (_) {}
+        }
+
+        if (btn) {
+          btn.classList.add('copied');
+          btn.textContent = copied ? '✓ คัดลอกแล้ว' : '🔗 พร้อมแชร์';
+          clearTimeout(btn._resetTimer);
+          btn._resetTimer = setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.textContent = '🔗 แชร์ลิงก์';
+          }, 2200);
+        }
+
+        if (!copied) {
+          try { window.prompt('คัดลอกลิงก์สำหรับแชร์ภายนอก:', url); } catch (_) {}
+        }
       };
 
       function resolveInitialSelection() {
