@@ -575,7 +575,7 @@
     <div class="top-banner">
       <div class="top-row">
         <div>
-          <div class="top-title">⚡ PEA กฟก.3 • ติดตามงาน AUC</div>
+          <div class="top-title">⚡ PEA กฟก.3 • รายงานสถานะ AUC C3</div>
           <div class="top-sub" id="topMetaText">กำลังโหลดข้อมูลล่าสุดจากระบบ...</div>
         </div>
         <div class="top-actions">
@@ -625,7 +625,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261223_1025';
+      const LV_BUILD_VERSION = '20261223_1055';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -784,7 +784,7 @@
         const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
         if (isMobile && typeof navigator.share === 'function') {
           try {
-            const label = selectedOffice ? ('PEA กฟก.3 • ติดตามงาน AUC (' + selectedOffice + ')') : 'PEA กฟก.3 • ติดตามงาน AUC';
+            const label = selectedOffice ? ('PEA กฟก.3 • รายงานสถานะ AUC C3 (' + selectedOffice + ')') : 'PEA กฟก.3 • รายงานสถานะ AUC C3';
             await navigator.share({ title: label, text: label, url: url });
           } catch (_) {}
         }

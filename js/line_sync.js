@@ -601,7 +601,7 @@ function buildSinglePageLauncherFlex_(aucData, optProv, optOffice, isPushUpdate)
   if (optOffice) q.push('office=' + encodeURIComponent(optOffice));
   q.push('sv=' + encodeURIComponent(String(Date.now())));
   var targetUri = LINE_VIEW_URL + (q.length ? ('?' + q.join('&')) : '');
-  var headerTitle = isPushUpdate ? '📢 อัปเดตข้อมูลงาน AUC ล่าสุด' : '⚡ PEA กฟก.3 • ติดตามงาน AUC';
+  var headerTitle = isPushUpdate ? '📢 อัปเดตข้อมูลงาน AUC ล่าสุด' : '⚡ PEA กฟก.3 • รายงานสถานะ AUC C3';
   var headerSub = 'ข้อมูล SAP ' + sapDateText + (syncedAtText ? (' • ส่งเมื่อ ' + syncedAtText) : (' • ครบ ' + officeCount + ' หน่วยงาน'));
   var scopeDesc = optOffice
     ? ('พร้อมเปิดดูข้อมูล: ' + optOffice + ' (และสลับดูทุก กฟฟ. ได้ในหน้าเดียวกัน)')

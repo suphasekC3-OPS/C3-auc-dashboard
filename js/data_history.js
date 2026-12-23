@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_rename_line_header_title_dec23',
+      timestamp: '2026-12-23 10:55:00',
+      timestampTh: '23 ธ.ค. 2569, 10:55 น.',
+      type: 'EDIT',
+      typeBadge: 'เปลี่ยนชื่อหัวข้อ LINE View เป็น รายงานสถานะ AUC C3',
+      badgeClass: 'badge-type-edit',
+      title: 'แก้ไขหัวข้อส่วนหัว LINE View และ Flex Message จาก "ติดตามงาน AUC" เป็น "รายงานสถานะ AUC C3"',
+      targetSubject: 'ส่วนหัว LINE View (line_view.html) และเทมเพลตการ์ด (js/line_sync.js)',
+      storageFile: 'line_view.html, js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'เปลี่ยนข้อความหัวข้อบนแถบสีม่วงใน line_view.html (และชื่อการแชร์ + headerTitle ใน js/line_sync.js) จาก "⚡ PEA กฟก.3 • ติดตามงาน AUC" เป็น "⚡ PEA กฟก.3 • รายงานสถานะ AUC C3" พร้อมอัปเดต LV_BUILD_VERSION = 20261223_1055 และ Cache Buster',
+      details: '• line_view.html: อัปเดต .top-title, ข้อความ shareLineViewLink และ LV_BUILD_VERSION = 20261223_1055\n• js/line_sync.js: อัปเดต headerTitle ใน buildSinglePageLauncherFlex_\n• index.html: อัปเดต Cache Buster js/line_sync.js และ js/data_history.js เป็น ?v=20261223_1055',
+      sourceFile: 'คำสั่งผู้ใช้งาน (แก้ไขหัว จาก ติดตามงาน AUC เป็น รายงานสถานะ AUC C3)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_fix_code_gs_line206_newline_dec23',
       timestamp: '2026-12-23 10:48:00',
       timestampTh: '23 ธ.ค. 2569, 10:48 น.',
