@@ -632,6 +632,7 @@ function buildSinglePageLauncherFlex_(aucData, optProv, optOffice, isPushUpdate)
   if (gasUrl) q.push('gas=' + encodeURIComponent(gasUrl));
   if (optProv) q.push('prov=' + encodeURIComponent(optProv));
   if (optOffice) q.push('office=' + encodeURIComponent(optOffice));
+  q.push('sv=' + encodeURIComponent(String(Date.now())));
   var targetUri = LINE_VIEW_URL + (q.length ? ('?' + q.join('&')) : '');
   var headerTitle = isPushUpdate ? '📢 อัปเดตข้อมูลงาน AUC ล่าสุด' : '⚡ PEA กฟก.3 • ติดตามงาน AUC';
   var headerSub = 'ข้อมูล SAP ' + sapDateText + (syncedAtText ? (' • ส่งเมื่อ ' + syncedAtText) : (' • ครบ ' + officeCount + ' หน่วยงาน'));

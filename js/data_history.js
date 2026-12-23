@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_auto_refresh_line_view_dec23',
+      timestamp: '2026-12-23 10:10:00',
+      timestampTh: '23 ธ.ค. 2569, 10:10 น.',
+      type: 'EDIT',
+      typeBadge: 'อัปเดตและรีเฟรชอัตโนมัติใน LINE View',
+      badgeClass: 'badge-type-edit',
+      title: 'เพิ่มระบบตรวจสอบเวอร์ชันและรีเฟรชข้อมูลอัตโนมัติ (Auto-Update & Auto-Refresh) ใน line_view.html และ js/line_sync.js',
+      targetSubject: 'LINE View (line_view.html) และลิงก์การ์ด LINE Bot (js/line_sync.js)',
+      storageFile: 'line_view.html, js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'แก้ปัญหาต้องกดปุ่ม Refresh/Ctrl+F5 เองเมื่อมีการแก้ไขเว็บหรือซิงก์ข้อมูลใหม่: 1) เพิ่ม Cache-Control meta tags + ฟังก์ชัน checkLineViewAutoUpdate() ตรวจ LV_BUILD_VERSION เทียบกับเซิร์ฟเวอร์อัตโนมัติและรีโหลดเข้าเวอร์ชันล่าสุดทันที 2) เพิ่ม Auto-Refresh ดึงข้อมูล GAS ใหม่ทุก 60 วินาทีและทันทีที่สลับกลับมาดูแท็บ (พร้อมล้างแคช data_wbs.js เมื่อพบรอบซิงก์ใหม่) 3) แนบพารามิเตอร์ &sv=timestamp ในลิงก์การ์ด LINE Bot',
+      details: '• line_view.html: เพิ่ม <meta Cache-Control no-cache>, LV_BUILD_VERSION = 20261223_1010, checkLineViewAutoUpdate() (กันลูปด้วย sessionStorage), loadLatestData(true) ตรวจ lastSyncStamp อัปเดตตารางและรีเซ็ตแคช WBS อัตโนมัติ, ตรวจทุก 60s และเมื่อ visibilitychange/focus\n• js/line_sync.js: เพิ่ม &sv=timestamp ใน buildSinglePageLauncherFlex_ เพื่อเลี่ยงแคช LINE In-App Browser\n• index.html: อัปเดต Cache Buster js/line_sync.js และ js/data_history.js เป็น ?v=20261223_1010',
+      sourceFile: 'คำสั่งผู้ใช้งาน (ทำแบบ auto ได้ไหม)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
+    {
       id: 'log_000_update_f04_dec23',
       timestamp: '2026-12-23 09:55:00',
       timestampTh: '23 ธ.ค. 2569, 09:55 น.',
