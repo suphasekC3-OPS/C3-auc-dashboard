@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_save_btn_auto_revert_dec23',
+      timestamp: '2026-12-23 11:12:00',
+      timestampTh: '23 ธ.ค. 2569, 11:12 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับปุ่ม Save ให้คืนสีเดิมอัตโนมัติใน 2 วินาที',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับปุ่ม #btnSaveLineUrlOnly ใน js/line_sync.js ให้แสดงสีฟ้า "✓ Save แล้ว" เพียง 2 วินาทีแล้วคืนค่าเดิม',
+      targetSubject: 'ปุ่ม 💾 บันทึก URL ใน Modal LINE Bot (js/line_sync.js)',
+      storageFile: 'js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'เพิ่ม setTimeout(() => setSaveUrlBtnState(false), 2000) พร้อม clearTimeout ใน setSaveUrlBtnState() ของ js/line_sync.js ให้ปุ่มแสดงสีฟ้า "✓ Save แล้ว" เพียงชั่วครู่ (2 วินาที) แล้วกลับเป็นปุ่ม "💾 บันทึก URL" ปกติ ขณะที่ข้อความ "Save ล่าสุด: ..." ยังคงแสดงอยู่ พร้อมอัปเดต Cache Buster ?v=20261223_1112',
+      details: '• js/line_sync.js: เพิ่ม _saveResetTimer คืนสถานะปุ่ม #btnSaveLineUrlOnly หลัง 2,000 ms\n• index.html: อัปเดต Cache Buster js/line_sync.js และ js/data_history.js เป็น ?v=20261223_1112',
+      sourceFile: 'คำสั่งผู้ใช้งาน (ปุ่ม save ขึ้นค้างตลอด ใ้หขึ้นแปปเดียวพอ)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_line_save_btn_feedback_dec23',
       timestamp: '2026-12-23 11:08:00',
       timestampTh: '23 ธ.ค. 2569, 11:08 น.',

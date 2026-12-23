@@ -1054,6 +1054,10 @@ function jsonOut_(obj) {
   function setSaveUrlBtnState(isSaved) {
     const btn = document.getElementById('btnSaveLineUrlOnly');
     if (!btn) return;
+    if (btn._saveResetTimer) {
+      clearTimeout(btn._saveResetTimer);
+      btn._saveResetTimer = null;
+    }
     if (isSaved) {
       btn.textContent = '✓ Save แล้ว';
       btn.style.background = 'linear-gradient(135deg, #0284C7 0%, #0369A1 100%)';
@@ -1061,6 +1065,9 @@ function jsonOut_(obj) {
       btn.style.color = '#FFFFFF';
       btn.style.fontWeight = '700';
       btn.style.boxShadow = '0 0 12px rgba(56,189,248,0.35)';
+      btn._saveResetTimer = setTimeout(() => {
+        setSaveUrlBtnState(false);
+      }, 2000);
     } else {
       btn.textContent = '💾 บันทึก URL';
       btn.style.background = 'rgba(255,255,255,0.06)';
