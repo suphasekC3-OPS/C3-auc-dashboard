@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_share_card_image_line_view_dec23',
+      timestamp: '2026-12-23 09:45:00',
+      timestampTh: '23 ธ.ค. 2569, 09:45 น.',
+      type: 'EDIT',
+      typeBadge: 'อัปเกรดปุ่มแชร์เป็นการ์ดรูปภาพ',
+      badgeClass: 'badge-type-edit',
+      title: 'อัปเกรดปุ่มแชร์ใน line_view.html ให้สร้างรูปภาพการ์ดสรุป (PNG) และคัดลอก/แชร์เข้าแชทได้ทันทีโดยไม่ต้องส่งลิงก์',
+      targetSubject: 'ปุ่ม 🖼️ แชร์การ์ด และหน้าต่างแสดงตัวอย่างภาพ (line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'ปรับปุ่มแชร์บนหัวเว็บ line_view.html เป็น "🖼️ แชร์การ์ด" เมื่อกดแล้วจะสร้างรูปภาพการ์ดตารางสรุป 8 เกณฑ์วัดความละเอียดสูง (2x PNG) ให้อัตโนมัติ พร้อมคัดลอกภาพลงคลิปบอร์ด (กด Ctrl+V วางลงแชท LINE PC ได้ทันที) และบนมือถือเรียกเมนูแชร์ไฟล์รูปภาพเข้า LINE โดยตรง รวมถึงมีปุ่มดาวน์โหลด PNG และคัดลอกสรุปเป็นข้อความในหน้าต่างเดียวกัน',
+      details: '• line_view.html: เพิ่ม renderResultCardToPngBlob() วาดการ์ดสรุปหัวม่วง + ตาราง 5 คอลัมน์ด้วย Canvas 2x, ฟังก์ชัน shareLineViewCard(), หน้าต่าง #shareCardModal พร้อมปุ่ม แชร์รูปเข้า LINE, คัดลอกรูป (Ctrl+V), บันทึกรูป PNG, คัดลอกข้อความสรุป และ คัดลอกลิงก์\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261223_0945',
+      sourceFile: 'คำสั่งผู้ใช้งาน (กดแชรแล้วให้ขึ้นหน้านี้เลยได้ไหม ไม่เป็นต้องลิง แล้วกดถึงจะแสดง)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
+    {
       id: 'log_000_add_share_link_btn_line_view_dec23',
       timestamp: '2026-12-23 09:02:00',
       timestampTh: '23 ธ.ค. 2569, 09:02 น.',

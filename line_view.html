@@ -91,6 +91,63 @@
       border-color: #6EE7B7;
       color: #FFFFFF;
     }
+    .share-status-banner {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .share-status-banner.warn {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+      color: #92400E;
+    }
+    .share-img-wrap {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #F8FAFC;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .share-img-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .share-actions-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .share-act-btn {
+      flex: 1 1 auto;
+      min-width: 115px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #1E293B;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .share-act-btn.primary {
+      background: linear-gradient(135deg, #059669, #047857);
+      border-color: #059669;
+      color: #FFFFFF;
+    }
+    .share-act-btn:active { transform: scale(0.98); }
     .picker-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -565,7 +622,7 @@
           <div class="top-sub" id="topMetaText">กำลังโหลดข้อมูลล่าสุดจากระบบ...</div>
         </div>
         <div class="top-actions">
-          <button type="button" class="btn-refresh btn-share-link" id="btnShareLineView" onclick="shareLineViewLink()" title="คัดลอก / แชร์ลิงก์สำหรับเปิดดูภายนอก">🔗 แชร์ลิงก์</button>
+          <button type="button" class="btn-refresh btn-share-link" id="btnShareLineView" onclick="shareLineViewCard()" title="แชร์ / คัดลอกการ์ดสรุปเป็นรูปภาพลงในแชททันที">🖼️ แชร์การ์ด</button>
           <button type="button" class="btn-refresh btn-reset-def" onclick="resetToDefaultSelection()" title="คืนค่าพื้นที่และ กฟฟ. เริ่มต้น">↺ คืนค่าเดิม</button>
           <button type="button" class="btn-refresh" onclick="loadLatestData()" title="ดึงข้อมูลล่าสุดจากระบบ">🔄 รีเฟรช</button>
         </div>
@@ -605,6 +662,31 @@
       </div>
       <div class="wbs-modal-summary" id="wbsModalSummary"></div>
       <div class="wbs-modal-body" id="wbsModalBody"></div>
+    </div>
+  </div>
+
+  <div id="shareCardModal" class="wbs-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="wbs-modal-card" style="max-width:560px;">
+      <div class="wbs-modal-head">
+        <div>
+          <div class="wbs-modal-title" id="shareModalTitle">🖼️ แชร์การ์ดรายงานเข้าแชท</div>
+          <div class="wbs-modal-sub" id="shareModalSub">ส่งรูปภาพตารางนี้ลงในแชทได้ทันที ไม่ต้องให้ผู้รับกดลิงก์</div>
+        </div>
+        <button type="button" class="wbs-modal-close" aria-label="ปิดหน้าต่าง" onclick="window.__closeShareModal()">✕</button>
+      </div>
+      <div class="wbs-modal-body">
+        <div id="shareStatusBanner" class="share-status-banner">⏳ กำลังสร้างรูปภาพการ์ด...</div>
+        <div class="share-img-wrap">
+          <img id="sharePreviewImg" alt="การ์ดสรุปงาน AUC" />
+        </div>
+        <div class="share-actions-grid">
+          <button type="button" class="share-act-btn primary" id="btnShareNative" onclick="window.__triggerNativeImgShare()">📤 แชร์รูปเข้า LINE / แชท</button>
+          <button type="button" class="share-act-btn" onclick="window.__copyShareImgAgain()">📋 คัดลอกรูป (Ctrl+V)</button>
+          <button type="button" class="share-act-btn" onclick="window.__downloadShareImg()">💾 บันทึกรูป PNG</button>
+          <button type="button" class="share-act-btn" onclick="window.__copyShareTextSummary()">📝 คัดลอกข้อความสรุป</button>
+          <button type="button" class="share-act-btn" onclick="window.__copyShareLinkOnly()">🔗 คัดลอกลิงก์</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -747,43 +829,426 @@
         }
       }
 
-      window.shareLineViewLink = async function () {
-        const url = buildShareableLineViewUrl();
-        const btn = document.getElementById('btnShareLineView');
-        let copied = false;
+      let lastSharePngBlob = null;
+      let lastSharePngUrl = '';
 
-        if (navigator.clipboard && window.isSecureContext) {
+      function drawRoundedRectPath(ctx, x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      function drawBadgePill(ctx, text, x, y, bgColor, textColor, alignMode) {
+        ctx.font = '800 11px "Sarabun", "Noto Sans Thai", Tahoma, sans-serif';
+        const tw = ctx.measureText(text).width;
+        const pw = tw + 14;
+        const ph = 20;
+        const px = alignMode === true ? (x - pw) : (alignMode === 'center' ? (x - pw / 2) : x);
+        drawRoundedRectPath(ctx, px, y, pw, ph, 10);
+        ctx.fillStyle = bgColor;
+        ctx.fill();
+        ctx.fillStyle = textColor;
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'center';
+        ctx.fillText(text, px + pw / 2, y + ph / 2 + 0.5);
+        return pw;
+      }
+
+      function renderResultCardToPngBlob(od) {
+        return new Promise((resolve) => {
+          const items = (od && Array.isArray(od.items)) ? od.items : [];
+          const targetMonthLabel = (od && od.tm) || (aucData && aucData.targetMonth) || 'ธ.ค.';
+          const baseMonthLabel = (od && od.bm) || (aucData && aucData.baseMonth) || 'พ.ย.';
+          const sapDateText = (aucData && aucData.sapDate) ? aucData.sapDate : 'ล่าสุด';
+          const syncedAt = (aucData && (aucData.syncedAt || aucData.generatedAt)) || '';
+
+          const scale = 2;
+          const W = 740;
+          const headH = 104;
+          const thH = 44;
+          const rowH = 54;
+          const padX = 16;
+          const tblY = headH + 14;
+          const footH = 42;
+          const H = tblY + thH + (items.length * rowH) + 14 + footH;
+
+          const canvas = document.createElement('canvas');
+          canvas.width = W * scale;
+          canvas.height = H * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.scale(scale, scale);
+
+          // Card background
+          ctx.fillStyle = '#FFFFFF';
+          drawRoundedRectPath(ctx, 0, 0, W, H, 16);
+          ctx.fill();
+
+          // Purple Gradient Header
+          ctx.save();
+          drawRoundedRectPath(ctx, 0, 0, W, headH, 16);
+          ctx.rect(0, headH - 16, W, 16);
+          ctx.clip();
+          const grad = ctx.createLinearGradient(0, 0, W, headH);
+          grad.addColorStop(0, '#4C1D95');
+          grad.addColorStop(1, '#6D28D9');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, headH);
+          ctx.restore();
+
+          // Header texts
+          const fFamily = '"Sarabun", "Noto Sans Thai", Tahoma, sans-serif';
+          ctx.textBaseline = 'top';
+          ctx.font = '600 13px ' + fFamily;
+          ctx.fillStyle = '#DDD6FE';
+          ctx.textAlign = 'left';
+          ctx.fillText('📍 ' + String(od.prov || ''), 20, 15);
+          ctx.textAlign = 'right';
+          ctx.fillText('SAP ' + String(sapDateText), W - 20, 15);
+
+          ctx.font = '800 24px ' + fFamily;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'left';
+          ctx.fillText(String(selectedOffice || ''), 20, 38);
+
+          ctx.font = '600 12.5px ' + fFamily;
+          ctx.fillStyle = '#FDE68A';
+          ctx.fillText(`เป้าหมาย ${targetMonthLabel} (ฐาน ${baseMonthLabel}) เทียบ % ปิดสะสม + ยอดปิดเพิ่ม SAP ล่าสุด`, 20, 74);
+
+          // Table box
+          const tblW = W - (padX * 2);
+          const tblH = thH + (items.length * rowH);
+          const colWidths = [208, 134, 144, 128, 94];
+          const colX = [padX];
+          for (let i = 0; i < colWidths.length - 1; i++) colX.push(colX[i] + colWidths[i]);
+
+          // Table header background
+          ctx.fillStyle = '#F1F5F9';
+          ctx.fillRect(padX, tblY, tblW, thH);
+          // Highlight gap column header
+          ctx.fillStyle = '#FEF2F2';
+          ctx.fillRect(colX[3], tblY, colWidths[3], thH);
+
+          // Header labels
+          ctx.textBaseline = 'middle';
+          ctx.font = '800 12.5px ' + fFamily;
+          ctx.fillStyle = '#334155';
+          ctx.textAlign = 'left';
+          ctx.fillText('เกณฑ์', colX[0] + 10, tblY + thH / 2);
+
+          ctx.textAlign = 'right';
+          ctx.fillText(`เป้า ${targetMonthLabel}`, colX[1] + colWidths[1] - 10, tblY + 15);
+          ctx.fillText('ปิดแล้ว', colX[2] + colWidths[2] - 10, tblY + 15);
+          ctx.fillStyle = '#B91C1C';
+          ctx.fillText('คงเหลือ', colX[3] + colWidths[3] - 10, tblY + 15);
+          ctx.fillStyle = '#334155';
+          ctx.textAlign = 'center';
+          ctx.fillText('งานคงเหลือ', colX[4] + colWidths[4] / 2, tblY + 15);
+
+          ctx.font = '600 10.5px ' + fFamily;
+          ctx.fillStyle = '#64748B';
+          ctx.textAlign = 'right';
+          ctx.fillText('% / ยอดปิดเพิ่ม', colX[1] + colWidths[1] - 10, tblY + 32);
+          ctx.fillText('% สะสม / SAP', colX[2] + colWidths[2] - 10, tblY + 32);
+          ctx.fillStyle = '#DC2626';
+          ctx.fillText('จากเป้า', colX[3] + colWidths[3] - 10, tblY + 32);
+          ctx.fillStyle = '#64748B';
+          ctx.textAlign = 'center';
+          ctx.fillText('(SAP)', colX[4] + colWidths[4] / 2, tblY + 32);
+
+          // Rows
+          items.forEach((r, idx) => {
+            const ry = tblY + thH + (idx * rowH);
+            const noWork = (Number(r.aJ) <= 0);
+            const gapJ = Number(r.gJ) || 0;
+            const gapV = Number(r.gV) || 0;
+            const hit = !noWork && (r.ju ? (gapJ <= 0) : (gapV <= 0.005));
+
+            if (idx % 2 === 1) {
+              ctx.fillStyle = '#FAFBFD';
+              ctx.fillRect(padX, ry, tblW, rowH);
+            }
+            // Gap cell background
+            ctx.fillStyle = noWork ? '#F8FAFC' : (hit ? 'rgba(16, 185, 129, 0.08)' : 'rgba(239, 68, 68, 0.07)');
+            ctx.fillRect(colX[3], ry, colWidths[3], rowH);
+
+            // Col 0: Criterion name + unit pill
+            ctx.textBaseline = 'top';
+            ctx.textAlign = 'left';
+            ctx.font = '700 13px ' + fFamily;
+            ctx.fillStyle = noWork ? '#64748B' : '#1E293B';
+            ctx.fillText(String(r.c || ''), colX[0] + 10, ry + 8);
+            drawBadgePill(ctx, r.ju ? 'งาน' : 'มูลค่า', colX[0] + 10, ry + 28, r.ju ? '#0284C7' : '#F59E0B', r.ju ? '#FFFFFF' : '#451A03', false);
+
+            // Col 1: Target % + value
+            const tgtPctNum = Number(r.pct);
+            const tgtPctText = (!isNaN(tgtPctNum) && tgtPctNum > 0) ? `${tgtPctNum}%` : '-';
+            const tgtText = r.ju ? `${r.tJ} งาน` : `${fmt(r.tV)} ลบ.`;
+            drawBadgePill(ctx, tgtPctText, colX[1] + colWidths[1] - 10, ry + 7, '#EDE9FE', '#5B21B6', true);
+            ctx.font = '700 13px ' + fFamily;
+            ctx.fillStyle = noWork ? '#94A3B8' : '#1E293B';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'top';
+            ctx.fillText(tgtText, colX[1] + colWidths[1] - 10, ry + 31);
+
+            // Col 2: Closed % + SAP value
+            const hasAPct = (r.aPct !== undefined && r.aPct !== null && !isNaN(Number(r.aPct)));
+            const aPctNum = hasAPct ? Number(r.aPct) : null;
+            const clsText = r.ju ? `${r.cJ} งาน` : `${fmt(r.cV)} ลบ.`;
+            if (noWork) {
+              drawBadgePill(ctx, '0.00%', colX[2] + colWidths[2] - 10, ry + 7, '#F1F5F9', '#64748B', true);
+            } else if (hasAPct) {
+              const isOk = !isNaN(tgtPctNum) && aPctNum >= tgtPctNum;
+              drawBadgePill(ctx, `${fmt(aPctNum)}%`, colX[2] + colWidths[2] - 10, ry + 7, isOk ? '#D1FAE5' : '#FEF3C7', isOk ? '#047857' : '#B45309', true);
+            }
+            ctx.font = '700 13px ' + fFamily;
+            ctx.fillStyle = noWork ? '#94A3B8' : '#059669';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'top';
+            ctx.fillText(clsText, colX[2] + colWidths[2] - 10, ry + 31);
+
+            // Col 3: Gap
+            const gapText = noWork ? 'ไม่มีงาน' : (hit ? '✓ บรรลุ' : (r.ju ? `${gapJ} งาน` : `${fmt(gapV)} ลบ.`));
+            ctx.font = noWork ? ('600 12px ' + fFamily) : ('800 13.5px ' + fFamily);
+            ctx.fillStyle = noWork ? '#94A3B8' : (hit ? '#059669' : '#DC2626');
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(gapText, colX[3] + colWidths[3] - 10, ry + rowH / 2);
+
+            // Col 4: Remaining WBS jobs
+            const remWbsJobs = (r.wJ !== undefined && r.wJ !== null && !isNaN(Number(r.wJ))) ? Number(r.wJ) : null;
+            if (!noWork && !hit && remWbsJobs !== null) {
+              drawBadgePill(ctx, `${remWbsJobs.toLocaleString('th-TH')} งาน`, colX[4] + colWidths[4] / 2, ry + 17, '#EDE9FE', '#5B21B6', 'center');
+            } else {
+              ctx.font = '600 13px ' + fFamily;
+              ctx.fillStyle = '#94A3B8';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('-', colX[4] + colWidths[4] / 2, ry + rowH / 2);
+            }
+
+            // Row horizontal divider
+            ctx.strokeStyle = '#E2E8F0';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(padX, ry);
+            ctx.lineTo(padX + tblW, ry);
+            ctx.stroke();
+          });
+
+          // Vertical grid lines & outer table border
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 1;
+          for (let c = 1; c < colX.length; c++) {
+            ctx.beginPath();
+            ctx.moveTo(colX[c], tblY);
+            ctx.lineTo(colX[c], tblY + tblH);
+            ctx.stroke();
+          }
+          drawRoundedRectPath(ctx, padX, tblY, tblW, tblH, 8);
+          ctx.stroke();
+
+          // Footer note
+          ctx.fillStyle = '#F8FAFC';
+          ctx.fillRect(0, H - footH, W, footH);
+          ctx.strokeStyle = '#E2E8F0';
+          ctx.beginPath();
+          ctx.moveTo(0, H - footH);
+          ctx.lineTo(W, H - footH);
+          ctx.stroke();
+
+          ctx.font = '600 12px ' + fFamily;
+          ctx.fillStyle = '#475569';
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'left';
+          ctx.fillText(`⚡ PEA กฟก.3 • ระบบติดตามงาน AUC`, 20, H - footH / 2);
+          ctx.textAlign = 'right';
+          ctx.fillText(syncedAt ? `ซิงค์ข้อมูลล่าสุด: ${syncedAt}` : `ข้อมูล SAP ${sapDateText}`, W - 20, H - footH / 2);
+
+          canvas.toBlob((blob) => resolve(blob), 'image/png');
+        });
+      }
+
+      async function tryCopyPngBlob(blob) {
+        if (!blob || !navigator.clipboard || typeof window.ClipboardItem === 'undefined' || !window.isSecureContext) {
+          return false;
+        }
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function buildPlainTextSummary(od) {
+        const lines = [];
+        const sapDateText = (aucData && aucData.sapDate) ? aucData.sapDate : 'ล่าสุด';
+        const targetM = (od && od.tm) || 'ธ.ค.';
+        lines.push(`📊 PEA กฟก.3 • ${selectedOffice} (${od.prov})`);
+        lines.push(`SAP ${sapDateText} | เป้า ${targetM} เทียบสะสม + SAP`);
+        lines.push('------------------------');
+        (od.items || []).forEach(r => {
+          const noWork = (Number(r.aJ) <= 0);
+          const gapJ = Number(r.gJ) || 0;
+          const gapV = Number(r.gV) || 0;
+          const hit = !noWork && (r.ju ? (gapJ <= 0) : (gapV <= 0.005));
+          const aPctText = noWork ? '0.00%' : ((r.aPct !== undefined && !isNaN(Number(r.aPct))) ? `${fmt(r.aPct)}%` : '-');
+          const gapText = noWork ? 'ไม่มีงาน' : (hit ? '✓ บรรลุ' : (r.ju ? `เหลือ ${gapJ} งาน` : `เหลือ ${fmt(gapV)} ลบ.`));
+          const wbsTxt = (!noWork && !hit && r.wJ !== undefined) ? ` [ดูงาน ${r.wJ} งาน]` : '';
+          lines.push(`• ${r.c}: ปิด ${aPctText} | ${gapText}${wbsTxt}`);
+        });
+        return lines.join('\n');
+      }
+
+      window.__closeShareModal = function () {
+        const m = document.getElementById('shareCardModal');
+        if (m) m.classList.remove('open');
+      };
+
+      window.__triggerNativeImgShare = async function () {
+        if (!lastSharePngBlob) return;
+        const safeName = String(selectedOffice || 'PEA_C3').replace(/[^\w\u0E00-\u0E7F.-]+/g, '_');
+        const file = new File([lastSharePngBlob], `AUC_${safeName}.png`, { type: 'image/png' });
+        const label = `PEA กฟก.3 • ติดตามงาน AUC (${selectedOffice})`;
+        if (navigator.share) {
           try {
-            await navigator.clipboard.writeText(url);
-            copied = true;
-          } catch (_) {}
+            if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: label, text: label });
+              return;
+            }
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
         }
-        if (!copied) {
-          copied = copyFallbackText(url);
+        const ok = await tryCopyPngBlob(lastSharePngBlob);
+        const banner = document.getElementById('shareStatusBanner');
+        if (ok && banner) {
+          banner.className = 'share-status-banner';
+          banner.textContent = '✅ คัดลอกรูปการ์ดลงคลิปบอร์ดแล้ว — เปิดแชท LINE แล้วกด Ctrl+V วางส่งได้เลยครับ';
+        } else {
+          window.__downloadShareImg();
         }
+      };
+
+      window.__copyShareImgAgain = async function () {
+        const ok = await tryCopyPngBlob(lastSharePngBlob);
+        const banner = document.getElementById('shareStatusBanner');
+        if (banner) {
+          if (ok) {
+            banner.className = 'share-status-banner';
+            banner.textContent = '✅ คัดลอกรูปการ์ดแล้ว — ไปที่ช่องพิมพ์ใน LINE แล้วกด Ctrl+V ส่งรูปได้เลยทันที!';
+          } else {
+            banner.className = 'share-status-banner warn';
+            banner.textContent = '⚠️ เบราว์เซอร์นี้ไม่รองรับคัดลอกรูปตรง กรุณากด "💾 บันทึกรูป PNG" หรือแตะค้างที่รูปด้านล่างเพื่อแชร์/บันทึกครับ';
+          }
+        }
+      };
+
+      window.__downloadShareImg = function () {
+        if (!lastSharePngUrl) return;
+        const safeName = String(selectedOffice || 'PEA_C3').replace(/[^\w\u0E00-\u0E7F.-]+/g, '_');
+        const a = document.createElement('a');
+        a.href = lastSharePngUrl;
+        a.download = `AUC_${safeName}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      };
+
+      window.__copyShareTextSummary = async function () {
+        const od = getCurrentOfficeData();
+        if (!od) return;
+        const txt = buildPlainTextSummary(od);
+        let ok = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try { await navigator.clipboard.writeText(txt); ok = true; } catch (_) {}
+        }
+        if (!ok) ok = copyFallbackText(txt);
+        const banner = document.getElementById('shareStatusBanner');
+        if (banner) {
+          banner.className = ok ? 'share-status-banner' : 'share-status-banner warn';
+          banner.textContent = ok
+            ? '✅ คัดลอกข้อความสรุปตัวเลขแล้ว — กดวางในแชท LINE ส่งได้ทันที (ไม่ต้องกดลิงก์)'
+            : '⚠️ คัดลอกอัตโนมัติไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';
+        }
+      };
+
+      window.__copyShareLinkOnly = async function () {
+        const url = buildShareableLineViewUrl();
+        let ok = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try { await navigator.clipboard.writeText(url); ok = true; } catch (_) {}
+        }
+        if (!ok) ok = copyFallbackText(url);
+        const banner = document.getElementById('shareStatusBanner');
+        if (banner) {
+          banner.className = ok ? 'share-status-banner' : 'share-status-banner warn';
+          banner.textContent = ok ? '🔗 คัดลอกลิงก์เปิดดูแบบโต้ตอบแล้ว' : '⚠️ คัดลอกไม่สำเร็จ';
+        }
+      };
+
+      window.shareLineViewCard = async function () {
+        const od = getCurrentOfficeData();
+        if (!od) return;
+        const modal = document.getElementById('shareCardModal');
+        const sub = document.getElementById('shareModalSub');
+        const banner = document.getElementById('shareStatusBanner');
+        const imgEl = document.getElementById('sharePreviewImg');
+        const btn = document.getElementById('btnShareLineView');
+
+        if (sub) sub.textContent = `${selectedOffice} (${od.prov}) • ส่งภาพนี้ลงแชทได้ทันทีไม่ต้องเปิดลิงก์`;
+        if (banner) {
+          banner.className = 'share-status-banner';
+          banner.textContent = '⏳ กำลังสร้างภาพการ์ด...';
+        }
+        if (modal) modal.classList.add('open');
+
+        const blob = await renderResultCardToPngBlob(od);
+        lastSharePngBlob = blob;
+        if (lastSharePngUrl) { try { URL.revokeObjectURL(lastSharePngUrl); } catch (_) {} }
+        lastSharePngUrl = blob ? URL.createObjectURL(blob) : '';
+        if (imgEl && lastSharePngUrl) imgEl.src = lastSharePngUrl;
 
         const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
-        if (isMobile && typeof navigator.share === 'function') {
+        const copiedImg = await tryCopyPngBlob(blob);
+
+        if (isMobile && navigator.share && blob) {
           try {
-            const label = selectedOffice ? ('PEA กฟก.3 • ติดตามงาน AUC (' + selectedOffice + ')') : 'PEA กฟก.3 • ติดตามงาน AUC';
-            await navigator.share({ title: label, text: label, url: url });
+            const safeName = String(selectedOffice || 'PEA_C3').replace(/[^\w\u0E00-\u0E7F.-]+/g, '_');
+            const file = new File([blob], `AUC_${safeName}.png`, { type: 'image/png' });
+            if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: `PEA กฟก.3 • ${selectedOffice}` });
+            }
           } catch (_) {}
+        }
+
+        if (banner) {
+          if (copiedImg) {
+            banner.className = 'share-status-banner';
+            banner.textContent = '✅ คัดลอกรูปการ์ดลงคลิปบอร์ดแล้ว! ไปที่ห้องแชท LINE แล้วกด Ctrl+V วางส่งเป็นภาพได้ทันที (ไม่ต้องกดลิงก์)';
+          } else {
+            banner.className = 'share-status-banner warn';
+            banner.textContent = '📱 กด "📤 แชร์รูปเข้า LINE / แชท" หรือแตะค้างที่รูปด้านล่างเพื่อส่งรูปเข้าแชททันทีครับ';
+          }
         }
 
         if (btn) {
           btn.classList.add('copied');
-          btn.textContent = copied ? '✓ คัดลอกแล้ว' : '🔗 พร้อมแชร์';
+          btn.textContent = copiedImg ? '✓ คัดลอกรูปแล้ว' : '🖼️ พร้อมแชร์';
           clearTimeout(btn._resetTimer);
           btn._resetTimer = setTimeout(() => {
             btn.classList.remove('copied');
-            btn.textContent = '🔗 แชร์ลิงก์';
+            btn.textContent = '🖼️ แชร์การ์ด';
           }, 2200);
         }
-
-        if (!copied) {
-          try { window.prompt('คัดลอกลิงก์สำหรับแชร์ภายนอก:', url); } catch (_) {}
-        }
       };
+
+      window.shareLineViewLink = window.shareLineViewCard;
 
       function resolveInitialSelection() {
         try {
@@ -1137,8 +1602,17 @@
           if (e.target === wbsBackdrop) window.__closeWbsModal();
         });
       }
+      const shareBackdrop = document.getElementById('shareCardModal');
+      if (shareBackdrop) {
+        shareBackdrop.addEventListener('click', (e) => {
+          if (e.target === shareBackdrop) window.__closeShareModal();
+        });
+      }
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') window.__closeWbsModal();
+        if (e.key === 'Escape') {
+          window.__closeWbsModal();
+          window.__closeShareModal();
+        }
       });
 
       window.loadLatestData = async function () {
