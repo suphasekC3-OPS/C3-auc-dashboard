@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_wbs_pc_download_pdf_dec24',
+      timestamp: '2026-12-24 16:12:00',
+      timestampTh: '24 ธ.ค. 2569, 16:12 น.',
+      type: 'EDIT',
+      typeBadge: 'แก้ปุ่มแชร์ PDF บนคอมพิวเตอร์ให้ดาวน์โหลดไฟล์ทันที',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับปุ่ม "📤 แชร์ไฟล์ PDF" ใน line_view.html ให้เรียก navigator.share เฉพาะมือถือ และดาวน์โหลด .pdf ทันทีบนคอมพิวเตอร์',
+      targetSubject: 'ปุ่ม #btnExportWbsPdf ในหน้าต่างงานคงเหลือ WBS (line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'แก้ไขปัญหาการกดปุ่ม "📤 แชร์ไฟล์ PDF" บนคอมพิวเตอร์ (Windows Edge/Chrome) แล้วเด้งหน้าต่าง Windows Share ที่ไม่มีแอป LINE ให้ส่งต่อ โดยจำกัด navigator.share({ files }) เฉพาะมือถือ ส่วนบนคอมพิวเตอร์ให้ดาวน์โหลดไฟล์ .pdf ลงเครื่องทันทีเพื่อลากวางส่งเข้า LINE PC ได้สะดวก พร้อมตั้ง LV_BUILD_VERSION = \'20261224_1612\'',
+      details: '• line_view.html: เพิ่มเงื่อนไข isMobile ใน __exportWbsPdf() ก่อนเรียก navigator.share({ files }) และตั้ง LV_BUILD_VERSION = \'20261224_1612\'\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261224_1612',
+      sourceFile: 'คำสั่งผู้ใช้งาน: กดแชร์ในคอมแล้ว ส่งไม่ได้',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_fix_line_view_ver_syntax_dec24',
       timestamp: '2026-12-24 15:42:00',
       timestampTh: '24 ธ.ค. 2569, 15:42 น.',

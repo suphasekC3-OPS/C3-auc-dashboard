@@ -930,7 +930,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261224_1542';
+      const LV_BUILD_VERSION = '20261224_1612';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -1901,8 +1901,9 @@
           const sanitize = (s) => String(s || '').replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, '_');
           const fileName = `WBS_คงเหลือ_${sanitize(currentModalWbsExport.office)}_${sanitize(currentModalWbsExport.critLabel)}.pdf`;
 
+          const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
           let sharedViaNative = false;
-          if (typeof File === 'function' && typeof navigator.canShare === 'function' && typeof navigator.share === 'function') {
+          if (isMobile && typeof File === 'function' && typeof navigator.canShare === 'function' && typeof navigator.share === 'function') {
             try {
               const pdfFile = new File([blob], fileName, { type: 'application/pdf' });
               if (navigator.canShare({ files: [pdfFile] })) {
