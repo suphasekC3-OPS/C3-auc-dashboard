@@ -659,16 +659,16 @@
   const BASE_AUDIT_LOGS = [
     {
       id: 'log_000_line_inapp_pdf_ext_browser_dec24',
-      timestamp: '2026-12-24 14:18:00',
-      timestampTh: '24 ธ.ค. 2569, 14:18 น.',
+      timestamp: '2026-12-24 14:20:00',
+      timestampTh: '24 ธ.ค. 2569, 14:20 น.',
       type: 'EDIT',
       typeBadge: 'แก้ปัญหาโหลด PDF ในแอป LINE บนมือถือ',
       badgeClass: 'badge-type-edit',
       title: 'เพิ่มตัวช่วยเปิดเบราว์เซอร์ภายนอก (?openExternalBrowser=1) อัตโนมัติเมื่อกดแปลงเป็น PDF ใน LINE In-App Browser',
       targetSubject: 'ปุ่ม 📄 แปลงเป็น PDF บนหน้า LINE View (line_view.html)',
       storageFile: 'line_view.html, index.html, js/data_history.js',
-      changeSummary: 'แก้ไขปัญหาแอป LINE บนมือถือบล็อกการดาวน์โหลดไฟล์ blob/PDF ("ไม่สามารถดาวน์โหลดไฟล์ได้ โปรดดาวน์โหลดด้วยเบราว์เซอร์...") โดยตรวจจับ LINE In-App Browser และแสดงแถบปุ่ม 1 คลิก "🌐 เปิดในเบราว์เซอร์เพื่อโหลด PDF" (openExternalBrowser=1 พร้อมส่งค่า prov, office, crit ไปเปิดหน้ารายการงานเดิมใน Chrome/Safari อัตโนมัติ) พร้อมปุ่มคัดลอกลิงก์สำรอง',
-      details: '• line_view.html: เพิ่ม #wbsLineBrowserHelp, buildExtBrowserPdfUrl(), __copyExtBrowserPdfLink(), รองรับพารามิเตอร์ ?crit=... ให้เปิดหน้ารายการงาน WBS คงเหลืออัตโนมัติในเบราว์เซอร์ภายนอก และอัปเดต LV_BUILD_VERSION = \'20261224_1418\'\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261224_1418',
+      changeSummary: 'แก้ไขปัญหาแอป LINE บนมือถือบล็อกการดาวน์โหลดไฟล์ blob/PDF ("ไม่สามารถดาวน์โหลดไฟล์ได้ โปรดดาวน์โหลดด้วยเบราว์เซอร์...") โดยตรวจจับ LINE In-App Browser และป้องกันไม่ให้ Fallback ไปดาวน์โหลด blob: แต่แสดงแถบปุ่ม 1 คลิก "🌐 เปิดในเบราว์เซอร์เพื่อโหลด PDF" (openExternalBrowser=1 พร้อมส่งค่า prov, office, crit ไปเปิดหน้ารายการงานเดิมใน Chrome/Safari อัตโนมัติ) พร้อมปุ่มคัดลอกลิงก์สำรอง',
+      details: '• line_view.html: เพิ่ม #wbsLineBrowserHelp, showLineExternalTip(), buildExtBrowserPdfUrl(), __copyExtBrowserPdfLink(), รองรับพารามิเตอร์ ?crit=... ให้เปิดหน้ารายการงาน WBS คงเหลืออัตโนมัติในเบราว์เซอร์ภายนอก และอัปเดต LV_BUILD_VERSION = \'20261224_1420\'\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261224_1420',
       sourceFile: 'คำสั่งผู้ใช้งาน: แปลง pdf ในมือถือไม่ได้ (ทดลองแบบที่ 1)',
       author: 'ผู้ดูแลระบบ (System Admin)',
       impactLevel: 'สูง'

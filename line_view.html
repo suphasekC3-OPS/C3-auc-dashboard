@@ -992,7 +992,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261224_1418';
+      const LV_BUILD_VERSION = '20261224_1420';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -1977,23 +1977,34 @@
         }
         const btn = document.getElementById('btnExportWbsPdf');
         const ua = navigator.userAgent || '';
+        const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
         const isLineInApp = /\bLine\//i.test(ua) || (window.__FORCE_LINE_UA_FOR_TEST === true);
 
-        if (isLineInApp) {
-          let canShareFile = false;
-          try {
-            if (typeof File === 'function' && typeof navigator.canShare === 'function') {
-              const probe = new File([new Uint8Array([37, 80, 68, 70])], 'probe.pdf', { type: 'application/pdf' });
-              canShareFile = Boolean(navigator.canShare({ files: [probe] }));
-            }
-          } catch (_) { canShareFile = false; }
+        const showLineExternalTip = () => {
+          const extUrl = buildExtBrowserPdfUrl();
+          const tip = document.getElementById('wbsLineBrowserHelp');
+          const extLink = document.getElementById('wbsExtBrowserLink');
+          if (extLink) extLink.href = extUrl;
+          if (tip) tip.classList.add('open');
+          if (btn) {
+            btn.disabled = false;
+            btn.classList.remove('done');
+            btn.textContent = '📄 แปลงเป็น PDF';
+          }
+          return { blockedByLineWebView: true, externalUrl: extUrl };
+        };
 
-          if (!canShareFile) {
-            const tip = document.getElementById('wbsLineBrowserHelp');
-            const extLink = document.getElementById('wbsExtBrowserLink');
-            if (extLink) extLink.href = buildExtBrowserPdfUrl();
-            if (tip) tip.classList.add('open');
-            return { blockedByLineWebView: true, externalUrl: buildExtBrowserPdfUrl() };
+        if (isLineInApp) {
+          let canShareInLine = false;
+          try {
+            if (isMobile && window.__FORCE_LINE_UA_FOR_TEST !== true && typeof File === 'function' && typeof navigator.canShare === 'function' && typeof navigator.share === 'function') {
+              const probe = new File([new Uint8Array([37, 80, 68, 70])], 'probe.pdf', { type: 'application/pdf' });
+              canShareInLine = Boolean(navigator.canShare({ files: [probe] }));
+            }
+          } catch (_) { canShareInLine = false; }
+
+          if (!canShareInLine) {
+            return showLineExternalTip();
           }
         }
 
@@ -2009,7 +2020,6 @@
           const sanitize = (s) => String(s || '').replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, '_');
           const fileName = `WBS_คงเหลือ_${sanitize(currentModalWbsExport.office)}_${sanitize(currentModalWbsExport.critLabel)}.pdf`;
 
-          const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
           let sharedViaNative = false;
           if (isMobile && typeof File === 'function' && typeof navigator.canShare === 'function' && typeof navigator.share === 'function') {
             try {
@@ -2030,6 +2040,9 @@
           }
 
           if (!sharedViaNative) {
+            if (isLineInApp) {
+              return showLineExternalTip();
+            }
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
