@@ -642,6 +642,7 @@ function buildSinglePageLauncherFlex_(aucData, optProv, optOffice, isPushUpdate)
   if (gasUrl) q.push('gas=' + encodeURIComponent(gasUrl));
   if (optProv) q.push('prov=' + encodeURIComponent(optProv));
   if (optOffice) q.push('office=' + encodeURIComponent(optOffice));
+  q.push('openExternalBrowser=1');
   q.push('sv=' + encodeURIComponent(String(Date.now())));
   var targetUri = LINE_VIEW_URL + (q.length ? ('?' + q.join('&')) : '');
   var headerTitle = isPushUpdate ? '📢 รายงานสถานะ AUC C3' : '⚡ PEA กฟก.3 • รายงานสถานะ AUC C3';

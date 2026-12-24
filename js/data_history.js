@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_open_external_browser_dec24',
+      timestamp: '2026-12-24 14:25:00',
+      timestampTh: '24 ธ.ค. 2569, 14:25 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับการ์ด LINE เปิดในเบราว์เซอร์ภายนอก (แบบที่ 2)',
+      badgeClass: 'badge-type-edit',
+      title: 'ยกเลิกแถบแนะนำแบบที่ 1 ใน line_view.html และเปลี่ยนไปใช้แบบที่ 2 (เปิด Chrome/Safari อัตโนมัติด้วย openExternalBrowser=1)',
+      targetSubject: 'เทมเพลต Code.gs (js/line_sync.js) และ line_view.html',
+      storageFile: 'js/line_sync.js, line_view.html, index.html, js/data_history.js',
+      changeSummary: 'ดำเนินการตามคำสั่งผู้ใช้งาน ("ลองแบบที่ 2 ให้ยกเลิกแบบที่ 1"): คืนค่า line_view.html กลับสู่รุ่น 194937c (ปุ่มแปลง PDF สีเหลือง ไม่มีแถบแนะนำแบบที่ 1) พร้อมอัปเดต LV_BUILD_VERSION = \'20261224_1425\' และเพิ่ม q.push(\'openExternalBrowser=1\') ใน buildSinglePageLauncherFlex_ ของเทมเพลต Code.gs เพื่อให้กดเปิดจากการ์ดใน LINE เข้าเบราว์เซอร์ Chrome/Safari ของมือถือโดยตรง',
+      details: '• line_view.html: คืนโค้ดจาก 194937c (นำ #wbsLineBrowserHelp, showLineExternalTip, ?crit auto-open ออก) และตั้ง LV_BUILD_VERSION = \'20261224_1425\'\n• js/line_sync.js: เพิ่ม q.push(\'openExternalBrowser=1\') ใน buildSinglePageLauncherFlex_\n• index.html: อัปเดต Cache Buster js/data_history.js และ js/line_sync.js เป็น ?v=20261224_1425',
+      sourceFile: 'คำสั่งผู้ใช้งาน: ลองแบบที่ 2 ให้ยกเลิกแบบที่ 1',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_line_inapp_pdf_ext_browser_dec24',
       timestamp: '2026-12-24 14:20:00',
       timestampTh: '24 ธ.ค. 2569, 14:20 น.',
