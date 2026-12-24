@@ -478,6 +478,60 @@
       color: #FFFFFF;
     }
 
+    .wbs-line-ext-bar {
+      display: none;
+      background: #FFFBEB;
+      border-bottom: 1px solid #FDE68A;
+      padding: 10px 14px;
+      gap: 8px;
+      flex-direction: column;
+    }
+    .wbs-line-ext-bar.open {
+      display: flex;
+    }
+    .wbs-line-ext-msg {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #92400E;
+      line-height: 1.4;
+    }
+    .wbs-line-ext-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .wbs-line-ext-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .wbs-line-ext-btn.primary {
+      background: #059669;
+      color: #FFFFFF;
+      border-color: #047857;
+    }
+    .wbs-line-ext-btn.secondary {
+      background: #FFFFFF;
+      color: #334155;
+      border-color: #CBD5E1;
+    }
+    .wbs-line-ext-btn.close-tip {
+      background: transparent;
+      color: #92400E;
+      border-color: transparent;
+      margin-left: auto;
+      padding: 4px 8px;
+    }
+
     .wbs-modal-close {
       background: rgba(255, 255, 255, 0.18);
       border: 1px solid rgba(255, 255, 255, 0.3);
@@ -923,6 +977,14 @@
         </div>
       </div>
       <div class="wbs-modal-summary" id="wbsModalSummary"></div>
+      <div class="wbs-line-ext-bar" id="wbsLineBrowserHelp">
+        <div class="wbs-line-ext-msg">📱 เบราว์เซอร์ในแอป LINE ไม่อนุญาตให้ดาวน์โหลดไฟล์ PDF โดยตรง กรุณากดปุ่มด้านล่างเพื่อเปิดในเบราว์เซอร์หลัก (Chrome / Safari) แล้วกด <b>📄 แปลงเป็น PDF</b> อีกครั้งครับ</div>
+        <div class="wbs-line-ext-actions">
+          <a id="wbsExtBrowserLink" class="wbs-line-ext-btn primary" href="#" rel="noopener">🌐 เปิดในเบราว์เซอร์เพื่อโหลด PDF</a>
+          <button type="button" class="wbs-line-ext-btn secondary" id="btnCopyExtPdfUrl" onclick="window.__copyExtBrowserPdfLink()">📋 คัดลอกลิงก์</button>
+          <button type="button" class="wbs-line-ext-btn close-tip" onclick="window.__hideLineBrowserHelp()">✕ ปิด</button>
+        </div>
+      </div>
       <div class="wbs-modal-body" id="wbsModalBody"></div>
     </div>
   </div>
@@ -930,7 +992,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261224_1200';
+      const LV_BUILD_VERSION = '20261224_1418';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -940,6 +1002,7 @@
       let wbsBustTs = Date.now();
       let wbsDataSourceLabel = '';
       let currentModalWbsExport = null;
+      let initialCritAutoOpened = false;
       let lastSyncStamp = '';
       let lastDataFetchAt = 0;
       let isCheckingAppUpdate = false;
@@ -1414,6 +1477,7 @@
         sumEl.innerHTML = '<span>⏳ กำลังโหลดข้อมูลรายการ WBS...</span>';
         bodyEl.innerHTML = '<div class="state-box" style="border:none;">⏳ กำลังดึงข้อมูล WBS...</div>';
         currentModalWbsExport = null;
+        window.__hideLineBrowserHelp();
         const pdfBtn = document.getElementById('btnExportWbsPdf');
         if (pdfBtn) {
           pdfBtn.disabled = true;
@@ -1452,6 +1516,7 @@
           }
 
           currentModalWbsExport = {
+            critIdx: critIdx,
             office: selectedOffice,
             critLabel: critLabel,
             sapRuleText: sapRuleText,
@@ -1871,11 +1936,67 @@
         return generateWbsPdfBlob(currentModalWbsExport);
       };
 
+      window.__hideLineBrowserHelp = function () {
+        const tip = document.getElementById('wbsLineBrowserHelp');
+        if (tip) tip.classList.remove('open');
+      };
+
+      function buildExtBrowserPdfUrl() {
+        const u = new URL(window.location.href);
+        const gasUrl = resolveGasUrl();
+        if (gasUrl) u.searchParams.set('gas', gasUrl);
+        if (selectedProv) u.searchParams.set('prov', selectedProv);
+        if (selectedOffice) u.searchParams.set('office', selectedOffice);
+        if (currentModalWbsExport && currentModalWbsExport.critIdx !== undefined && currentModalWbsExport.critIdx !== null) {
+          u.searchParams.set('crit', String(currentModalWbsExport.critIdx));
+        }
+        u.searchParams.set('openExternalBrowser', '1');
+        return u.toString();
+      }
+
+      window.__copyExtBrowserPdfLink = async function () {
+        const extUrl = buildExtBrowserPdfUrl();
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try { await navigator.clipboard.writeText(extUrl); copied = true; } catch (_) { }
+        }
+        if (!copied) copied = copyFallbackText(extUrl);
+        const b = document.getElementById('btnCopyExtPdfUrl');
+        if (b) {
+          b.textContent = copied ? '✓ คัดลอกลิงก์แล้ว' : '📋 คัดลอกลิงก์';
+          setTimeout(() => { if (b) b.textContent = '📋 คัดลอกลิงก์'; }, 2200);
+        }
+        if (!copied) {
+          try { window.prompt('คัดลอกลิงก์ไปเปิดใน Chrome/Safari:', extUrl); } catch (_) { }
+        }
+      };
+
       window.__exportWbsPdf = async function () {
         if (!currentModalWbsExport || !currentModalWbsExport.rows || currentModalWbsExport.rows.length === 0) {
           return null;
         }
         const btn = document.getElementById('btnExportWbsPdf');
+        const ua = navigator.userAgent || '';
+        const isLineInApp = /\bLine\//i.test(ua) || (window.__FORCE_LINE_UA_FOR_TEST === true);
+
+        if (isLineInApp) {
+          let canShareFile = false;
+          try {
+            if (typeof File === 'function' && typeof navigator.canShare === 'function') {
+              const probe = new File([new Uint8Array([37, 80, 68, 70])], 'probe.pdf', { type: 'application/pdf' });
+              canShareFile = Boolean(navigator.canShare({ files: [probe] }));
+            }
+          } catch (_) { canShareFile = false; }
+
+          if (!canShareFile) {
+            const tip = document.getElementById('wbsLineBrowserHelp');
+            const extLink = document.getElementById('wbsExtBrowserLink');
+            if (extLink) extLink.href = buildExtBrowserPdfUrl();
+            if (tip) tip.classList.add('open');
+            return { blockedByLineWebView: true, externalUrl: buildExtBrowserPdfUrl() };
+          }
+        }
+
         if (btn) {
           btn.disabled = true;
           btn.classList.remove('done');
@@ -2007,6 +2128,15 @@
             if (!selectedProv || !selectedOffice) resolveInitialSelection();
             if (!isAuto || isChanged || !document.querySelector('#contentArea .result-card')) {
               renderView();
+            }
+            if (!initialCritAutoOpened) {
+              initialCritAutoOpened = true;
+              try {
+                const qCrit = new URLSearchParams(window.location.search).get('crit');
+                if (qCrit !== null && qCrit !== '' && !isNaN(Number(qCrit))) {
+                  window.__openWbsModal(Number(qCrit));
+                }
+              } catch (_) { }
             }
           } else if (!isAuto) {
             document.getElementById('contentArea').innerHTML =
