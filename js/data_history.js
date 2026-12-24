@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_view_wbs_pdf_yellow_btn_dec24',
+      timestamp: '2026-12-24 12:00:00',
+      timestampTh: '24 ธ.ค. 2569, 12:00 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับสีพื้นหลังปุ่มแปลงเป็น PDF เป็นสีเหลือง',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับปุ่ม "📄 แปลงเป็น PDF" (.wbs-modal-pdf-btn) ใน line_view.html เป็นพื้นหลังสีเหลืองทอง',
+      targetSubject: 'ปุ่ม #btnExportWbsPdf ในหน้าต่างงานคงเหลือ WBS (line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'เปลี่ยนพื้นหลังปุ่ม "📄 แปลงเป็น PDF" เป็นสีเหลืองไล่เฉด (#FACC15 -> #EAB308 ขอบ #FEF08A ตัวอักษร #422006) ให้ตัดกับแถบหัวสีม่วงเด่นชัดและอ่านง่าย พร้อมอัปเดต LV_BUILD_VERSION = \'20261224_1200\'',
+      details: '• line_view.html: ปรับสไตล์ .wbs-modal-pdf-btn เป็นสีเหลืองไล่เฉด พร้อม hover (#FDE047 -> #CA8A04) และอัปเดต LV_BUILD_VERSION = \'20261224_1200\'\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261224_1200',
+      sourceFile: 'คำสั่งผู้ใช้งาน: แก้พื้นหลังสีเหลือง',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_line_view_wbs_pdf_red_btn_dec24',
       timestamp: '2026-12-24 11:58:00',
       timestampTh: '24 ธ.ค. 2569, 11:58 น.',
