@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_fix_line_view_ver_syntax_dec24',
+      timestamp: '2026-12-24 15:42:00',
+      timestampTh: '24 ธ.ค. 2569, 15:42 น.',
+      type: 'EDIT',
+      typeBadge: 'แก้ SyntaxError ใน line_view.html',
+      badgeClass: 'badge-type-edit',
+      title: 'แก้ไขบรรทัด const LV_BUILD_VERSION ใน line_view.html ที่ขาดหายจนหน้าค้าง "กำลังดึงข้อมูลล่าสุดจาก Google Apps Script..."',
+      targetSubject: 'หน้า LINE View (line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'แก้ไข SyntaxError ที่บรรทัด 933 ใน line_view.html (const LV_BUILD_VER261224_1445\';) กลับมาเป็น const LV_BUILD_VERSION = \'20261224_1542\'; และตรวจสอบ Syntax ผ่านครบทั้งสคริปต์แล้ว',
+      details: '• line_view.html: แก้บรรทัด 933 เป็น const LV_BUILD_VERSION = \'20261224_1542\';\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261224_1542',
+      sourceFile: 'คำสั่งผู้ใช้งาน: ภาพอาการค้างหน้ากำลังดึงข้อมูลล่าสุดจาก Google Apps Script (เกิดอะไรขึ้น)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'วิกฤต'
+    },
+    {
       id: 'log_000_line_wbs_direct_share_pdf_dec24',
       timestamp: '2026-12-24 14:45:00',
       timestampTh: '24 ธ.ค. 2569, 14:45 น.',
