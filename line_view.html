@@ -441,9 +441,9 @@
     }
 
     .wbs-modal-pdf-btn {
-      background: linear-gradient(135deg, #FACC15, #EAB308);
-      border: 1px solid #FEF08A;
-      color: #422006;
+      background: linear-gradient(135deg, #10B981, #059669);
+      border: 1px solid #6EE7B7;
+      color: #FFFFFF;
       height: 28px;
       padding: 0 11px;
       border-radius: 8px;
@@ -455,11 +455,11 @@
       align-items: center;
       gap: 4px;
       white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(161, 98, 7, 0.32);
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35);
       transition: background 0.15s, transform 0.1s, filter 0.15s;
     }
     .wbs-modal-pdf-btn:hover:not(:disabled) {
-      background: linear-gradient(135deg, #FDE047, #CA8A04);
+      background: linear-gradient(135deg, #059669, #047857);
     }
     .wbs-modal-pdf-btn:active:not(:disabled) { transform: scale(0.97); }
     .wbs-modal-pdf-btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -1026,7 +1026,7 @@
         </div>
         <div class="wbs-modal-actions">
           <button type="button" class="wbs-modal-pdf-btn" id="btnExportWbsPdf" onclick="window.__exportWbsPdf()"
-            title="แปลงรายการงานคงเหลือชุดนี้เป็นไฟล์ PDF เพื่อดาวน์โหลดหรือแชร์ให้ผู้อื่น">📄 แปลงเป็น PDF</button>
+            title="ดูตัวอย่างไฟล์ PDF และแชร์หรือดาวน์โหลดรายการงานคงเหลือชุดนี้">📤 แชร์ไฟล์ PDF</button>
           <button type="button" class="wbs-modal-close" aria-label="ปิดหน้าต่าง"
             onclick="window.__closeWbsModal()">✕</button>
         </div>
@@ -1056,7 +1056,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261224_1432';
+      const LV_BUILD_VERSION = '20261224_1440';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -1545,7 +1545,7 @@
         if (pdfBtn) {
           pdfBtn.disabled = true;
           pdfBtn.classList.remove('done');
-          pdfBtn.textContent = '📄 แปลงเป็น PDF';
+          pdfBtn.textContent = '📤 แชร์ไฟล์ PDF';
         }
         modal.classList.add('open');
 
@@ -2116,14 +2116,14 @@
             clearTimeout(btn._resetTimer);
             btn._resetTimer = setTimeout(() => {
               btn.classList.remove('done');
-              btn.textContent = '📄 แปลงเป็น PDF';
+              btn.textContent = '📤 แชร์ไฟล์ PDF';
             }, 2500);
           }
           return { fileName, pageCount, byteLength: blob.size, previewOpened: true };
         } catch (err) {
           if (btn) {
             btn.disabled = false;
-            btn.textContent = '📄 แปลงเป็น PDF';
+            btn.textContent = '📤 แชร์ไฟล์ PDF';
           }
           alert('❌ สร้างไฟล์ PDF ไม่สำเร็จ: ' + (err && err.message ? err.message : err));
           return null;

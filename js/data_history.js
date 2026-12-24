@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_wbs_share_pdf_btn_dec24',
+      timestamp: '2026-12-24 14:40:00',
+      timestampTh: '24 ธ.ค. 2569, 14:40 น.',
+      type: 'EDIT',
+      typeBadge: 'เปลี่ยนปุ่มในหน้าต่างงานคงเหลือเป็น 📤 แชร์ไฟล์ PDF',
+      badgeClass: 'badge-type-edit',
+      title: 'เปลี่ยนปุ่ม #btnExportWbsPdf ในหน้าต่างงานคงเหลือ WBS (line_view.html) เป็นปุ่มสีเขียว "📤 แชร์ไฟล์ PDF"',
+      targetSubject: 'ปุ่ม #btnExportWbsPdf ในหน้าต่างงานคงเหลือ WBS (#wbsDetailModal)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'ปรับปุ่มมุมขวาบนของหน้าต่างงานคงเหลือ WBS จาก "📄 แปลงเป็น PDF" สีเหลือง เป็น "📤 แชร์ไฟล์ PDF" สีเขียวไล่เฉด (#10B981 -> #059669 ขอบ #6EE7B7) ให้สอดคล้องกับปุ่มแชร์ในหน้าตัวอย่าง PDF พร้อมเปิดหน้าต่างตัวอย่าง PDF (#wbsPdfPreviewModal) ให้ตรวจสอบก่อนแชร์/ดาวน์โหลดตามเดิม',
+      details: '• line_view.html: ปรับสไตล์ .wbs-modal-pdf-btn เป็นสีเขียวไล่เฉด, เปลี่ยนข้อความเป็น "📤 แชร์ไฟล์ PDF" และตั้ง LV_BUILD_VERSION = \'20261224_1440\'\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261224_1440',
+      sourceFile: 'คำสั่งผู้ใช้งาน: กรอบแดงรูป 35 เปลี่ยนเป็นปุ่มแชร์ไฟล์ pdf แทน ตามรูป 36',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_line_pdf_preview_before_share_dec24',
       timestamp: '2026-12-24 14:32:00',
       timestampTh: '24 ธ.ค. 2569, 14:32 น.',
