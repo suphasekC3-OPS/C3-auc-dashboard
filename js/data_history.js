@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_view_wbs_pdf_red_btn_dec24',
+      timestamp: '2026-12-24 11:58:00',
+      timestampTh: '24 ธ.ค. 2569, 11:58 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับสีพื้นหลังปุ่มแปลงเป็น PDF เป็นสีแดง',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับปุ่ม "📄 แปลงเป็น PDF" (.wbs-modal-pdf-btn) ใน line_view.html ให้มีพื้นหลังสีแดงไล่เฉดชัดเจน',
+      targetSubject: 'ปุ่ม #btnExportWbsPdf ในหน้าต่างงานคงเหลือ WBS (line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'เปลี่ยนพื้นหลังปุ่ม "📄 แปลงเป็น PDF" จากแบบโปร่งแสงเป็นสีแดงไล่เฉด (#EF4444 -> #DC2626 ขอบ #FCA5A5 และสี #DC2626 -> #B91C1C เมื่อชี้เมาส์) เพื่อให้มองเห็นและกดใช้งานได้เด่นชัด พร้อมอัปเดต LV_BUILD_VERSION = \'20261224_1158\'',
+      details: '• line_view.html: ปรับสไตล์ .wbs-modal-pdf-btn เป็นพื้นหลังสีแดงไล่เฉด พร้อมเงาและสถานะ hover และอัปเดต LV_BUILD_VERSION = \'20261224_1158\'\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261224_1158',
+      sourceFile: 'คำสั่งผู้ใช้งาน: ปุ่มแปลงเป็น pdf ให้พื้นสีพื้นหลังหน่อย สีแดง',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_line_view_wbs_pdf_export_dec24',
       timestamp: '2026-12-24 11:55:00',
       timestampTh: '24 ธ.ค. 2569, 11:55 น.',
