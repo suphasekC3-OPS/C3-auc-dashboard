@@ -458,11 +458,20 @@
       box-shadow: 0 2px 6px rgba(161, 98, 7, 0.32);
       transition: background 0.15s, transform 0.1s, filter 0.15s;
     }
+
     .wbs-modal-pdf-btn:hover:not(:disabled) {
       background: linear-gradient(135deg, #FDE047, #CA8A04);
     }
-    .wbs-modal-pdf-btn:active:not(:disabled) { transform: scale(0.97); }
-    .wbs-modal-pdf-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .wbs-modal-pdf-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .wbs-modal-pdf-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .wbs-modal-pdf-btn.done {
       background: #059669;
       border-color: #34D399;
