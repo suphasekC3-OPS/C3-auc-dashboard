@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_view_wbs_pdf_export_dec24',
+      timestamp: '2026-12-24 11:55:00',
+      timestampTh: '24 ธ.ค. 2569, 11:55 น.',
+      type: 'EDIT',
+      typeBadge: 'เพิ่มปุ่มแปลงเป็น PDF ในหน้ารายการงาน WBS คงเหลือ',
+      badgeClass: 'badge-type-edit',
+      title: 'เพิ่มปุ่ม "📄 แปลงเป็น PDF" บนหน้าต่างงานคงเหลือ WBS ใน line_view.html สำหรับดาวน์โหลดและแชร์',
+      targetSubject: 'หน้าต่างรายการงาน WBS คงเหลือ (#wbsDetailModal ใน line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'เพิ่มปุ่ม "📄 แปลงเป็น PDF" (#btnExportWbsPdf) มุมขวาบนของหน้าต่างรายการงาน WBS คงเหลือใน line_view.html เพื่อสร้างไฟล์ PDF ขนาด A4 หลายหน้าอัตโนมัติ (รองรับภาษาไทยครบถ้วนโดยไม่ต้องพึ่งไลบรารีภายนอก) พร้อมดาวน์โหลดเป็นไฟล์ .pdf บนคอมพิวเตอร์ หรือแชร์ส่งไฟล์ PDF เข้า LINE ผ่าน Share Sheet บนมือถือได้ทันที',
+      details: '• line_view.html: เพิ่ม .wbs-modal-actions, .wbs-modal-pdf-btn, ตัวสร้าง PDF 1.4 หลายหน้า (wrapCanvasLines, generateWbsPdfBlob, buildPdfFromJpegPages) และ __exportWbsPdf() ที่ส่งออกตรงตามหน่วยงาน เกณฑ์ ลำดับมูลค่า และวันที่ SAP ที่แสดงอยู่ในหน้าต่าง พร้อมอัปเดต LV_BUILD_VERSION = \'20261224_1155\'\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261224_1155',
+      sourceFile: 'คำสั่งผู้ใช้งาน: เพิ่มปุ่มแปลงเป็นไฟล์ pdf เพื่อแชร์ให้คนอื่น (ภาพหน้าต่างงานคงเหลือ WBS)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_update_f06_dec24',
       timestamp: '2026-12-24 11:28:00',
       timestampTh: '24 ธ.ค. 2569, 11:28 น.',

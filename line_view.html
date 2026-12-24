@@ -350,6 +350,36 @@
       margin-top: 2px;
       line-height: 1.35;
     }
+    .wbs-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .wbs-modal-pdf-btn {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.38);
+      color: #FFFFFF;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .wbs-modal-pdf-btn:hover:not(:disabled) { background: rgba(255,255,255,0.3); }
+    .wbs-modal-pdf-btn:active:not(:disabled) { transform: scale(0.97); }
+    .wbs-modal-pdf-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .wbs-modal-pdf-btn.done {
+      background: #059669;
+      border-color: #34D399;
+    }
     .wbs-modal-close {
       background: rgba(255,255,255,0.18);
       border: 1px solid rgba(255,255,255,0.3);
@@ -540,6 +570,7 @@
       .wbs-code { white-space: normal; word-break: break-all; font-size: 9.2px; }
       .wbs-desc { min-width: 0; font-size: 10px; word-break: break-word; }
       .sap-pill { font-size: 8.8px; padding: 1px 4px; }
+      .wbs-modal-pdf-btn { padding: 0 8px; font-size: 10.5px; }
     }
     .bg-nowork { background: #F8FAFC; color: #94A3B8; font-weight: 600; }
     .foot-links {
@@ -615,7 +646,10 @@
           <div class="wbs-modal-title" id="wbsModalTitle">📋 รายการงาน WBS คงเหลือ</div>
           <div class="wbs-modal-sub" id="wbsModalSub">-</div>
         </div>
-        <button type="button" class="wbs-modal-close" aria-label="ปิดหน้าต่าง" onclick="window.__closeWbsModal()">✕</button>
+        <div class="wbs-modal-actions">
+          <button type="button" class="wbs-modal-pdf-btn" id="btnExportWbsPdf" onclick="window.__exportWbsPdf()" title="แปลงรายการงานคงเหลือชุดนี้เป็นไฟล์ PDF เพื่อดาวน์โหลดหรือแชร์ให้ผู้อื่น">📄 แปลงเป็น PDF</button>
+          <button type="button" class="wbs-modal-close" aria-label="ปิดหน้าต่าง" onclick="window.__closeWbsModal()">✕</button>
+        </div>
       </div>
       <div class="wbs-modal-summary" id="wbsModalSummary"></div>
       <div class="wbs-modal-body" id="wbsModalBody"></div>
@@ -625,7 +659,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261223_1150';
+      const LV_BUILD_VERSION = '20261224_1155';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -634,6 +668,7 @@
       let wbsLoaderPromise = null;
       let wbsBustTs = Date.now();
       let wbsDataSourceLabel = '';
+      let currentModalWbsExport = null;
       let lastSyncStamp = '';
       let lastDataFetchAt = 0;
       let isCheckingAppUpdate = false;
@@ -1107,6 +1142,13 @@
         subEl.textContent = `${critLabel} • ${sapRuleText}`;
         sumEl.innerHTML = '<span>⏳ กำลังโหลดข้อมูลรายการ WBS...</span>';
         bodyEl.innerHTML = '<div class="state-box" style="border:none;">⏳ กำลังดึงข้อมูล WBS...</div>';
+        currentModalWbsExport = null;
+        const pdfBtn = document.getElementById('btnExportWbsPdf');
+        if (pdfBtn) {
+          pdfBtn.disabled = true;
+          pdfBtn.classList.remove('done');
+          pdfBtn.textContent = '📄 แปลงเป็น PDF';
+        }
         modal.classList.add('open');
 
         try {
@@ -1137,6 +1179,18 @@
             bodyEl.innerHTML = '<div class="state-box">ไม่พบรายการงานที่ยังไม่ปิด SAP ตามเงื่อนไขของเกณฑ์นี้</div>';
             return;
           }
+
+          currentModalWbsExport = {
+            office: selectedOffice,
+            critLabel: critLabel,
+            sapRuleText: sapRuleText,
+            sapDate: (aucData && aucData.sapDate) ? aucData.sapDate : 'ล่าสุด',
+            sourceLabel: wbsDataSourceLabel || '',
+            isAllRegion: isAllRegion,
+            totalAuc: totalAuc,
+            rows: filtered
+          };
+          if (pdfBtn) pdfBtn.disabled = false;
 
           const trs = filtered.map((w, i) => {
             const wbsCode = escapeHtml(w.wbs || '-');
@@ -1175,6 +1229,446 @@
         } catch (err) {
           sumEl.innerHTML = '<span style="color:#B91C1C;">❌ โหลดข้อมูล WBS ไม่สำเร็จ</span>';
           bodyEl.innerHTML = `<div class="state-box">❌ ${escapeHtml(err && err.message ? err.message : 'เกิดข้อผิดพลาด')}</div>`;
+        }
+      };
+
+      function wrapCanvasLines(ctx, text, maxWidth) {
+        const s = String(text || '-').replace(/\s+/g, ' ').trim();
+        if (!s) return ['-'];
+        const words = s.split(' ');
+        const lines = [];
+        let cur = '';
+        const pushBroken = (token) => {
+          for (let i = 0; i < token.length; i++) {
+            const ch = token[i];
+            const test = cur + ch;
+            if (cur && ctx.measureText(test).width > maxWidth) {
+              lines.push(cur);
+              cur = ch;
+            } else {
+              cur = test;
+            }
+          }
+        };
+        for (let i = 0; i < words.length; i++) {
+          const w = words[i];
+          const cand = cur ? (cur + ' ' + w) : w;
+          if (ctx.measureText(cand).width <= maxWidth) {
+            cur = cand;
+          } else if (ctx.measureText(w).width <= maxWidth) {
+            if (cur) lines.push(cur);
+            cur = w;
+          } else {
+            if (cur) {
+              const candSpace = cur + ' ';
+              if (ctx.measureText(candSpace).width <= maxWidth) cur = candSpace;
+              else { lines.push(cur); cur = ''; }
+            }
+            pushBroken(w);
+          }
+        }
+        if (cur) lines.push(cur);
+        return lines.length ? lines : ['-'];
+      }
+
+      function fillRoundRect(ctx, x, y, w, h, r, fillStyle, strokeStyle) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+        if (fillStyle) { ctx.fillStyle = fillStyle; ctx.fill(); }
+        if (strokeStyle) { ctx.strokeStyle = strokeStyle; ctx.lineWidth = 1; ctx.stroke(); }
+      }
+
+      function buildPdfFromJpegPages(pageJpegs) {
+        const enc = new TextEncoder();
+        const chunks = [];
+        let offset = 0;
+        const offsets = [0]; // obj 0 free
+
+        const pushBytes = (u8) => {
+          chunks.push(u8);
+          offset += u8.length;
+        };
+        const pushStr = (str) => pushBytes(enc.encode(str));
+        const startObj = (id) => {
+          offsets[id] = offset;
+          pushStr(id + ' 0 obj\n');
+        };
+
+        pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+
+        // 1: Catalog, 2: Pages
+        startObj(1);
+        pushStr('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+        const pageCount = pageJpegs.length;
+        const kidRefs = [];
+        for (let i = 0; i < pageCount; i++) {
+          kidRefs.push((5 + i * 3) + ' 0 R');
+        }
+        startObj(2);
+        pushStr('<< /Type /Pages /Kids [' + kidRefs.join(' ') + '] /Count ' + pageCount + ' >>\nendobj\n');
+
+        for (let i = 0; i < pageCount; i++) {
+          const pg = pageJpegs[i];
+          const imId = 3 + i * 3;
+          const cntId = 4 + i * 3;
+          const pgId = 5 + i * 3;
+          const imName = '/Im' + (i + 1);
+
+          startObj(imId);
+          pushStr(
+            '<< /Type /XObject /Subtype /Image /Width ' + pg.width + ' /Height ' + pg.height +
+            ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + pg.bytes.length +
+            ' >>\nstream\n'
+          );
+          pushBytes(pg.bytes);
+          pushStr('\nendstream\nendobj\n');
+
+          const contentStream = 'q\n595.28 0 0 841.89 0 0 cm\n' + imName + ' Do\nQ\n';
+          startObj(cntId);
+          pushStr('<< /Length ' + contentStream.length + ' >>\nstream\n' + contentStream + 'endstream\nendobj\n');
+
+          startObj(pgId);
+          pushStr(
+            '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] ' +
+            '/Resources << /XObject << ' + imName + ' ' + imId + ' 0 R >> >> ' +
+            '/Contents ' + cntId + ' 0 R >>\nendobj\n'
+          );
+        }
+
+        const totalObjs = 3 + pageCount * 3;
+        const xrefStart = offset;
+        pushStr('xref\n0 ' + totalObjs + '\n0000000000 65535 f \n');
+        for (let id = 1; id < totalObjs; id++) {
+          pushStr(String(offsets[id]).padStart(10, '0') + ' 00000 n \n');
+        }
+        pushStr('trailer\n<< /Size ' + totalObjs + ' /Root 1 0 R >>\nstartxref\n' + xrefStart + '\n%%EOF');
+
+        const merged = new Uint8Array(offset);
+        let pos = 0;
+        for (let i = 0; i < chunks.length; i++) {
+          merged.set(chunks[i], pos);
+          pos += chunks[i].length;
+        }
+        return new Blob([merged], { type: 'application/pdf' });
+      }
+
+      function generateWbsPdfBlob(exp) {
+        const W = 1240, H = 1754;
+        const M = 40;
+        const TW = W - M * 2; // 1160
+        const colW = [310, 490, 150, 210];
+        const colX = [M, M + 310, M + 800, M + 950];
+        const thH = 44;
+        const footerY = H - 56;
+        const fontMain = "'Sarabun', 'Leelawadee UI', Tahoma, sans-serif";
+        const fontMono = "Consolas, 'Courier New', monospace";
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Pass 1: measure rows & paginate cleanly
+        const measured = exp.rows.map((w, idx) => {
+          ctx.font = '600 18px ' + fontMain;
+          const descText = String(w.description || w.cn41ObjDesc || '-').trim() || '-';
+          const descLines = wrapCanvasLines(ctx, descText, colW[1] - 28);
+          const hasOffice = Boolean(exp.isAllRegion && w.office);
+          const wbsCode = String(w.wbs || '-').trim() || '-';
+          ctx.font = '700 16px ' + fontMono;
+          const wbsLines = wrapCanvasLines(ctx, wbsCode, colW[0] - 66);
+
+          const textLinesH = Math.max(descLines.length * 24, wbsLines.length * 22, 24);
+          const rowH = Math.max(46, 18 + textLinesH + (hasOffice ? 26 : 0));
+          return {
+            rank: idx + 1,
+            wbsLines,
+            descLines,
+            office: hasOffice ? String(w.office).trim() : '',
+            sap: String(w.statusSap || '-').trim() || '-',
+            auc: Number(w.cn41ActualCost) || 0,
+            rowH
+          };
+        });
+
+        const pageStartYFirst = 216 + thH;
+        const pageStartYNext = 126 + thH;
+        const maxRowBottom = footerY - 14;
+        const pages = [];
+        let curPage = [];
+        let curY = pageStartYFirst;
+
+        for (let i = 0; i < measured.length; i++) {
+          const item = measured[i];
+          if (curPage.length > 0 && curY + item.rowH > maxRowBottom) {
+            pages.push(curPage);
+            curPage = [];
+            curY = pageStartYNext;
+          }
+          curPage.push(item);
+          curY += item.rowH;
+        }
+        if (curPage.length > 0) pages.push(curPage);
+
+        const nowD = new Date();
+        const pad2 = n => String(n).padStart(2, '0');
+        const printStamp = `${pad2(nowD.getDate())}/${pad2(nowD.getMonth() + 1)}/${nowD.getFullYear() + 543} ${pad2(nowD.getHours())}:${pad2(nowD.getMinutes())} น.`;
+        const totalPages = pages.length;
+        const pageJpegs = [];
+
+        // Pass 2: render each page to JPEG
+        for (let pIdx = 0; pIdx < totalPages; pIdx++) {
+          const isFirst = (pIdx === 0);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, W, H);
+
+          // Top purple banner
+          const hdrH = isFirst ? 104 : 68;
+          const grad = ctx.createLinearGradient(M, 32, W - M, 32 + hdrH);
+          grad.addColorStop(0, '#4C1D95');
+          grad.addColorStop(1, '#6D28D9');
+          fillRoundRect(ctx, M, 32, TW, hdrH, 12, grad, null);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '800 ' + (isFirst ? '25px ' : '20px ') + fontMain;
+          ctx.textBaseline = 'top';
+          ctx.textAlign = 'left';
+          ctx.fillText(`รายงานงานคงเหลือ WBS — ${exp.office}`, M + 20, isFirst ? 48 : 44);
+
+          ctx.fillStyle = '#EDE9FE';
+          ctx.font = '600 16px ' + fontMain;
+          if (isFirst) {
+            ctx.fillText(`${exp.critLabel} • ${exp.sapRuleText}`, M + 20, 82);
+            ctx.textAlign = 'right';
+            ctx.fillText(`SAP ${exp.sapDate} • พิมพ์เมื่อ ${printStamp}`, W - M - 20, 82);
+          } else {
+            ctx.textAlign = 'right';
+            ctx.fillText(`${exp.critLabel} • หน้า ${pIdx + 1}/${totalPages}`, W - M - 20, 48);
+          }
+
+          let tblTop = isFirst ? 216 : 126;
+          if (isFirst) {
+            // Summary strip
+            fillRoundRect(ctx, M, 146, TW, 54, 10, '#F8FAFC', '#CBD5E1');
+            ctx.fillStyle = '#1E293B';
+            ctx.font = '700 18px ' + fontMain;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            const sumStr = `พบทั้งหมด ${exp.rows.length.toLocaleString('th-TH')} งาน   |   มูลค่า AUC รวม ${fmt(exp.totalAuc)} บ. (${fmt(exp.totalAuc / 1e6)} ลบ.)   |   เรียงมูลค่ามากสุดอยู่บนสุด`;
+            ctx.fillText(sumStr, M + 18, 173);
+          }
+
+          // Table header
+          ctx.fillStyle = '#F1F5F9';
+          ctx.fillRect(M, tblTop, TW, thH);
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(M, tblTop, TW, thH);
+
+          ctx.fillStyle = '#334155';
+          ctx.font = '800 17px ' + fontMain;
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'left';
+          ctx.fillText('WBS', colX[0] + 14, tblTop + thH / 2);
+          ctx.fillText('คำอธิบาย / หน่วยงาน', colX[1] + 14, tblTop + thH / 2);
+          ctx.textAlign = 'center';
+          ctx.fillText('สถานะ SAP', colX[2] + colW[2] / 2, tblTop + thH / 2);
+          ctx.textAlign = 'right';
+          ctx.fillText('มูลค่า AUC (บ.)', colX[3] + colW[3] - 14, tblTop + thH / 2);
+
+          // Header column dividers
+          for (let c = 1; c < colX.length; c++) {
+            ctx.beginPath();
+            ctx.moveTo(colX[c], tblTop);
+            ctx.lineTo(colX[c], tblTop + thH);
+            ctx.stroke();
+          }
+
+          // Rows
+          let ry = tblTop + thH;
+          const rows = pages[pIdx];
+          for (let r = 0; r < rows.length; r++) {
+            const it = rows[r];
+            ctx.fillStyle = (r % 2 === 1) ? '#F8FAFC' : '#FFFFFF';
+            ctx.fillRect(M, ry, TW, it.rowH);
+            ctx.strokeStyle = '#E2E8F0';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(M, ry, TW, it.rowH);
+
+            for (let c = 1; c < colX.length; c++) {
+              ctx.beginPath();
+              ctx.moveTo(colX[c], ry);
+              ctx.lineTo(colX[c], ry + it.rowH);
+              ctx.stroke();
+            }
+
+            // Rank pill + WBS code
+            fillRoundRect(ctx, colX[0] + 10, ry + 11, 36, 24, 5, '#EDE9FE', null);
+            ctx.fillStyle = '#5B21B6';
+            ctx.font = '800 14px ' + fontMain;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(it.rank), colX[0] + 28, ry + 23);
+
+            ctx.fillStyle = '#4C1D95';
+            ctx.font = '700 16px ' + fontMono;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            for (let li = 0; li < it.wbsLines.length; li++) {
+              ctx.fillText(it.wbsLines[li], colX[0] + 54, ry + 13 + li * 22);
+            }
+
+            // Description + optional office pill
+            ctx.fillStyle = '#0F172A';
+            ctx.font = '600 18px ' + fontMain;
+            for (let li = 0; li < it.descLines.length; li++) {
+              ctx.fillText(it.descLines[li], colX[1] + 14, ry + 11 + li * 24);
+            }
+            if (it.office) {
+              const oy = ry + 13 + it.descLines.length * 24;
+              ctx.font = '700 14px ' + fontMain;
+              const ow = Math.min(colW[1] - 28, ctx.measureText(it.office).width + 20);
+              fillRoundRect(ctx, colX[1] + 14, oy, ow, 22, 5, '#F0FDFA', '#99F6E4');
+              ctx.fillStyle = '#0F766E';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(it.office, colX[1] + 24, oy + 11);
+            }
+
+            // Status pill
+            const sapUp = it.sap.toUpperCase();
+            let pBg = '#F1F5F9', pBd = '#CBD5E1', pFg = '#475569';
+            if (sapUp.includes('TECO')) { pBg = '#FEF3C7'; pBd = '#FCD34D'; pFg = '#92400E'; }
+            else if (sapUp.includes('REL')) { pBg = '#DBEAFE'; pBd = '#93C5FD'; pFg = '#1E40AF'; }
+            ctx.font = '700 15px ' + fontMain;
+            const pw = Math.min(colW[2] - 20, Math.max(76, ctx.measureText(it.sap).width + 22));
+            const px = colX[2] + (colW[2] - pw) / 2;
+            fillRoundRect(ctx, px, ry + 10, pw, 26, 13, pBg, pBd);
+            ctx.fillStyle = pFg;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(it.sap, colX[2] + colW[2] / 2, ry + 23);
+
+            // AUC Value
+            ctx.fillStyle = '#B91C1C';
+            ctx.font = '800 18px ' + fontMain;
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(fmt(it.auc), colX[3] + colW[3] - 14, ry + 23);
+
+            ry += it.rowH;
+          }
+
+          // Footer
+          ctx.strokeStyle = '#E2E8F0';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(M, footerY - 8);
+          ctx.lineTo(W - M, footerY - 8);
+          ctx.stroke();
+
+          ctx.fillStyle = '#64748B';
+          ctx.font = '600 15px ' + fontMain;
+          ctx.textBaseline = 'top';
+          ctx.textAlign = 'left';
+          const srcTxt = exp.sourceLabel ? ` • แหล่งข้อมูล: ${exp.sourceLabel}` : '';
+          ctx.fillText(`PEA กฟก.3 • รายงานสถานะ AUC C3${srcTxt}`, M, footerY);
+          ctx.textAlign = 'right';
+          ctx.fillText(`หน้า ${pIdx + 1} / ${totalPages}`, W - M, footerY);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+          const b64 = dataUrl.split(',')[1];
+          const bin = atob(b64);
+          const u8 = new Uint8Array(bin.length);
+          for (let j = 0; j < bin.length; j++) u8[j] = bin.charCodeAt(j);
+          pageJpegs.push({ bytes: u8, width: W, height: H });
+        }
+
+        return { blob: buildPdfFromJpegPages(pageJpegs), pageCount: totalPages };
+      }
+
+      window.__buildCurrentWbsPdf = function () {
+        if (!currentModalWbsExport || !currentModalWbsExport.rows || currentModalWbsExport.rows.length === 0) {
+          return null;
+        }
+        return generateWbsPdfBlob(currentModalWbsExport);
+      };
+
+      window.__exportWbsPdf = async function () {
+        if (!currentModalWbsExport || !currentModalWbsExport.rows || currentModalWbsExport.rows.length === 0) {
+          return null;
+        }
+        const btn = document.getElementById('btnExportWbsPdf');
+        if (btn) {
+          btn.disabled = true;
+          btn.classList.remove('done');
+          btn.textContent = '⏳ กำลังสร้าง PDF...';
+        }
+        await new Promise(r => setTimeout(r, 30));
+
+        try {
+          const { blob, pageCount } = generateWbsPdfBlob(currentModalWbsExport);
+          const sanitize = (s) => String(s || '').replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, '_');
+          const fileName = `WBS_คงเหลือ_${sanitize(currentModalWbsExport.office)}_${sanitize(currentModalWbsExport.critLabel)}.pdf`;
+
+          const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+          let sharedViaNative = false;
+          if (isMobile && typeof File === 'function' && typeof navigator.canShare === 'function' && typeof navigator.share === 'function') {
+            try {
+              const pdfFile = new File([blob], fileName, { type: 'application/pdf' });
+              if (navigator.canShare({ files: [pdfFile] })) {
+                await navigator.share({
+                  title: `รายงาน WBS คงเหลือ — ${currentModalWbsExport.office}`,
+                  text: `${currentModalWbsExport.critLabel} (${currentModalWbsExport.rows.length} งาน)`,
+                  files: [pdfFile]
+                });
+                sharedViaNative = true;
+              }
+            } catch (shareErr) {
+              if (shareErr && shareErr.name === 'AbortError') {
+                sharedViaNative = true;
+              }
+            }
+          }
+
+          if (!sharedViaNative) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+              try { document.body.removeChild(a); } catch (_) {}
+              try { URL.revokeObjectURL(url); } catch (_) {}
+            }, 3000);
+          }
+
+          if (btn) {
+            btn.disabled = false;
+            btn.classList.add('done');
+            btn.textContent = `✓ PDF (${pageCount} หน้า)`;
+            clearTimeout(btn._resetTimer);
+            btn._resetTimer = setTimeout(() => {
+              btn.classList.remove('done');
+              btn.textContent = '📄 แปลงเป็น PDF';
+            }, 2500);
+          }
+          return { fileName, pageCount, byteLength: blob.size };
+        } catch (err) {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = '📄 แปลงเป็น PDF';
+          }
+          alert('❌ สร้างไฟล์ PDF ไม่สำเร็จ: ' + (err && err.message ? err.message : err));
+          return null;
         }
       };
 
