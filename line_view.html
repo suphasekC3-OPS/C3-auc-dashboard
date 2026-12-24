@@ -478,148 +478,6 @@
       color: #FFFFFF;
     }
 
-    .pdf-preview-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 10050;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(3px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-    }
-
-    .pdf-preview-backdrop.open {
-      display: flex;
-    }
-
-    .pdf-preview-card {
-      width: 100%;
-      max-width: 780px;
-      height: 92vh;
-      background: #1E293B;
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
-    }
-
-    .pdf-preview-head {
-      background: linear-gradient(135deg, #312E81, #4C1D95);
-      color: #FFFFFF;
-      padding: 10px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 10px;
-    }
-
-    .pdf-preview-info {
-      min-width: 0;
-      flex: 1 1 200px;
-    }
-
-    .pdf-preview-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      line-height: 1.25;
-    }
-
-    .pdf-preview-sub {
-      font-size: 11px;
-      color: #DDD6FE;
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .pdf-preview-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .pdf-act-btn {
-      height: 30px;
-      padding: 0 11px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-      border: 1px solid transparent;
-    }
-
-    .pdf-act-btn.share {
-      background: linear-gradient(135deg, #10B981, #059669);
-      border-color: #6EE7B7;
-      color: #FFFFFF;
-    }
-
-    .pdf-act-btn.download {
-      background: linear-gradient(135deg, #FACC15, #EAB308);
-      border-color: #FEF08A;
-      color: #422006;
-    }
-
-    .pdf-act-btn.close {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.3);
-      color: #FFFFFF;
-      width: 30px;
-      padding: 0;
-      justify-content: center;
-      font-size: 14px;
-    }
-
-    .pdf-preview-body {
-      flex: 1;
-      overflow: auto;
-      padding: 14px 12px 24px;
-      background: #334155;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .pdf-page-wrap {
-      width: 100%;
-      max-width: 680px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .pdf-page-tag {
-      background: rgba(15, 23, 42, 0.72);
-      color: #E2E8F0;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 999px;
-    }
-
-    .pdf-page-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      background: #FFFFFF;
-      border-radius: 6px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
-    }
-
     .wbs-modal-close {
       background: rgba(255, 255, 255, 0.18);
       border: 1px solid rgba(255, 255, 255, 0.3);
@@ -1059,7 +917,7 @@
         </div>
         <div class="wbs-modal-actions">
           <button type="button" class="wbs-modal-pdf-btn" id="btnExportWbsPdf" onclick="window.__exportWbsPdf()"
-            title="ดูตัวอย่างไฟล์ PDF และแชร์หรือดาวน์โหลดรายการงานคงเหลือชุดนี้">📤 แชร์ไฟล์ PDF</button>
+            title="สร้างและแชร์ไฟล์ PDF รายการงานคงเหลือชุดนี้">📤 แชร์ไฟล์ PDF</button>
           <button type="button" class="wbs-modal-close" aria-label="ปิดหน้าต่าง"
             onclick="window.__closeWbsModal()">✕</button>
         </div>
@@ -1069,31 +927,10 @@
     </div>
   </div>
 
-  <div id="wbsPdfPreviewModal" class="pdf-preview-backdrop" role="dialog" aria-modal="true"
-    aria-labelledby="pdfPreviewTitle">
-    <div class="pdf-preview-card">
-      <div class="pdf-preview-head">
-        <div class="pdf-preview-info">
-          <div class="pdf-preview-title" id="pdfPreviewTitle">📄 ตัวอย่างไฟล์ PDF</div>
-          <div class="pdf-preview-sub" id="pdfPreviewSub">-</div>
-        </div>
-        <div class="pdf-preview-actions">
-          <button type="button" class="pdf-act-btn share" id="btnSharePreviewPdf"
-            onclick="window.__sharePreviewPdf()">📤 แชร์ไฟล์ PDF</button>
-          <button type="button" class="pdf-act-btn download" id="btnDownloadPreviewPdf"
-            onclick="window.__downloadPreviewPdf()">⬇️ ดาวน์โหลด</button>
-          <button type="button" class="pdf-act-btn close" aria-label="ปิดตัวอย่าง PDF"
-            onclick="window.__closePdfPreviewModal()">✕</button>
-        </div>
-      </div>
-      <div class="pdf-preview-body" id="wbsPdfPreviewBody"></div>
-    </div>
-  </div>
-
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261224_1440';
+      const LV_BUILD_VERSION = '20261224_1445';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -1103,7 +940,6 @@
       let wbsBustTs = Date.now();
       let wbsDataSourceLabel = '';
       let currentModalWbsExport = null;
-      let currentPdfPreviewData = null;
       let lastSyncStamp = '';
       let lastDataFetchAt = 0;
       let isCheckingAppUpdate = false;
@@ -1857,7 +1693,6 @@
         const printStamp = `${pad2(nowD.getDate())}/${pad2(nowD.getMonth() + 1)}/${nowD.getFullYear() + 543} ${pad2(nowD.getHours())}:${pad2(nowD.getMinutes())} น.`;
         const totalPages = pages.length;
         const pageJpegs = [];
-        const pageDataUrls = [];
 
         // Pass 2: render each page to JPEG
         for (let pIdx = 0; pIdx < totalPages; pIdx++) {
@@ -2024,10 +1859,9 @@
           const u8 = new Uint8Array(bin.length);
           for (let j = 0; j < bin.length; j++) u8[j] = bin.charCodeAt(j);
           pageJpegs.push({ bytes: u8, width: W, height: H });
-          pageDataUrls.push(dataUrl);
         }
 
-        return { blob: buildPdfFromJpegPages(pageJpegs), pageCount: totalPages, pageDataUrls };
+        return { blob: buildPdfFromJpegPages(pageJpegs), pageCount: totalPages };
       }
 
       window.__buildCurrentWbsPdf = function () {
@@ -2051,51 +1885,6 @@
         }, 3000);
       }
 
-      window.__closePdfPreviewModal = function () {
-        const pm = document.getElementById('wbsPdfPreviewModal');
-        if (pm) pm.classList.remove('open');
-      };
-
-      window.__downloadPreviewPdf = function () {
-        if (!currentPdfPreviewData || !currentPdfPreviewData.blob) return false;
-        triggerBlobDownload(currentPdfPreviewData.blob, currentPdfPreviewData.fileName);
-        const b = document.getElementById('btnDownloadPreviewPdf');
-        if (b) {
-          b.textContent = '✓ ดาวน์โหลดแล้ว';
-          clearTimeout(b._t);
-          b._t = setTimeout(() => { b.textContent = '⬇️ ดาวน์โหลด'; }, 2200);
-        }
-        return true;
-      };
-
-      window.__sharePreviewPdf = async function () {
-        if (!currentPdfPreviewData || !currentPdfPreviewData.blob) return false;
-        const { blob, fileName, office, critLabel, jobCount } = currentPdfPreviewData;
-        const shareBtn = document.getElementById('btnSharePreviewPdf');
-        if (typeof File === 'function' && typeof navigator.canShare === 'function' && typeof navigator.share === 'function') {
-          try {
-            const pdfFile = new File([blob], fileName, { type: 'application/pdf' });
-            if (navigator.canShare({ files: [pdfFile] })) {
-              await navigator.share({
-                title: `รายงาน WBS คงเหลือ — ${office}`,
-                text: `${critLabel} (${jobCount} งาน)`,
-                files: [pdfFile]
-              });
-              if (shareBtn) {
-                shareBtn.textContent = '✓ แชร์แล้ว';
-                clearTimeout(shareBtn._t);
-                shareBtn._t = setTimeout(() => { shareBtn.textContent = '📤 แชร์ไฟล์ PDF'; }, 2200);
-              }
-              return true;
-            }
-          } catch (shareErr) {
-            if (shareErr && shareErr.name === 'AbortError') return false;
-          }
-        }
-        // Fallback: download file directly if navigator.share({ files }) not supported
-        return window.__downloadPreviewPdf();
-      };
-
       window.__exportWbsPdf = async function () {
         if (!currentModalWbsExport || !currentModalWbsExport.rows || currentModalWbsExport.rows.length === 0) {
           return null;
@@ -2106,57 +1895,50 @@
           btn.classList.remove('done');
           btn.textContent = '⏳ กำลังสร้าง PDF...';
         }
-        await new Promise(r => setTimeout(r, 30));
 
         try {
-          const { blob, pageCount, pageDataUrls } = generateWbsPdfBlob(currentModalWbsExport);
+          const { blob, pageCount } = generateWbsPdfBlob(currentModalWbsExport);
           const sanitize = (s) => String(s || '').replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, '_');
           const fileName = `WBS_คงเหลือ_${sanitize(currentModalWbsExport.office)}_${sanitize(currentModalWbsExport.critLabel)}.pdf`;
-          const kbText = Math.max(1, Math.round(blob.size / 1024)).toLocaleString('th-TH');
 
-          currentPdfPreviewData = {
-            blob,
-            fileName,
-            pageCount,
-            office: currentModalWbsExport.office,
-            critLabel: currentModalWbsExport.critLabel,
-            jobCount: currentModalWbsExport.rows.length
-          };
-
-          const titleEl = document.getElementById('pdfPreviewTitle');
-          const subEl = document.getElementById('pdfPreviewSub');
-          const bodyEl = document.getElementById('wbsPdfPreviewBody');
-          if (titleEl) titleEl.textContent = `📄 ตัวอย่างไฟล์ PDF — ${currentModalWbsExport.office}`;
-          if (subEl) subEl.textContent = `${fileName} • ${pageCount} หน้า (${kbText} KB)`;
-          if (bodyEl) {
-            bodyEl.innerHTML = pageDataUrls.map((src, idx) => `
-              <div class="pdf-page-wrap">
-                <span class="pdf-page-tag">หน้าที่ ${idx + 1} / ${pageCount}</span>
-                <img class="pdf-page-img" src="${src}" alt="PDF Page ${idx + 1}" />
-              </div>
-            `).join('');
-            bodyEl.scrollTop = 0;
+          let sharedViaNative = false;
+          if (typeof File === 'function' && typeof navigator.canShare === 'function' && typeof navigator.share === 'function') {
+            try {
+              const pdfFile = new File([blob], fileName, { type: 'application/pdf' });
+              if (navigator.canShare({ files: [pdfFile] })) {
+                await navigator.share({
+                  title: `รายงาน WBS คงเหลือ — ${currentModalWbsExport.office}`,
+                  text: `${currentModalWbsExport.critLabel} (${currentModalWbsExport.rows.length} งาน)`,
+                  files: [pdfFile]
+                });
+                sharedViaNative = true;
+              }
+            } catch (shareErr) {
+              if (shareErr && shareErr.name === 'AbortError') {
+                if (btn) {
+                  btn.disabled = false;
+                  btn.textContent = '📤 แชร์ไฟล์ PDF';
+                }
+                return { fileName, pageCount, byteLength: blob.size, cancelled: true };
+              }
+            }
           }
 
-          const shareBtn = document.getElementById('btnSharePreviewPdf');
-          if (shareBtn) shareBtn.textContent = '📤 แชร์ไฟล์ PDF';
-          const dlBtn = document.getElementById('btnDownloadPreviewPdf');
-          if (dlBtn) dlBtn.textContent = '⬇️ ดาวน์โหลด';
-
-          const pm = document.getElementById('wbsPdfPreviewModal');
-          if (pm) pm.classList.add('open');
+          if (!sharedViaNative) {
+            triggerBlobDownload(blob, fileName);
+          }
 
           if (btn) {
             btn.disabled = false;
             btn.classList.add('done');
-            btn.textContent = `✓ PDF (${pageCount} หน้า)`;
+            btn.textContent = sharedViaNative ? '✓ แชร์แล้ว' : `✓ ดาวน์โหลดแล้ว (${pageCount} หน้า)`;
             clearTimeout(btn._resetTimer);
             btn._resetTimer = setTimeout(() => {
               btn.classList.remove('done');
               btn.textContent = '📤 แชร์ไฟล์ PDF';
-            }, 2500);
+            }, 2200);
           }
-          return { fileName, pageCount, byteLength: blob.size, previewOpened: true };
+          return { fileName, pageCount, byteLength: blob.size, sharedViaNative };
         } catch (err) {
           if (btn) {
             btn.disabled = false;
@@ -2167,12 +1949,6 @@
         }
       };
 
-      const pdfPreviewBackdrop = document.getElementById('wbsPdfPreviewModal');
-      if (pdfPreviewBackdrop) {
-        pdfPreviewBackdrop.addEventListener('click', (e) => {
-          if (e.target === pdfPreviewBackdrop) window.__closePdfPreviewModal();
-        });
-      }
       const wbsBackdrop = document.getElementById('wbsDetailModal');
       if (wbsBackdrop) {
         wbsBackdrop.addEventListener('click', (e) => {
@@ -2180,14 +1956,7 @@
         });
       }
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          const pm = document.getElementById('wbsPdfPreviewModal');
-          if (pm && pm.classList.contains('open')) {
-            window.__closePdfPreviewModal();
-          } else {
-            window.__closeWbsModal();
-          }
-        }
+        if (e.key === 'Escape') window.__closeWbsModal();
       });
 
       async function checkLineViewAutoUpdate() {

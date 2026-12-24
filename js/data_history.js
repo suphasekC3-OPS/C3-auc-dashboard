@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_wbs_direct_share_pdf_dec24',
+      timestamp: '2026-12-24 14:45:00',
+      timestampTh: '24 ธ.ค. 2569, 14:45 น.',
+      type: 'EDIT',
+      typeBadge: 'นำหน้าตัวอย่าง PDF ออกและใช้ปุ่มแชร์ PDF ตรง',
+      badgeClass: 'badge-type-edit',
+      title: 'ยกเลิกหน้าตัวอย่าง PDF (#wbsPdfPreviewModal) และให้ปุ่ม "📤 แชร์ไฟล์ PDF" ในหน้าต่างงานคงเหลือเรียกแชร์/ดาวน์โหลดทันที',
+      targetSubject: 'ปุ่ม #btnExportWbsPdf ในหน้าต่างงานคงเหลือ WBS (line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'นำหน้าต่าง #wbsPdfPreviewModal และ CSS/HTML ที่เกี่ยวข้องออกตามคำสั่งผู้ใช้งาน แล้วนำคำสั่งจากปุ่มแชร์ (navigator.share({ files }) พร้อม fallback triggerBlobDownload) มาทำงานตรงจากปุ่ม "📤 แชร์ไฟล์ PDF" บนหน้าต่างงานคงเหลือทันทีโดยไม่รอ async ก่อนเรียก navigator.share เพื่อรักษา User Gesture บนมือถือ พร้อมตั้ง LV_BUILD_VERSION = \'20261224_1445\'',
+      details: '• line_view.html: ลบ #wbsPdfPreviewModal และ __sharePreviewPdf/__downloadPreviewPdf, ปรับ __exportWbsPdf() ให้สร้าง PDF แบบ synchronous แล้วเรียก navigator.share({ files: [pdfFile] }) ทันที (fallback ดาวน์โหลดไฟล์เมื่อไม่รองรับ), ตั้ง LV_BUILD_VERSION = \'20261224_1445\'\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261224_1445',
+      sourceFile: 'คำสั่งผู้ใช้งาน: หน้านี้ไม่ต้องมีแล้ว ให้ใช้ปุ่มแชร์แทนตามคำสั่งแบบหน้านี้ที่กดแชร์',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_line_wbs_share_pdf_btn_dec24',
       timestamp: '2026-12-24 14:40:00',
       timestampTh: '24 ธ.ค. 2569, 14:40 น.',
