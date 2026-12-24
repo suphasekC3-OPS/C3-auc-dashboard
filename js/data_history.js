@@ -95,9 +95,9 @@
       groupNo: '04',
       name: '04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx',
       category: 'SAP ZBUDR064 & Costs',
-      importDate: '2026-12-23 09:55:00',
-      importDateTh: '23 ธ.ค. 2569, 09:55 น.',
-      lastModifiedTh: '23 ธ.ค. 2569, 09:47 น. (ไฟล์ล่าสุด)',
+      importDate: '2026-12-24 10:03:00',
+      importDateTh: '24 ธ.ค. 2569, 10:03 น.',
+      lastModifiedTh: '24 ธ.ค. 2569, 09:46 น. (ไฟล์ล่าสุด)',
       sizeText: '202.5 KB',
       recordCount: 1205,
       status: 'active',
@@ -527,7 +527,7 @@
       role: 'จัดเก็บข้อมูลหลักงาน WBS (ไฟล์ 03 ฐาน พ.ย. 69 + 04 + 05 + 06 + Google Sheet)',
       recordsCount: '1,205 รายการ (41 คอลัมน์)',
       fileSize: '1.41 MB',
-      updatedAt: '23 ธ.ค. 2569, 09:55 น.',
+      updatedAt: '24 ธ.ค. 2569, 10:03 น.',
       status: '100% ฐานข้อมูลอัปเดตล่าสุด',
       variable: 'window.AUC_WBS_REMAINING_DATA'
     },
@@ -657,6 +657,22 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_update_f04_dec24',
+      timestamp: '2026-12-24 10:03:00',
+      timestampTh: '24 ธ.ค. 2569, 10:03 น.',
+      type: 'IMPORT',
+      typeBadge: 'อัปเดตไฟล์ 04 WBS (24 ธ.ค. 69)',
+      badgeClass: 'badge-type-import',
+      title: 'อัปเดตข้อมูลสถานะ SAP & % เบิกจ่ายจากไฟล์ 04 WBS ZBUDR064 ล่าสุด (24 ธ.ค. 69, 09:46 น.)',
+      targetSubject: 'ฐานข้อมูลงาน WBS คงเหลือ (js/data_wbs.js) และป้ายวันที่สถานะ SAP ครบทุกจุดในระบบ',
+      storageFile: 'js/data_wbs.js, js/wbs.js, js/materials.js, line_view.html, index.html, js/data_history.js',
+      changeSummary: 'ผสานข้อมูลไฟล์ 04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx (แก้ไข 24 ธ.ค. 2569 09:46 น., 202.5 KB, 1,206 แถว จับคู่ตรง 1,205/1,205 งาน) พบเปลี่ยนสถานะ SAP 32 งาน (สถานะเต็ม 33 งาน) | CLSD F4 เพิ่มจาก 49 -> 72 งาน (+23 งาน / +3.58 ลบ.) | CLSD F2 เพิ่มจาก 10 -> 12 งาน (+2 งาน / +1.98 ลบ.)',
+      details: '• สำรองข้อมูลเดิมที่ scratch/data_wbs.bak_before_f4_dec24.js\n• จับคู่ WBS 1,205/1,205 (Unmatched=0), สถานะย่อเปลี่ยน 32 งาน (สถานะเต็ม 33 งาน), %เบิกพัสดุเปลี่ยน 45 งาน, %เบิก คชจ. เปลี่ยน 21 งาน, คชจ.หน้างานอื่นๆ เปลี่ยน 21 งาน\n• การเปลี่ยนสถานะ: TECO D2->CLSD F4 (14), TECO D3->CLSD F4 (9), REL C1->TECO D2 (2), TECO D2->TECO D3 (2), TECO D2->TECO F4 (2), TECO D3->CLSD F2 (1), TECO D3->TECO D2 (1), REL C1->CLSD F2 (1)\n• รวม CLSD F4: 72 งาน (17,411,755.99 บ.) | CLSD F2: 12 งาน (3,564,986.64 บ.)\n• อัปเดตวันที่ไฟล์ 04 เป็น 24 ธ.ค. 69 / 09:46 น. ครบทุกจุด: #wbsHeaderDatesPlain, #wbsKpiSapDateText, .bar-sap-date-plain, .th-sub-date-text, .pill-file-04, js/materials.js, #dataHistoryBadge (24 ธ.ค.), Model View และ Cache Buster (?v=20261224_1003)',
+      sourceFile: '04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx (24 ธ.ค. 2569 09:46 น.)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
     {
       id: 'log_000_line_wbs_from_index_sync_dec23',
       timestamp: '2026-12-23 11:50:00',
@@ -1804,7 +1820,7 @@
           <div class="dh-stat-card">
             <div class="dh-stat-icon" style="background:rgba(139,92,246,0.15); color:#A78BFA;">📅</div>
             <div class="dh-stat-body">
-              <div class="dh-stat-val">23 ธ.ค. 2569</div>
+              <div class="dh-stat-val">24 ธ.ค. 2569</div>
               <div class="dh-stat-label">นำเข้าข้อมูล WBS &amp; พัสดุล่าสุด</div>
               <div class="dh-stat-sub">1,205 รายการ WBS (ผสานไฟล์ 03, 04, 05, 06, 07, 08)</div>
             </div>
@@ -1813,7 +1829,7 @@
           <div class="dh-stat-card">
             <div class="dh-stat-icon" style="background:rgba(245,158,11,0.15); color:#FBBF24;">🛠️</div>
             <div class="dh-stat-body">
-              <div class="dh-stat-val">23 ธ.ค. 2569</div>
+              <div class="dh-stat-val">24 ธ.ค. 2569</div>
               <div class="dh-stat-label">แก้ไขข้อมูล / ตัวกรองล่าสุด</div>
               <div class="dh-stat-sub">อัปเดตไฟล์ 01 เดือน พ.ย. และไฟล์ 03-08 (1,205 งาน / 33,212 รายการพัสดุ)</div>
             </div>
@@ -1892,7 +1908,7 @@
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_04', 'source')">
                     <div class="dh-node-badge" style="background:#8B5CF6;">ไฟล์ 04</div>
                     <div class="dh-node-title">ZBUDR064 (%พัสดุ/สถานะ SAP)</div>
-                    <div class="dh-node-meta">นำเข้า: 23 ธ.ค. 69 • 202.5 KB</div>
+                    <div class="dh-node-meta">นำเข้า: 24 ธ.ค. 69 • 202.5 KB</div>
                   </div>
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_06', 'source')">
                     <div class="dh-node-badge" style="background:#F59E0B;">ไฟล์ 06</div>

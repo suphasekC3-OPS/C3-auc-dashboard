@@ -681,7 +681,7 @@
         wbsLoaderPromise = new Promise((resolve, reject) => {
           const s = document.createElement('script');
           s.charset = 'utf-8';
-          s.src = 'js/data_wbs.js?v=20261223_0955&cb=' + encodeURIComponent(String(wbsBustTs));
+          s.src = 'js/data_wbs.js?v=20261224_1003&cb=' + encodeURIComponent(String(wbsBustTs));
           s.onload = () => {
             if (Array.isArray(window.AUC_WBS_REMAINING_DATA)) {
               resolve(window.AUC_WBS_REMAINING_DATA);
