@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_pdf_preview_before_share_dec24',
+      timestamp: '2026-12-24 14:32:00',
+      timestampTh: '24 ธ.ค. 2569, 14:32 น.',
+      type: 'EDIT',
+      typeBadge: 'เพิ่มหน้าต่างแสดงตัวอย่าง PDF ก่อนแชร์/ดาวน์โหลด',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับปุ่ม "📄 แปลงเป็น PDF" ใน line_view.html ให้แสดงหน้าต่างตัวอย่างไฟล์ PDF ครบทุกหน้าก่อนกดแชร์หรือดาวน์โหลด',
+      targetSubject: 'หน้าต่างตัวอย่าง PDF (#wbsPdfPreviewModal ใน line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'เพิ่มหน้าต่างแสดงตัวอย่างไฟล์ PDF (#wbsPdfPreviewModal) เมื่อกดปุ่ม "📄 แปลงเป็น PDF" เพื่อแสดงภาพทุกหน้าของไฟล์ PDF ที่สร้างจริงให้ตรวจสอบก่อน พร้อมปุ่ม "📤 แชร์ไฟล์ PDF" และ "⬇️ ดาวน์โหลด" ในส่วนหัว (รองรับทั้งมือถือและคอมพิวเตอร์)',
+      details: '• line_view.html: เพิ่ม CSS/HTML #wbsPdfPreviewModal, คืนค่า pageDataUrls จาก generateWbsPdfBlob(), แยก __sharePreviewPdf() และ __downloadPreviewPdf(), พร้อมอัปเดต LV_BUILD_VERSION = \'20261224_1432\'\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261224_1432',
+      sourceFile: 'คำสั่งผู้ใช้งาน: กดแปลง pdf แล้ว อยากให้แสดงเป็นไฟล์ pdf ก่อนแชร์',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_line_open_external_browser_dec24',
       timestamp: '2026-12-24 14:25:00',
       timestampTh: '24 ธ.ค. 2569, 14:25 น.',
