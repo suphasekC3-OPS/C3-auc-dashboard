@@ -355,9 +355,9 @@
       groupNo: '01',
       name: '01 รายงาน AUC เดือน 11พ.ย. 69 (3.3teco).xlsx',
       category: 'Monthly AUC Executive Report',
-      importDate: '2026-12-22 10:30:00',
-      importDateTh: '22 ธ.ค. 2569, 10:30 น.',
-      lastModifiedTh: '22 ธ.ค. 2569, 09:41 น.',
+      importDate: '2026-12-25 11:34:00',
+      importDateTh: '25 ธ.ค. 2569, 11:34 น.',
+      lastModifiedTh: '25 ธ.ค. 2569, 11:32 น.',
       sizeText: '43.8 KB',
       recordCount: 368,
       status: 'active',
@@ -577,7 +577,7 @@
       role: 'ฐานข้อมูลสรุปผลงานระดับผู้บริหารเดือน พ.ย. 2569 (8 เกณฑ์วัด, 3.3 TECO D2 = 100%, คงเหลือ 1,205 งาน)',
       recordsCount: '368 รายการ',
       fileSize: '193.1 KB',
-      updatedAt: '22 ธ.ค. 2569, 10:30 น.',
+      updatedAt: '25 ธ.ค. 2569, 11:34 น.',
       status: 'Active Month',
       variable: 'window.AUC_DATA_NOV'
     },
@@ -657,6 +657,22 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_update_f01_nov_dec25',
+      timestamp: '2026-12-25 11:34:00',
+      timestampTh: '25 ธ.ค. 2569, 11:34 น.',
+      type: 'IMPORT',
+      typeBadge: 'อัปเดตไฟล์ 01 เดือน พ.ย. 69 (25 ธ.ค. 69)',
+      badgeClass: 'badge-type-import',
+      title: 'อัปเดตข้อมูลไฟล์ 01 รายงาน AUC เดือน 11พ.ย. 69 ล่าสุด (25 ธ.ค. 69, 11:32 น.)',
+      targetSubject: 'ฐานข้อมูลสรุปรายเดือน พ.ย. 2569 (js/data_nov.js) และประวัติระบบ (js/data_history.js)',
+      storageFile: 'js/data_nov.js, index.html, js/data_history.js',
+      changeSummary: 'นำเข้าและสร้างไฟล์ js/data_nov.js จาก "01 รายงาน AUC เดือน 11พ.ย. 69 (3.3teco).xlsx" (แก้ไข 25 ธ.ค. 2569 11:32:27 น., 43.8 KB, 368 แถว) พบแก้ไขค่าที่เปลี่ยน 1 รายการ คือ ข้อ 1.2 งบ I,P ก่อนปี 68 กฟส.ศรีประจันต์ ปรับ totalValue และ closedValue จาก -149,193.47 เป็น +149,193.47 บาท',
+      details: 'แหล่งข้อมูล: 01 รายงาน AUC เดือน 11พ.ย. 69 (3.3teco).xlsx (44,852 ไบต์ / 43.8 KB, แก้ไขล่าสุด 2026-12-25 11:32:27) | สร้างไฟล์ js/data_nov.js (197,781 ไบต์ / 193.1 KB, 368 รายการ, 328 แถว กฟฟ. + 40 แถวสรุป) | ยอดรวม กฟฟ. ปิดแล้ว 8,996/10,201 งาน (1,893,386,251.33/2,355,329,703.59 บ.), คงเหลือ 1,205 งาน (461,939,519.26 บ.) | รายการเปลี่ยนแปลง: id 58 ข้อ 1.2 งบ I , P ก่อนปี 68 (สุพรรณบุรี / กฟส.ศรีประจันต์) เปลี่ยน totalValue และ closedValue จาก -149,193.47 เป็น 149,193.47 บ. (remainingValue คงเดิม 0 บ.) | สำรองเดิมที่ scratch/data_nov.bak_before_dec25.js และอัปเดต Cache Busters ?v=20261225_1134',
+      sourceFile: '01 รายงาน AUC เดือน 11พ.ย. 69 (3.3teco).xlsx (25 ธ.ค. 2569, 11:32 น.)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
     {
       id: 'log_000_line_wbs_sap_pill_job_unit_dec25',
       timestamp: '2026-12-25 10:28:00',
