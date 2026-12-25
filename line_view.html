@@ -400,6 +400,7 @@
     .wbs-modal-card {
       width: 100%;
       max-width: 720px;
+      height: min(84vh, 620px);
       max-height: 88vh;
       background: #FFFFFF;
       border-radius: 14px;
@@ -533,48 +534,27 @@
       border-radius: 999px;
       font-family: inherit;
       font-size: 10.5px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
       border: 1px solid #CBD5E1;
       background: #F8FAFC;
       color: #334155;
-      transition: all 0.14s ease;
-    }
-
-    .wbs-sap-filter-pill.rel {
-      background: #EFF6FF;
-      border-color: #93C5FD;
-      color: #1E40AF;
-    }
-
-    .wbs-sap-filter-pill.teco {
-      background: #FFFBEB;
-      border-color: #FCD34D;
-      color: #92400E;
-    }
-
-    .wbs-sap-filter-pill.other {
-      background: #F1F5F9;
-      border-color: #CBD5E1;
-      color: #475569;
+      transition: opacity 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease;
     }
 
     .wbs-sap-filter-pill.active {
-      background: #4C1D95 !important;
-      border-color: #4C1D95 !important;
-      color: #FFFFFF !important;
-      box-shadow: 0 2px 5px rgba(76, 29, 149, 0.28);
+      box-shadow: 0 0 0 2px #3B0764, 0 3px 8px rgba(59, 7, 100, 0.32);
+      transform: translateY(-1px);
     }
 
-    .wbs-sap-filter-pill.rel.active {
-      background: #1D4ED8 !important;
-      border-color: #1E40AF !important;
+    .wbs-sap-filter-pill.dimmed {
+      opacity: 0.42;
     }
 
-    .wbs-sap-filter-pill.teco.active {
-      background: #D97706 !important;
-      border-color: #B45309 !important;
+    .wbs-sap-filter-pill:hover {
+      opacity: 1;
+      filter: brightness(1.04);
     }
 
     .wbs-sap-reset-btn {
@@ -1038,7 +1018,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261225_0838';
+      const LV_BUILD_VERSION = '20261225_0848';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -1130,11 +1110,88 @@
         return wc === cl;
       }
 
-      function sapPillClass(sap) {
-        const u = String(sap || '').toUpperCase();
-        if (u.includes('TECO')) return 'teco';
-        if (u.includes('REL')) return 'rel';
-        return 'other';
+      function getSapSegmentStyle(sap, critLabel) {
+        const s = String(sap || '').toUpperCase().trim();
+        const m = s.match(/^([A-Z]{3,4})\s*([A-Z])?(\d+)?/);
+        const cat = m ? m[1] : (s.startsWith('CLSD') ? 'CLSD' : (s.startsWith('TECO') ? 'TECO' : 'REL'));
+        const letter = m && m[2] ? m[2] : (s.match(/([A-Z])\s*0*\d*\s*$/) || [])[1] || '';
+        const numMatch = s.match(/(\d+)\s*$/);
+        const num = numMatch ? parseInt(numMatch[1], 10) : 0;
+        const cStr = String(critLabel || '').trim();
+        const isCrit4 = (cStr.startsWith('4') || cStr.toUpperCase().includes('C02'));
+
+        if (cat === 'CLSD') {
+          const isTargetF4 = (s === 'CLSD F4' || s.includes('F4'));
+          const isTargetF2 = isCrit4 && (s === 'CLSD F2' || s.includes('F2'));
+          if (isTargetF4 || isTargetF2) {
+            return { bgTop: '#48D0A2', bgBottom: '#10B981', stroke: '#A1FCDB', textColor: '#022C22', hasPattern: true, cat: 'CLSD' };
+          }
+          return { bgTop: '#059669', bgBottom: '#047857', stroke: '#10B981', textColor: '#FFFFFF', hasPattern: false, cat: 'CLSD' };
+        }
+        if (cat === 'TECO') {
+          if (letter >= 'F') return { bgTop: '#D97706', bgBottom: '#B45309', stroke: '#B45309', textColor: '#FFFFFF', hasPattern: false, cat: 'TECO' };
+          if (letter === 'E') return { bgTop: '#EAB308', bgBottom: '#D97706', stroke: '#D97706', textColor: '#FFFFFF', hasPattern: false, cat: 'TECO' };
+          if (letter === 'D') {
+            const isD2 = (num === 2 || s.includes('D2'));
+            return {
+              bgTop: num >= 5 ? '#F59E0B' : '#FBBF24',
+              bgBottom: num >= 5 ? '#D97706' : '#F59E0B',
+              stroke: isD2 ? '#FDE047' : '#F59E0B',
+              textColor: '#451A03',
+              hasPattern: isD2,
+              cat: 'TECO'
+            };
+          }
+          if (letter === 'C') return { bgTop: '#FDE047', bgBottom: '#FACC15', stroke: '#EAB308', textColor: '#713F12', hasPattern: false, cat: 'TECO' };
+          return { bgTop: '#FEF08A', bgBottom: '#FDE047', stroke: '#FACC15', textColor: '#713F12', hasPattern: false, cat: 'TECO' };
+        }
+        if (cat === 'REL') {
+          if (letter >= 'F') return { bgTop: '#991B1B', bgBottom: '#7F1D1D', stroke: '#991B1B', textColor: '#FFFFFF', hasPattern: false, cat: 'REL' };
+          if (letter === 'D') {
+            return { bgTop: num >= 2 ? '#B91C1C' : '#DC2626', bgBottom: num >= 2 ? '#991B1B' : '#B91C1C', stroke: '#DC2626', textColor: '#FFFFFF', hasPattern: false, cat: 'REL' };
+          }
+          if (letter === 'C') {
+            if (num >= 4) return { bgTop: '#EF4444', bgBottom: '#DC2626', stroke: '#EF4444', textColor: '#FFFFFF', hasPattern: false, cat: 'REL' };
+            const isC3 = (num === 3 || s.includes('C3'));
+            return { bgTop: '#F87171', bgBottom: '#EF4444', stroke: isC3 ? '#FCA5A5' : '#F87171', textColor: '#FFFFFF', hasPattern: isC3, cat: 'REL' };
+          }
+          return { bgTop: '#FCA5A5', bgBottom: '#F87171', stroke: '#FCA5A5', textColor: '#7F1D1D', hasPattern: false, cat: 'REL' };
+        }
+        return { bgTop: '#E2E8F0', bgBottom: '#CBD5E1', stroke: '#94A3B8', textColor: '#334155', hasPattern: false, cat: 'OTHER' };
+      }
+
+      function getSapBadgeInlineStyle(sap, critLabel) {
+        const st = getSapSegmentStyle(sap, critLabel);
+        if (st.hasPattern) {
+          if (st.cat === 'CLSD') {
+            return `background: repeating-linear-gradient(45deg, #48D0A2, #48D0A2 3px, #10B981 3px, #10B981 6px); color: #022C22; border-color: #A1FCDB;`;
+          }
+          if (st.cat === 'TECO') {
+            return `background: repeating-linear-gradient(45deg, #FBBF24, #FBBF24 3px, #F59E0B 3px, #F59E0B 6px); color: #451A03; border-color: #FDE047;`;
+          }
+          return `background: repeating-linear-gradient(45deg, #F87171, #F87171 3px, #EF4444 3px, #EF4444 6px); color: #FFFFFF; border-color: #FCA5A5;`;
+        }
+        return `background: linear-gradient(135deg, ${st.bgTop}, ${st.bgBottom}); color: ${st.textColor}; border-color: ${st.stroke};`;
+      }
+
+      function compareSapStatusLikeChart(sapA, sapB) {
+        const rankOf = (s) => {
+          const u = String(s || '').toUpperCase().trim();
+          if (u.startsWith('CLSD') || u.includes('CLSD')) return 0;
+          if (u.startsWith('TECO') || u.includes('TECO')) return 1;
+          if (u.startsWith('REL') || u.includes('REL')) return 2;
+          return 3;
+        };
+        const rA = rankOf(sapA), rB = rankOf(sapB);
+        if (rA !== rB) return rA - rB;
+        const subOf = (s) => {
+          const m = String(s || '').toUpperCase().match(/([A-Z])\s*(\d+)\s*$/);
+          return m ? { l: m[1], n: parseInt(m[2], 10) } : { l: '', n: -1 };
+        };
+        const a = subOf(sapA), b = subOf(sapB);
+        if (a.l !== b.l) return a.l < b.l ? 1 : -1;
+        if (a.n !== b.n) return b.n - a.n;
+        return String(sapA).localeCompare(String(sapB), 'th');
       }
 
       function resolveGasUrl() {
@@ -1570,7 +1627,7 @@
           });
           const sapGroups = Object.keys(sapCountMap)
             .map(sap => ({ sap, count: sapCountMap[sap] }))
-            .sort((a, b) => (b.count - a.count) || a.sap.localeCompare(b.sap));
+            .sort((a, b) => compareSapStatusLikeChart(a.sap, b.sap));
 
           currentModalWbsState = {
             office: selectedOffice,
@@ -1579,7 +1636,7 @@
             isAllRegion: isAllRegion,
             baseRows: filtered,
             sapGroups: sapGroups,
-            selectedSaps: new Set()
+            selectedSap: ''
           };
 
           renderWbsModalFilteredView();
@@ -1592,17 +1649,14 @@
       window.__toggleWbsSapFilter = function (sapVal) {
         if (!currentModalWbsState) return;
         const val = String(sapVal || '').trim() || '-';
-        if (currentModalWbsState.selectedSaps.has(val)) {
-          currentModalWbsState.selectedSaps.delete(val);
-        } else {
-          currentModalWbsState.selectedSaps.add(val);
-        }
+        // เลือกได้ทีละ 1 สถานะ (กดซ้ำสถานะเดิมเพื่อยกเลิกกลับทั้งหมด)
+        currentModalWbsState.selectedSap = (currentModalWbsState.selectedSap === val) ? '' : val;
         renderWbsModalFilteredView();
       };
 
       window.__resetWbsSapFilter = function () {
         if (!currentModalWbsState) return;
-        currentModalWbsState.selectedSaps.clear();
+        currentModalWbsState.selectedSap = '';
         renderWbsModalFilteredView();
       };
 
@@ -1614,16 +1668,16 @@
         const bodyEl = document.getElementById('wbsModalBody');
         const pdfBtn = document.getElementById('btnExportWbsPdf');
 
-        const activeSaps = st.selectedSaps;
-        const isFiltered = activeSaps.size > 0;
+        const activeSap = st.selectedSap || '';
+        const isFiltered = Boolean(activeSap);
         const visibleRows = isFiltered
-          ? st.baseRows.filter(w => activeSaps.has(String(w.statusSap || '-').trim() || '-'))
+          ? st.baseRows.filter(w => (String(w.statusSap || '-').trim() || '-') === activeSap)
           : st.baseRows;
 
         const totalAuc = visibleRows.reduce((acc, w) => acc + (Number(w.cn41ActualCost) || 0), 0);
         const sumElTag = wbsDataSourceLabel ? `<span>แหล่งข้อมูล: <b>${escapeHtml(wbsDataSourceLabel)}</b></span>` : '';
         const filterNote = isFiltered
-          ? `<span>กรองสถานะ: <b>${escapeHtml(Array.from(activeSaps).join(', '))}</b></span>`
+          ? `<span>กรองสถานะ: <b>${escapeHtml(activeSap)}</b></span>`
           : '';
 
         if (sumEl) {
@@ -1638,10 +1692,11 @@
 
         if (filterBarEl) {
           const pillsHtml = st.sapGroups.map(g => {
-            const cls = sapPillClass(g.sap);
-            const activeCls = activeSaps.has(g.sap) ? 'active' : '';
+            const isActive = (activeSap === g.sap);
+            const stateCls = isActive ? 'active' : (isFiltered ? 'dimmed' : '');
+            const styleAttr = getSapBadgeInlineStyle(g.sap, st.critLabel);
             const safeAttr = escapeHtml(g.sap);
-            return `<button type="button" class="wbs-sap-filter-pill ${cls} ${activeCls}" data-sap="${safeAttr}" onclick="window.__toggleWbsSapFilter(this.getAttribute('data-sap'))">${escapeHtml(g.sap)}(${g.count.toLocaleString('th-TH')})</button>`;
+            return `<button type="button" class="wbs-sap-filter-pill ${stateCls}" style="${styleAttr}" data-sap="${safeAttr}" onclick="window.__toggleWbsSapFilter(this.getAttribute('data-sap'))">${escapeHtml(g.sap)}(${g.count.toLocaleString('th-TH')})</button>`;
           }).join('');
           filterBarEl.innerHTML = `
             <span class="wbs-sap-filter-lbl">สถานะ SAP:</span>
@@ -1655,7 +1710,7 @@
           office: st.office,
           critLabel: st.critLabel,
           sapRuleText: isFiltered
-            ? `${st.sapRuleText} • กรอง: ${Array.from(activeSaps).join(', ')}`
+            ? `${st.sapRuleText} • กรอง: ${activeSap}`
             : st.sapRuleText,
           sapDate: (aucData && aucData.sapDate) ? aucData.sapDate : 'ล่าสุด',
           sourceLabel: wbsDataSourceLabel || '',
@@ -1675,7 +1730,7 @@
           const wbsCode = escapeHtml(w.wbs || '-');
           const desc = escapeHtml(w.description || w.cn41ObjDesc || '-');
           const sap = String(w.statusSap || '-').trim() || '-';
-          const sapCls = sapPillClass(sap);
+          const sapStyle = getSapBadgeInlineStyle(sap, st.critLabel);
           const aucVal = Number(w.cn41ActualCost) || 0;
           const offTag = (st.isAllRegion && w.office)
             ? `<div class="wbs-office-tag">🏢 ${escapeHtml(w.office)}</div>`
@@ -1684,7 +1739,7 @@
             <tr>
               <td><span class="wbs-rank">${i + 1}</span><span class="wbs-code">${wbsCode}</span></td>
               <td><div class="wbs-desc">${desc}${offTag}</div></td>
-              <td style="text-align:center; white-space:nowrap;"><span class="sap-pill ${sapCls}">${escapeHtml(sap)}</span></td>
+              <td style="text-align:center; white-space:nowrap;"><span class="sap-pill" style="${sapStyle}">${escapeHtml(sap)}</span></td>
               <td class="wbs-val">${fmt(aucVal)}</td>
             </tr>
           `;

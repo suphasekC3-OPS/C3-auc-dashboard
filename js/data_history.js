@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_wbs_sap_colors_order_single_fixed_h_dec25',
+      timestamp: '2026-12-25 08:48:00',
+      timestampTh: '25 ธ.ค. 2569, 08:48 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับสี-การเรียงปุ่ม SAP และล็อกความสูงหน้าต่างใน LINE View',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับปุ่มกรองสถานะ SAP ใน line_view.html เป็นเลือกทีละค่า สีพื้นหลังและลำดับตามการ์ด SAP รูป 41 พร้อมล็อกความสูงหน้าต่างคงเดิม',
+      targetSubject: 'หน้าต่างรายการงาน WBS คงเหลือ (#wbsDetailModal ใน line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'ปรับปรุงหน้าต่างรายการงาน WBS คงเหลือใน line_view.html 4 ข้อ: 1) ปุ่มสถานะ SAP เลือกได้ทีละ 1 ค่า (กดซ้ำหรือกด ↺ คืนค่าเพื่อล้าง) 2) สีพื้นหลังปุ่มและป้าย SAP ตรงตามการ์ดรูป 41 (รวมลายเฉียง TECO D2, REL C3 และโทนสีไล่ระดับ CLSD/TECO/REL) 3) ล็อกความสูงหน้าต่าง .wbs-modal-card คงเดิมตลอด (height: min(84vh, 620px)) แม้เหลืองานน้อย 4) เรียงลำดับปุ่มสถานะ SAP ตามรูป 41 (CLSD -> TECO -> REL, อักษร F..B, เลขมาก..น้อย)',
+      details: '• line_view.html: เพิ่ม getSapSegmentStyle(), getSapBadgeInlineStyle(), compareSapStatusLikeChart(), ปรับ .wbs-modal-card เป็น height: min(84vh, 620px), ปรับ __toggleWbsSapFilter() เป็น single-select และตั้ง LV_BUILD_VERSION = \'20261225_0848\'\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261225_0848',
+      sourceFile: 'คำสั่งผู้ใช้งาน: 4 ข้อ (เลือกทีละค่า, สีพื้นหลังรูป 41, fix ความยาวหน้าต่างรูป 42, เรียงสถานะ SAP รูป 41)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_line_wbs_sap_filter_pills_dec25',
       timestamp: '2026-12-25 08:38:00',
       timestampTh: '25 ธ.ค. 2569, 08:38 น.',
