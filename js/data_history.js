@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_sync_cloud_timestamp_dec25',
+      timestamp: '2026-12-25 15:18:00',
+      timestampTh: '25 ธ.ค. 2569, 15:18 น.',
+      type: 'EDIT',
+      typeBadge: 'ซิงก์เวลา LINE Bot จากคลาวด์',
+      badgeClass: 'badge-type-edit',
+      title: 'ดึงเวลา "ซิงก์ล่าสุด" ของปุ่ม LINE Bot จาก Google Apps Script โดยตรงให้ตรงกันทุกหน้า/ทุกเครื่อง (js/line_sync.js)',
+      targetSubject: 'ปุ่ม LINE Bot บน Header Action Bar (#btnLineBotSync, #lineBotLastSyncText)',
+      storageFile: 'js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'เพิ่ม DEFAULT_LINE_GAS_URL, formatCloudSyncedAtTh() และ fetchCloudLineSyncStatus() ใน js/line_sync.js เพื่อดึง syncedAt จริงจาก Google Apps Script มาอัปเดต #lineBotLastSyncText และ localStorage อัตโนมัติเมื่อเปิดหน้าเว็บ แก้ปัญหาเวลาบน GitHub Pages ค้างค่าเก่าจาก localStorage คนละ Origin กับ file://',
+      details: 'แก้ไข 1) เพิ่ม DEFAULT_LINE_GAS_URL และใช้เป็นค่าเริ่มต้นใน getSavedLineUrl() 2) เพิ่ม formatCloudSyncedAtTh() แปลง syncedAt (DD/MM/YYYY HH:mm:ss) เป็นรูปแบบไทยสั้น เช่น 25 ธ.ค. 69, 11:37 น. 3) เพิ่ม fetchCloudLineSyncStatus() เรียก GET ไปยัง GAS เมื่อโหลดหน้าเว็บ เพื่ออัปเดต #lineBotLastSyncText และ localStorage (AUC_LINE_BOT_LAST_SYNC_V1) ให้ตรงกับคลาวด์จริงทั้ง file:// และ github.io 4) อัปเดต Cache Busters ?v=20261225_1518 ใน index.html',
+      sourceFile: 'คำสั่งผู้ใช้งาน — ทำไมกรอบแดง วันที่และเวลาไม่ตรงกัน (ต้องการดึงเวลาจริงจากคลาวด์ให้ตรงกัน)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_update_f06_dec25',
       timestamp: '2026-12-25 14:38:00',
       timestampTh: '25 ธ.ค. 2569, 14:38 น.',

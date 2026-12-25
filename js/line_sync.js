@@ -13,6 +13,7 @@
   const STORAGE_LINE_NOTIFY_KEY = 'AUC_LINE_BOT_NOTIFY_LINE_V1';
   const STORAGE_LINE_NOTIFY_MODE_KEY = 'AUC_LINE_BOT_NOTIFY_MODE_V1';
   const DEFAULT_SYNC_SECRET = 'PEA_C3_AUC_2569';
+  const DEFAULT_LINE_GAS_URL = 'https://script.google.com/macros/s/AKfycbyLDbFKSlM-mbLhy_UvZtsMmWHEba9YSaMbO9OtDzVcQmbbjxE2gmpt8fr9m8Hswsd29A/exec';
 
   const PROVINCE_OFFICE_ORDER = {
     'นครปฐม': ['กฟจ.นครปฐม', 'กฟส.ดอนตูม', 'กฟส.สามพราน', 'กฟส.กำแพงแสน', 'กฟส.นครชัยศรี', 'กฟส.บางเลน', 'กฟส.พุทธมณฑล'],
@@ -347,7 +348,33 @@
   };
 
   function getSavedLineUrl() {
-    try { return (localStorage.getItem(STORAGE_LINE_URL_KEY) || '').trim(); } catch (_) { return ''; }
+    try {
+      const saved = (localStorage.getItem(STORAGE_LINE_URL_KEY) || '').trim();
+      if (saved) return saved;
+    } catch (_) { }
+    return DEFAULT_LINE_GAS_URL;
+  }
+
+  function formatCloudSyncedAtTh(rawSyncedAt) {
+    const raw = String(rawSyncedAt || '').trim();
+    if (!raw) return '';
+    const m = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})/);
+    if (m) {
+      const day = parseInt(m[1], 10);
+      const monIdx = parseInt(m[2], 10);
+      const yrNum = parseInt(m[3], 10);
+      const hh = String(parseInt(m[4], 10)).padStart(2, '0');
+      const mm = String(parseInt(m[5], 10)).padStart(2, '0');
+      const mon = MONTH_NAMES_TH[monIdx] || '';
+      const yrBe = yrNum < 2400 ? (yrNum + 543) : yrNum;
+      const yrShort = String(yrBe).slice(-2);
+      if (day >= 1 && mon) return `${day} ${mon} ${yrShort}, ${hh}:${mm} น.`;
+    }
+    const dt = new Date(raw);
+    if (!isNaN(dt.getTime())) {
+      return formatThaiDateTimeShort(dt);
+    }
+    return '';
   }
 
   function getSavedSyncKey() {
@@ -394,14 +421,18 @@
     }
   }
 
-  function updateHeaderLineButtonStatus() {
+  function updateHeaderLineButtonStatus(cloudInfo) {
     applyLineBotReadonlyLock();
     const sub = document.getElementById('lineBotLastSyncText');
+    const btn = document.getElementById('btnLineBotSync');
     if (!sub) return;
     let lastSync = '';
     try { lastSync = localStorage.getItem(STORAGE_LINE_LAST_SYNC_KEY) || ''; } catch (_) { }
     if (isGitHubPagesReadonlyHost()) {
-      sub.textContent = lastSync ? ('ซิงก์ล่าสุด: ' + lastSync) : 'พร้อมใช้งาน (แสดงอย่างเดียว)';
+      sub.textContent = lastSync ? ('ซิงก์ล่าสุด: ' + lastSync) : 'กำลังตรวจสถานะ...';
+      if (btn && cloudInfo && cloudInfo.sapDate && lastSync) {
+        btn.title = `แสดงสถานะ LINE Bot อย่างเดียว (SAP ${cloudInfo.sapDate} • ซิงก์ล่าสุด: ${lastSync})`;
+      }
       return;
     }
     const url = getSavedLineUrl();
@@ -411,6 +442,37 @@
       sub.textContent = 'ซิงก์ล่าสุด: ' + lastSync;
     } else {
       sub.textContent = 'เชื่อมต่อแล้ว • กดเพื่อซิงก์';
+    }
+  }
+
+  let cloudSyncFetchStarted = false;
+  async function fetchCloudLineSyncStatus(forceRefresh = false) {
+    if (cloudSyncFetchStarted && !forceRefresh) return;
+    cloudSyncFetchStarted = true;
+    const url = getSavedLineUrl() || DEFAULT_LINE_GAS_URL;
+    if (!url) return;
+    try {
+      const resp = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), {
+        method: 'GET',
+        cache: 'no-store'
+      });
+      if (!resp.ok) return;
+      const res = await resp.json();
+      if (res && res.status === 'ok' && res.syncedAt) {
+        const formatted = formatCloudSyncedAtTh(res.syncedAt);
+        if (formatted) {
+          try { localStorage.setItem(STORAGE_LINE_LAST_SYNC_KEY, formatted); } catch (_) { }
+          updateHeaderLineButtonStatus(res);
+          const metaEl = document.getElementById('lineBotModalSyncMeta');
+          if (metaEl && typeof window.buildLineBotSyncPayload === 'function') {
+            const payload = window.buildLineBotSyncPayload();
+            const offCnt = Object.keys(payload.offices || {}).length;
+            metaEl.innerHTML = `ข้อมูลพร้อมส่ง: <strong>${offCnt}</strong> หน่วยงาน (SAP ${res.sapDate || payload.sapDate}) • ซิงก์ล่าสุด: <strong style="color:#34D399;">${formatted}</strong>`;
+          }
+        }
+      }
+    } catch (_) {
+      // Fallback silently to existing cached status if offline/blocked
     }
   }
 
@@ -486,9 +548,9 @@
         if (usedNoCorsFallback && !res.unverifiedCors && officeCount <= 0) {
           throw new Error('ส่งข้อมูลไม่เข้า Google Apps Script (กรุณาตรวจรหัสซิงก์หรือสิทธิ์การ Deploy เป็น "ทุกคน")');
         }
-        const nowStr = formatThaiDateTimeShort(new Date());
+        const nowStr = (res.syncedAt && formatCloudSyncedAtTh(res.syncedAt)) || formatThaiDateTimeShort(new Date());
         try { localStorage.setItem(STORAGE_LINE_LAST_SYNC_KEY, nowStr); } catch (_) { }
-        updateHeaderLineButtonStatus();
+        updateHeaderLineButtonStatus(res);
         const modalMeta = document.getElementById('lineBotModalSyncMeta');
         const tokenWarn = (res.tokenConfigured === false) ? ' <span style="color:#FBBF24;">(⚠️ อย่าลืมใส่ Channel Access Token ใน Code.gs)</span>' : '';
         const nr = res.notifyResult;
@@ -1147,9 +1209,14 @@ function jsonOut_(obj) {
     return window.syncDataToLineBot(false);
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', updateHeaderLineButtonStatus);
-  } else {
+  function initLineSyncHeader() {
     updateHeaderLineButtonStatus();
+    fetchCloudLineSyncStatus(false);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLineSyncHeader);
+  } else {
+    initLineSyncHeader();
   }
 })();
