@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_wbs_sap_light_inactive_dark_active_dec25',
+      timestamp: '2026-12-25 09:25:00',
+      timestampTh: '25 ธ.ค. 2569, 09:25 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับสีปุ่มสถานะ SAP (อ่อน/เข้ม)',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับสีปุ่มกรองสถานะ SAP ให้ไม่กดเป็นสีอ่อน และกดแล้วเป็นสีเข้ม (line_view.html)',
+      targetSubject: 'ปุ่มกรองสถานะ SAP ในหน้าต่าง WBS คงเหลือ (line_view.html)',
+      storageFile: 'line_view.html',
+      changeSummary: 'เพิ่ม getSapFilterLightInlineStyle ใช้สีพาสเทลอ่อนเมื่อยังไม่กดเลือก และเปลี่ยนเป็นสีเข้มจาก getSapBadgeInlineStyle เมื่อถูกคลิกเลือก พร้อมอัปเดตเวอร์ชัน 20261225_0925',
+      details: 'แก้ไข 1) เพิ่มฟังก์ชัน getSapFilterLightInlineStyle() ใน line_view.html สำหรับปุ่ม .wbs-sap-filter-pill ที่ยังไม่ถูกเลือก (CLSD พาสเทลเขียว, TECO พาสเทลเหลือง, REL พาสเทลแดงอ่อน + ตัวอักษรสีเข้ม) 2) เมื่อคลิกเลือกปุ่ม (active) ใช้สีเข้มจาก getSapBadgeInlineStyle() เหมือนแพทเทิร์นปุ่มเลือก กฟฟ. 3) ปรับ .wbs-sap-filter-pill.dimmed เป็น opacity: 0.85 และ hover brightness(0.97) 4) อัปเดต LV_BUILD_VERSION = 20261225_0925 และ cache buster ใน index.html',
+      sourceFile: 'คำสั่งผู้ใช้งาน — ปรับสีปุ่มกรองสถานะ SAP (ไม่กดสีอ่อน / กดแล้วสีเข้ม)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_line_wbs_sap_reset_purple_dec25',
       timestamp: '2026-12-25 09:10:00',
       timestampTh: '25 ธ.ค. 2569, 09:10 น.',

@@ -549,12 +549,12 @@
     }
 
     .wbs-sap-filter-pill.dimmed {
-      opacity: 0.42;
+      opacity: 0.85;
     }
 
     .wbs-sap-filter-pill:hover {
       opacity: 1;
-      filter: brightness(1.04);
+      filter: brightness(0.97);
     }
 
     .wbs-sap-reset-btn {
@@ -1038,7 +1038,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261225_0910';
+      const LV_BUILD_VERSION = '20261225_0925';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -1192,6 +1192,27 @@
           return `background: repeating-linear-gradient(45deg, #F87171, #F87171 3px, #EF4444 3px, #EF4444 6px); color: #FFFFFF; border-color: #FCA5A5;`;
         }
         return `background: linear-gradient(135deg, ${st.bgTop}, ${st.bgBottom}); color: ${st.textColor}; border-color: ${st.stroke};`;
+      }
+
+      function getSapFilterLightInlineStyle(sap, critLabel) {
+        const st = getSapSegmentStyle(sap, critLabel);
+        const code = String(sap || '').trim().toUpperCase();
+        if (st.cat === 'CLSD') {
+          return 'background: #ECFDF5; color: #065F46; border-color: #6EE7B7;';
+        }
+        if (st.cat === 'TECO') {
+          return 'background: #FFFBEB; color: #92400E; border-color: #FCD34D;';
+        }
+        if (st.cat === 'REL') {
+          if (/\b(D|E|F)\d*/.test(code)) {
+            return 'background: #FEE2E2; color: #991B1B; border-color: #FCA5A5;';
+          }
+          if (/\bC\d*/.test(code)) {
+            return 'background: #FEF2F2; color: #B91C1C; border-color: #FECACA;';
+          }
+          return 'background: #FFF5F5; color: #BE123C; border-color: #FECDD3;';
+        }
+        return 'background: #F8FAFC; color: #475569; border-color: #CBD5E1;';
       }
 
       function compareSapStatusLikeChart(sapA, sapB) {
@@ -1713,7 +1734,7 @@
           const pillsHtml = st.sapGroups.map(g => {
             const isActive = (activeSap === g.sap);
             const stateCls = isActive ? 'active' : (isFiltered ? 'dimmed' : '');
-            const styleAttr = getSapBadgeInlineStyle(g.sap, st.critLabel);
+            const styleAttr = isActive ? getSapBadgeInlineStyle(g.sap, st.critLabel) : getSapFilterLightInlineStyle(g.sap, st.critLabel);
             const safeAttr = escapeHtml(g.sap);
             return `<button type="button" class="wbs-sap-filter-pill ${stateCls}" style="${styleAttr}" data-sap="${safeAttr}" onclick="window.__toggleWbsSapFilter(this.getAttribute('data-sap'))">${escapeHtml(g.sap)}(${g.count.toLocaleString('th-TH')})</button>`;
           }).join('');
