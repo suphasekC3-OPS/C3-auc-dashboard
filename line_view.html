@@ -503,6 +503,113 @@
       align-items: center;
     }
 
+    .wbs-sap-filter-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 7px 14px;
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px 6px;
+    }
+
+    .wbs-sap-filter-bar.open {
+      display: flex;
+    }
+
+    .wbs-sap-filter-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: #475569;
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+
+    .wbs-sap-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      transition: all 0.14s ease;
+    }
+
+    .wbs-sap-filter-pill.rel {
+      background: #EFF6FF;
+      border-color: #93C5FD;
+      color: #1E40AF;
+    }
+
+    .wbs-sap-filter-pill.teco {
+      background: #FFFBEB;
+      border-color: #FCD34D;
+      color: #92400E;
+    }
+
+    .wbs-sap-filter-pill.other {
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+      color: #475569;
+    }
+
+    .wbs-sap-filter-pill.active {
+      background: #4C1D95 !important;
+      border-color: #4C1D95 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 2px 5px rgba(76, 29, 149, 0.28);
+    }
+
+    .wbs-sap-filter-pill.rel.active {
+      background: #1D4ED8 !important;
+      border-color: #1E40AF !important;
+    }
+
+    .wbs-sap-filter-pill.teco.active {
+      background: #D97706 !important;
+      border-color: #B45309 !important;
+    }
+
+    .wbs-sap-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid #CBD5E1;
+      background: #F1F5F9;
+      color: #64748B;
+      margin-left: auto;
+      transition: all 0.14s ease;
+    }
+
+    .wbs-sap-reset-btn.has-filter {
+      background: #FEF2F2;
+      border-color: #FCA5A5;
+      color: #B91C1C;
+    }
+
+    .wbs-sap-reset-btn:hover {
+      filter: brightness(0.95);
+    }
+
+    .wbs-modal-sum-auc {
+      color: #B91C1C;
+      font-weight: 800;
+    }
+
     .wbs-modal-body {
       padding: 10px;
       overflow: auto;
@@ -923,6 +1030,7 @@
         </div>
       </div>
       <div class="wbs-modal-summary" id="wbsModalSummary"></div>
+      <div class="wbs-sap-filter-bar" id="wbsSapFilterBar"></div>
       <div class="wbs-modal-body" id="wbsModalBody"></div>
     </div>
   </div>
@@ -930,7 +1038,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261224_1612';
+      const LV_BUILD_VERSION = '20261225_0838';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -940,6 +1048,7 @@
       let wbsBustTs = Date.now();
       let wbsDataSourceLabel = '';
       let currentModalWbsExport = null;
+      let currentModalWbsState = null;
       let lastSyncStamp = '';
       let lastDataFetchAt = 0;
       let isCheckingAppUpdate = false;
@@ -1407,13 +1516,19 @@
         const titleEl = document.getElementById('wbsModalTitle');
         const subEl = document.getElementById('wbsModalSub');
         const sumEl = document.getElementById('wbsModalSummary');
+        const filterBarEl = document.getElementById('wbsSapFilterBar');
         const bodyEl = document.getElementById('wbsModalBody');
 
         titleEl.textContent = `📋 งานคงเหลือ — ${selectedOffice}`;
         subEl.textContent = `${critLabel} • ${sapRuleText}`;
         sumEl.innerHTML = '<span>⏳ กำลังโหลดข้อมูลรายการ WBS...</span>';
+        if (filterBarEl) {
+          filterBarEl.innerHTML = '';
+          filterBarEl.classList.remove('open');
+        }
         bodyEl.innerHTML = '<div class="state-box" style="border:none;">⏳ กำลังดึงข้อมูล WBS...</div>';
         currentModalWbsExport = null;
+        currentModalWbsState = null;
         const pdfBtn = document.getElementById('btnExportWbsPdf');
         if (pdfBtn) {
           pdfBtn.disabled = true;
@@ -1437,71 +1552,161 @@
 
           filtered.sort((a, b) => (Number(b.cn41ActualCost) || 0) - (Number(a.cn41ActualCost) || 0));
 
-          const totalAuc = filtered.reduce((acc, w) => acc + (Number(w.cn41ActualCost) || 0), 0);
-          const sumElTag = wbsDataSourceLabel ? `<span>แหล่งข้อมูล: <b>${escapeHtml(wbsDataSourceLabel)}</b></span>` : '';
-          sumEl.innerHTML = `
-            <span>พบทั้งหมด <b>${filtered.length.toLocaleString('th-TH')}</b> งาน</span>
-            <span>มูลค่า AUC รวม <b>${fmt(totalAuc)}</b> บ. (${fmt(totalAuc / 1e6)} ลบ.)</span>
-            <span>เรียงมูลค่ามากสุดอยู่บนสุด</span>
-            ${sumElTag}
-          `;
-
           if (filtered.length === 0) {
+            const sumElTag = wbsDataSourceLabel ? `<span>แหล่งข้อมูล: <b>${escapeHtml(wbsDataSourceLabel)}</b></span>` : '';
+            sumEl.innerHTML = `
+              <span>พบทั้งหมด <b>0</b> งาน</span>
+              <span>มูลค่า AUC รวม <b class="wbs-modal-sum-auc">0.00</b> บ. (0.00 ลบ.)</span>
+              ${sumElTag}
+            `;
             bodyEl.innerHTML = '<div class="state-box">ไม่พบรายการงานที่ยังไม่ปิด SAP ตามเงื่อนไขของเกณฑ์นี้</div>';
             return;
           }
 
-          currentModalWbsExport = {
+          const sapCountMap = {};
+          filtered.forEach(w => {
+            const sap = String(w.statusSap || '-').trim() || '-';
+            sapCountMap[sap] = (sapCountMap[sap] || 0) + 1;
+          });
+          const sapGroups = Object.keys(sapCountMap)
+            .map(sap => ({ sap, count: sapCountMap[sap] }))
+            .sort((a, b) => (b.count - a.count) || a.sap.localeCompare(b.sap));
+
+          currentModalWbsState = {
             office: selectedOffice,
             critLabel: critLabel,
             sapRuleText: sapRuleText,
-            sapDate: (aucData && aucData.sapDate) ? aucData.sapDate : 'ล่าสุด',
-            sourceLabel: wbsDataSourceLabel || '',
             isAllRegion: isAllRegion,
-            totalAuc: totalAuc,
-            rows: filtered
+            baseRows: filtered,
+            sapGroups: sapGroups,
+            selectedSaps: new Set()
           };
-          if (pdfBtn) pdfBtn.disabled = false;
 
-          const trs = filtered.map((w, i) => {
-            const wbsCode = escapeHtml(w.wbs || '-');
-            const desc = escapeHtml(w.description || w.cn41ObjDesc || '-');
-            const sap = String(w.statusSap || '-').trim() || '-';
-            const sapCls = sapPillClass(sap);
-            const aucVal = Number(w.cn41ActualCost) || 0;
-            const offTag = (isAllRegion && w.office)
-              ? `<div class="wbs-office-tag">🏢 ${escapeHtml(w.office)}</div>`
-              : '';
-            return `
-              <tr>
-                <td><span class="wbs-rank">${i + 1}</span><span class="wbs-code">${wbsCode}</span></td>
-                <td><div class="wbs-desc">${desc}${offTag}</div></td>
-                <td style="text-align:center; white-space:nowrap;"><span class="sap-pill ${sapCls}">${escapeHtml(sap)}</span></td>
-                <td class="wbs-val">${fmt(aucVal)}</td>
-              </tr>
-            `;
-          }).join('');
-
-          bodyEl.innerHTML = `
-            <div class="table-box">
-              <table class="wbs-detail-table">
-                <thead>
-                  <tr>
-                    <th style="text-align:left;">WBS</th>
-                    <th style="text-align:left;">คำอธิบาย</th>
-                    <th style="text-align:center;">สถานะ SAP</th>
-                    <th style="text-align:right;">มูลค่า AUC (บ.)</th>
-                  </tr>
-                </thead>
-                <tbody>${trs}</tbody>
-              </table>
-            </div>
-          `;
+          renderWbsModalFilteredView();
         } catch (err) {
           sumEl.innerHTML = '<span style="color:#B91C1C;">❌ โหลดข้อมูล WBS ไม่สำเร็จ</span>';
           bodyEl.innerHTML = `<div class="state-box">❌ ${escapeHtml(err && err.message ? err.message : 'เกิดข้อผิดพลาด')}</div>`;
         }
       };
+
+      window.__toggleWbsSapFilter = function (sapVal) {
+        if (!currentModalWbsState) return;
+        const val = String(sapVal || '').trim() || '-';
+        if (currentModalWbsState.selectedSaps.has(val)) {
+          currentModalWbsState.selectedSaps.delete(val);
+        } else {
+          currentModalWbsState.selectedSaps.add(val);
+        }
+        renderWbsModalFilteredView();
+      };
+
+      window.__resetWbsSapFilter = function () {
+        if (!currentModalWbsState) return;
+        currentModalWbsState.selectedSaps.clear();
+        renderWbsModalFilteredView();
+      };
+
+      function renderWbsModalFilteredView() {
+        if (!currentModalWbsState) return;
+        const st = currentModalWbsState;
+        const sumEl = document.getElementById('wbsModalSummary');
+        const filterBarEl = document.getElementById('wbsSapFilterBar');
+        const bodyEl = document.getElementById('wbsModalBody');
+        const pdfBtn = document.getElementById('btnExportWbsPdf');
+
+        const activeSaps = st.selectedSaps;
+        const isFiltered = activeSaps.size > 0;
+        const visibleRows = isFiltered
+          ? st.baseRows.filter(w => activeSaps.has(String(w.statusSap || '-').trim() || '-'))
+          : st.baseRows;
+
+        const totalAuc = visibleRows.reduce((acc, w) => acc + (Number(w.cn41ActualCost) || 0), 0);
+        const sumElTag = wbsDataSourceLabel ? `<span>แหล่งข้อมูล: <b>${escapeHtml(wbsDataSourceLabel)}</b></span>` : '';
+        const filterNote = isFiltered
+          ? `<span>กรองสถานะ: <b>${escapeHtml(Array.from(activeSaps).join(', '))}</b></span>`
+          : '';
+
+        if (sumEl) {
+          sumEl.innerHTML = `
+            <span>พบทั้งหมด <b>${visibleRows.length.toLocaleString('th-TH')}</b> งาน${isFiltered ? ` (จาก ${st.baseRows.length.toLocaleString('th-TH')})` : ''}</span>
+            <span>มูลค่า AUC รวม <b class="wbs-modal-sum-auc">${fmt(totalAuc)}</b> บ. (${fmt(totalAuc / 1e6)} ลบ.)</span>
+            <span>เรียงมูลค่ามากสุดอยู่บนสุด</span>
+            ${filterNote}
+            ${sumElTag}
+          `;
+        }
+
+        if (filterBarEl) {
+          const pillsHtml = st.sapGroups.map(g => {
+            const cls = sapPillClass(g.sap);
+            const activeCls = activeSaps.has(g.sap) ? 'active' : '';
+            const safeAttr = escapeHtml(g.sap);
+            return `<button type="button" class="wbs-sap-filter-pill ${cls} ${activeCls}" data-sap="${safeAttr}" onclick="window.__toggleWbsSapFilter(this.getAttribute('data-sap'))">${escapeHtml(g.sap)}(${g.count.toLocaleString('th-TH')})</button>`;
+          }).join('');
+          filterBarEl.innerHTML = `
+            <span class="wbs-sap-filter-lbl">สถานะ SAP:</span>
+            ${pillsHtml}
+            <button type="button" id="btnResetWbsSapFilter" class="wbs-sap-reset-btn ${isFiltered ? 'has-filter' : ''}" onclick="window.__resetWbsSapFilter()" title="ล้างตัวกรองสถานะ SAP เพื่อแสดงทั้งหมด">↺ คืนค่า</button>
+          `;
+          filterBarEl.classList.add('open');
+        }
+
+        currentModalWbsExport = visibleRows.length > 0 ? {
+          office: st.office,
+          critLabel: st.critLabel,
+          sapRuleText: isFiltered
+            ? `${st.sapRuleText} • กรอง: ${Array.from(activeSaps).join(', ')}`
+            : st.sapRuleText,
+          sapDate: (aucData && aucData.sapDate) ? aucData.sapDate : 'ล่าสุด',
+          sourceLabel: wbsDataSourceLabel || '',
+          isAllRegion: st.isAllRegion,
+          totalAuc: totalAuc,
+          rows: visibleRows
+        } : null;
+        if (pdfBtn) pdfBtn.disabled = (visibleRows.length === 0);
+
+        if (!bodyEl) return;
+        if (visibleRows.length === 0) {
+          bodyEl.innerHTML = '<div class="state-box">ไม่พบรายการงานตามสถานะ SAP ที่เลือก</div>';
+          return;
+        }
+
+        const trs = visibleRows.map((w, i) => {
+          const wbsCode = escapeHtml(w.wbs || '-');
+          const desc = escapeHtml(w.description || w.cn41ObjDesc || '-');
+          const sap = String(w.statusSap || '-').trim() || '-';
+          const sapCls = sapPillClass(sap);
+          const aucVal = Number(w.cn41ActualCost) || 0;
+          const offTag = (st.isAllRegion && w.office)
+            ? `<div class="wbs-office-tag">🏢 ${escapeHtml(w.office)}</div>`
+            : '';
+          return `
+            <tr>
+              <td><span class="wbs-rank">${i + 1}</span><span class="wbs-code">${wbsCode}</span></td>
+              <td><div class="wbs-desc">${desc}${offTag}</div></td>
+              <td style="text-align:center; white-space:nowrap;"><span class="sap-pill ${sapCls}">${escapeHtml(sap)}</span></td>
+              <td class="wbs-val">${fmt(aucVal)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        bodyEl.innerHTML = `
+          <div class="table-box">
+            <table class="wbs-detail-table">
+              <thead>
+                <tr>
+                  <th style="text-align:left;">WBS</th>
+                  <th style="text-align:left;">คำอธิบาย</th>
+                  <th style="text-align:center;">สถานะ SAP</th>
+                  <th style="text-align:right;">มูลค่า AUC (บ.)</th>
+                </tr>
+              </thead>
+              <tbody>${trs}</tbody>
+            </table>
+          </div>
+        `;
+        bodyEl.scrollTop = 0;
+      }
 
       function wrapCanvasLines(ctx, text, maxWidth) {
         const s = String(text || '-').replace(/\s+/g, ' ').trim();

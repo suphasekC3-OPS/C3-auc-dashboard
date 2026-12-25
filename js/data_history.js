@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_wbs_sap_filter_pills_dec25',
+      timestamp: '2026-12-25 08:38:00',
+      timestampTh: '25 ธ.ค. 2569, 08:38 น.',
+      type: 'EDIT',
+      typeBadge: 'เพิ่มตัวกรองสถานะ SAP ในหน้าต่างงานคงเหลือ LINE View',
+      badgeClass: 'badge-type-edit',
+      title: 'เพิ่มปุ่มเลือกดูสถานะ SAP พร้อมจำนวนในวงเล็บ เช่น TECO D2(2), ยอดรวม AUC ตามที่เลือก และปุ่มคืนค่าใน line_view.html',
+      targetSubject: 'หน้าต่างรายการงาน WBS คงเหลือ (#wbsDetailModal ใน line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'เพิ่มแถบปุ่มสถานะ SAP (#wbsSapFilterBar) ในหน้าต่างรายการงาน WBS คงเหลือของ line_view.html แสดงจำนวนงานในวงเล็บ (เช่น REL C1(5), TECO D2(2)) กดเลือกกรองทีละหลายสถานะได้ พร้อมคำนวณจำนวนงานและมูลค่า AUC รวมใหม่ตามที่กดเลือก, ปุ่ม "↺ คืนค่า" ล้างตัวกรองกลับทั้งหมด, และซิงก์รายการที่กรองไปยังปุ่ม "📤 แชร์ไฟล์ PDF" อัตโนมัติ',
+      details: '• line_view.html: เพิ่ม CSS .wbs-sap-filter-bar / .wbs-sap-filter-pill / .wbs-sap-reset-btn, เพิ่ม __toggleWbsSapFilter(), __resetWbsSapFilter(), renderWbsModalFilteredView(), และอัปเดต LV_BUILD_VERSION = \'20261225_0838\'\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261225_0838 และ #dataHistoryBadge เป็น 25 ธ.ค.',
+      sourceFile: 'คำสั่งผู้ใช้งาน: เพิ่มปุ่มกดดูสถานะ SAP พร้อมจำนวนในวงเล็บ, แสดงมูลค่ารวม AUC ตามที่เลือก, ปุ่มคืนค่า',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_line_wbs_pc_download_pdf_dec24',
       timestamp: '2026-12-24 16:12:00',
       timestampTh: '24 ธ.ค. 2569, 16:12 น.',
