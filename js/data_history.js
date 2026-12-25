@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_wbs_modal_mobile_proportions_dec25',
+      timestamp: '2026-12-25 09:32:00',
+      timestampTh: '25 ธ.ค. 2569, 09:32 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับสัดส่วนหน้าจอมือถือ',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับสัดส่วนหน้าต่าง WBS คงเหลือบนมือถือให้พอดีหน้าเดียว ไม่บีบคอลัมน์ (line_view.html)',
+      targetSubject: 'หน้าต่างรายการ WBS คงเหลือบนมือถือ (#wbsDetailModal ใน line_view.html)',
+      storageFile: 'line_view.html',
+      changeSummary: 'จัดสัดส่วนคอลัมน์ตาราง WBS บนมือถือด้วย table-layout: fixed (28%/32%/16%/24%), แยกบรรทัด (ลบ.) ในหัวคอลัมน์มูลค่า, กระชับแถบกรอง SAP และเพิ่มความสูงการ์ด 92dvh',
+      details: 'แก้ไข 1) ขยาย media query มือถือเป็น @media (max-width: 540px) 2) ปรับ .wbs-modal-card สูง 92dvh ให้พอดีหน้าจอมือถือและลดช่องว่าง header/summary/filter bar 3) ตั้งค่า table-layout: fixed แบ่งสัดส่วนคอลัมน์ 28% / 32% / 16% / 24% เพื่อไม่ให้คอลัมน์มูลค่าบีบ WBS และคำอธิบายจนตัดคำผิด 4) แยก .wbs-th-auc-mb ขึ้นบรรทัดใหม่บนมือถือ และอัปเดตเวอร์ชัน 20261225_0932',
+      sourceFile: 'คำสั่งผู้ใช้งาน — ปรับแก้มือถือ ให้อยู่แบบหน้าเดียว เป็นสัดส่วน',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_line_wbs_sap_light_inactive_dark_active_dec25',
       timestamp: '2026-12-25 09:25:00',
       timestampTh: '25 ธ.ค. 2569, 09:25 น.',
