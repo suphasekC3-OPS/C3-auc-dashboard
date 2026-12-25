@@ -95,10 +95,10 @@
       groupNo: '04',
       name: '04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx',
       category: 'SAP ZBUDR064 & Costs',
-      importDate: '2026-12-25 10:24:00',
-      importDateTh: '25 ธ.ค. 2569, 10:24 น.',
-      lastModifiedTh: '25 ธ.ค. 2569, 08:43 น. (ไฟล์ล่าสุด)',
-      sizeText: '202.3 KB',
+      importDate: '2026-12-25 14:32:00',
+      importDateTh: '25 ธ.ค. 2569, 14:32 น.',
+      lastModifiedTh: '25 ธ.ค. 2569, 14:30 น. (ไฟล์ล่าสุด)',
+      sizeText: '202.4 KB',
       recordCount: 1205,
       status: 'active',
       statusText: 'ผสานข้อมูลสำเร็จ',
@@ -527,7 +527,7 @@
       role: 'จัดเก็บข้อมูลหลักงาน WBS (ไฟล์ 03 ฐาน พ.ย. 69 + 04 + 05 + 06 + Google Sheet)',
       recordsCount: '1,205 รายการ (41 คอลัมน์)',
       fileSize: '1.41 MB',
-      updatedAt: '25 ธ.ค. 2569, 10:24 น.',
+      updatedAt: '25 ธ.ค. 2569, 14:32 น.',
       status: '100% ฐานข้อมูลอัปเดตล่าสุด',
       variable: 'window.AUC_WBS_REMAINING_DATA'
     },
@@ -657,6 +657,22 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_update_f04_dec25_pm',
+      timestamp: '2026-12-25 14:32:00',
+      timestampTh: '25 ธ.ค. 2569, 14:32 น.',
+      type: 'IMPORT',
+      typeBadge: 'อัปเดตไฟล์ 04 WBS (25 ธ.ค. 69 รอบบ่าย)',
+      badgeClass: 'badge-type-import',
+      title: 'อัปเดตข้อมูลไฟล์ 04 WBS ZBUDR064 ล่าสุด (25 ธ.ค. 69, 14:30 น.)',
+      targetSubject: 'ฐานข้อมูล WBS คงเหลือ (js/data_wbs.js), สถานะ SAP, % เบิกพัสดุ/% เบิก คชจ. และวันที่ UI ทุกจุด',
+      storageFile: 'js/data_wbs.js, index.html, js/wbs.js, js/materials.js, js/data_history.js',
+      changeSummary: 'ผสานไฟล์ 04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx (แก้ไข 25 ธ.ค. 2569 14:30:41 น., 202.4 KB, จับคู่ 1,205/1,205 งาน) พบเปลี่ยนสถานะ SAP 8 งาน | CLSD F4 เพิ่มจาก 98 เป็น 100 งาน (+2 งาน, 36,469,564.77 บ., +1,491,930.25 บ.) | CLSD F2 เปลี่ยนจาก 16 เป็น 14 งาน (-2 งาน, 1,897,865.40 บ.)',
+      details: 'นำเข้าจาก 04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx (1,206 แถว x 23 คอลัมน์, 207,209 ไบต์, แก้ไขล่าสุด 2026-12-25 14:30:41) | การเปลี่ยนแปลงสถานะ SAP 8 งาน (สถานะเต็ม 9 งาน): REL C1 -> TECO D2 (3), CLSD F2 -> CLSD F4 (2), TECO D2 -> TECO F1 (1), REL D1 -> TECO D2 (1), REL C4 -> TECO D2 (1) | เปลี่ยน % เบิกพัสดุ 19 งาน, % เบิก คชจ. 23 งาน, คชจ.หน้างานอื่นๆ 23 งาน | ผลลัพธ์ data_wbs.js 1,474,203 ไบต์ (1.41 MB) และอัปเดตเวลา SAP 25 ธ.ค. 69 14:30 น. ครบทุกจุด พร้อม Cache Busters ?v=20261225_1432',
+      sourceFile: '04 WBS ZBUDR064 %พัสดุและค่าแรงและสถานะsap.xlsx (25 ธ.ค. 2569, 14:30 น.)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
     {
       id: 'log_000_update_f01_nov_dec25',
       timestamp: '2026-12-25 11:34:00',

@@ -1479,7 +1479,7 @@
 
         let subDateHtml = '';
         if (col.id === 'statusSap') {
-          subDateHtml = `<div class="th-sub-date-text" style="font-size:0.69rem; color:#CBD5E1; font-weight:500; line-height:1.2; margin:1px 0 3px 0; text-align:center; white-space:nowrap;" title="ข้อมูลสถานะ SAP จากไฟล์ 04 ZBUDR064 แก้ไขล่าสุด: 25 ธ.ค. 2569 เวลา 08:43 น.">แก้ไขล่าสุด: 25 ธ.ค. 69</div>`;
+          subDateHtml = `<div class="th-sub-date-text" style="font-size:0.69rem; color:#CBD5E1; font-weight:500; line-height:1.2; margin:1px 0 3px 0; text-align:center; white-space:nowrap;" title="ข้อมูลสถานะ SAP จากไฟล์ 04 ZBUDR064 แก้ไขล่าสุด: 25 ธ.ค. 2569 เวลา 14:30 น.">แก้ไขล่าสุด: 25 ธ.ค. 69</div>`;
         } else if (col.id === 'matCode') {
           const m07Meta = (window.AUC_MAT07_COMPACT && window.AUC_MAT07_COMPACT.meta) ? window.AUC_MAT07_COMPACT.meta : {};
           const f07Time = m07Meta.lastModifiedTimeTh || '15:22 น.';
