@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_wbs_sap_pill_job_unit_dec25',
+      timestamp: '2026-12-25 10:28:00',
+      timestampTh: '25 ธ.ค. 2569, 10:28 น.',
+      type: 'EDIT',
+      typeBadge: 'เพิ่มหน่วย (งาน) ในปุ่ม SAP',
+      badgeClass: 'badge-type-edit',
+      title: 'เพิ่มคำว่า "งาน" ในวงเล็บจำนวนของปุ่มกรองสถานะ SAP เช่น REL D1(2งาน) (line_view.html)',
+      targetSubject: 'ปุ่มกรองสถานะ SAP ในหน้าต่าง WBS คงเหลือ (line_view.html)',
+      storageFile: 'line_view.html',
+      changeSummary: 'ปรับรูปแบบข้อความในปุ่ม .wbs-sap-filter-pill จาก (${count}) เป็น (${count}งาน) และอัปเดตเวอร์ชัน 20261225_1028',
+      details: 'แก้ไข renderWbsModalFilteredView() ใน line_view.html ให้แสดงจำนวนพร้อมหน่วย "งาน" เช่น REL D1(2งาน), REL C6(1งาน), REL C1(5งาน) และอัปเดต LV_BUILD_VERSION = 20261225_1028 พร้อม cache buster ใน index.html',
+      sourceFile: 'คำสั่งผู้ใช้งาน — เพิ่ม งาน เช่น (2งาน) ในปุ่มด้วย',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_update_f04_dec25',
       timestamp: '2026-12-25 10:24:00',
       timestampTh: '25 ธ.ค. 2569, 10:24 น.',

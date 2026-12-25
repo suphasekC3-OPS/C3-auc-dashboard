@@ -1159,7 +1159,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261225_0932';
+      const LV_BUILD_VERSION = '20261225_1028';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -1857,7 +1857,7 @@
             const stateCls = isActive ? 'active' : (isFiltered ? 'dimmed' : '');
             const styleAttr = isActive ? getSapBadgeInlineStyle(g.sap, st.critLabel) : getSapFilterLightInlineStyle(g.sap, st.critLabel);
             const safeAttr = escapeHtml(g.sap);
-            return `<button type="button" class="wbs-sap-filter-pill ${stateCls}" style="${styleAttr}" data-sap="${safeAttr}" onclick="window.__toggleWbsSapFilter(this.getAttribute('data-sap'))">${escapeHtml(g.sap)}(${g.count.toLocaleString('th-TH')})</button>`;
+            return `<button type="button" class="wbs-sap-filter-pill ${stateCls}" style="${styleAttr}" data-sap="${safeAttr}" onclick="window.__toggleWbsSapFilter(this.getAttribute('data-sap'))">${escapeHtml(g.sap)}(${g.count.toLocaleString('th-TH')}งาน)</button>`;
           }).join('');
           filterBarEl.innerHTML = `
             <span class="wbs-sap-filter-lbl">สถานะ SAP:</span>
