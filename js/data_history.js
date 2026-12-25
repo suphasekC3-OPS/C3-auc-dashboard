@@ -658,6 +658,38 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_wbs_sap_reset_purple_dec25',
+      timestamp: '2026-12-25 09:10:00',
+      timestampTh: '25 ธ.ค. 2569, 09:10 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับสีปุ่ม ↺ คืนค่า เป็นสีม่วงตามรูป 44',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับปุ่ม "↺ คืนค่า" (#btnResetWbsSapFilter) ใน line_view.html ให้เป็นสีม่วงขอบม่วงอ่อนทรงเดียวกับปุ่ม "↺ คืนค่าเดิม" ด้านบน (รูป 44)',
+      targetSubject: 'ปุ่ม #btnResetWbsSapFilter ในหน้าต่างงานคงเหลือ WBS (line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'เปลี่ยนสไตล์ปุ่ม "↺ คืนค่า" จากสีไวน์แดงเป็นสีม่วงไล่เฉด (#6D28D9 -> #5B21B6 ขอบ #A78BFA รัศมี 8px ตัวอักษรขาว และ #7C3AED -> #6D28D9 ขอบ #C4B5FD เมื่อกรอง/ชี้เมาส์) ให้ตรงกับปุ่ม "↺ คืนค่าเดิม" บนส่วนหัวของ LINE View ตามรูป 44 พร้อมตั้ง LV_BUILD_VERSION = \'20261225_0910\'',
+      details: '• line_view.html: ปรับสไตล์ .wbs-sap-reset-btn ให้เข้ากับปุ่มหัว LINE View (รูป 44) และตั้ง LV_BUILD_VERSION = \'20261225_0910\'\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261225_0910',
+      sourceFile: 'คำสั่งผู้ใช้งาน: แก้ไขปุ่มคืนค่า ตามรูป 44 กรอบแดง',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
+      id: 'log_000_line_wbs_move_auc_sum_to_th_dec25',
+      timestamp: '2026-12-25 08:56:00',
+      timestampTh: '25 ธ.ค. 2569, 08:56 น.',
+      type: 'EDIT',
+      typeBadge: 'ย้ายสรุปมูลค่า AUC ไปที่หัวคอลัมน์ตาราง WBS',
+      badgeClass: 'badge-type-edit',
+      title: 'ย้ายยอดรวมมูลค่า AUC จากแถบสรุปด้านบนลงไปแสดงในหัวคอลัมน์ "มูลค่า AUC (บ.)" ใน line_view.html',
+      targetSubject: 'ตารางรายการงาน WBS คงเหลือ (#wbsDetailModal ใน line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'ย้ายสรุปมูลค่า AUC รวม (บาท และ ล้านบาท) จาก #wbsModalSummary ลงไปแสดงในหัวคอลัมน์ "มูลค่า AUC (บ.)" (.wbs-th-auc-total) เพื่อให้อ่านตรงกับตัวเลขรายแถวทันทีและอัปเดตตามสถานะ SAP ที่เลือก พร้อมตั้ง LV_BUILD_VERSION = \'20261225_0856\'',
+      details: '• line_view.html: เพิ่ม .wbs-th-auc-total / .wbs-th-auc-mb ในหัวคอลัมน์มูลค่า AUC, นำยอดรวมออกจาก #wbsModalSummary, และตั้ง LV_BUILD_VERSION = \'20261225_0856\'\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261225_0856',
+      sourceFile: 'คำสั่งผู้ใช้งาน: ย้ายสรุป มูลค่า AUC ไปที่หัวตารางเลย',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_line_wbs_sap_reset_btn_bg_dec25',
       timestamp: '2026-12-25 08:54:00',
       timestampTh: '25 ธ.ค. 2569, 08:54 น.',
