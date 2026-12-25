@@ -658,22 +658,6 @@
    */
   const BASE_AUDIT_LOGS = [
     {
-      id: 'log_000_line_wbs_move_auc_sum_to_th_dec25',
-      timestamp: '2026-12-25 08:56:00',
-      timestampTh: '25 ธ.ค. 2569, 08:56 น.',
-      type: 'EDIT',
-      typeBadge: 'ย้ายสรุปมูลค่า AUC ไปที่หัวคอลัมน์ตาราง WBS',
-      badgeClass: 'badge-type-edit',
-      title: 'ย้ายยอดรวมมูลค่า AUC จากแถบสรุปด้านบนลงไปแสดงในหัวคอลัมน์ "มูลค่า AUC (บ.)" ใน line_view.html',
-      targetSubject: 'ตารางรายการงาน WBS คงเหลือ (#wbsDetailModal ใน line_view.html)',
-      storageFile: 'line_view.html, index.html, js/data_history.js',
-      changeSummary: 'ย้ายสรุปมูลค่า AUC รวม (บาท และ ล้านบาท) จาก #wbsModalSummary ลงไปแสดงในหัวคอลัมน์ "มูลค่า AUC (บ.)" (.wbs-th-auc-total) เพื่อให้อ่านตรงกับตัวเลขรายแถวทันทีและอัปเดตตามสถานะ SAP ที่เลือก พร้อมตั้ง LV_BUILD_VERSION = \'20261225_0856\'',
-      details: '• line_view.html: เพิ่ม .wbs-th-auc-total / .wbs-th-auc-mb ในหัวคอลัมน์มูลค่า AUC, นำยอดรวมออกจาก #wbsModalSummary, และตั้ง LV_BUILD_VERSION = \'20261225_0856\'\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261225_0856',
-      sourceFile: 'คำสั่งผู้ใช้งาน: ย้ายสรุป มูลค่า AUC ไปที่หัวตารางเลย',
-      author: 'ผู้ดูแลระบบ (System Admin)',
-      impactLevel: 'ต่ำ'
-    },
-    {
       id: 'log_000_line_wbs_sap_reset_btn_bg_dec25',
       timestamp: '2026-12-25 08:54:00',
       timestampTh: '25 ธ.ค. 2569, 08:54 น.',

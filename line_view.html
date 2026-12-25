@@ -595,22 +595,6 @@
       font-weight: 800;
     }
 
-    .wbs-th-auc-total {
-      color: #B91C1C;
-      font-size: 11px;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .wbs-th-auc-mb {
-      color: #64748B;
-      font-size: 9.5px;
-      font-weight: 700;
-    }
-
     .wbs-modal-body {
       padding: 10px;
       overflow: auto;
@@ -1039,7 +1023,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261225_0856';
+      const LV_BUILD_VERSION = '20261225_0854';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -1704,6 +1688,7 @@
         if (sumEl) {
           sumEl.innerHTML = `
             <span>พบทั้งหมด <b>${visibleRows.length.toLocaleString('th-TH')}</b> งาน${isFiltered ? ` (จาก ${st.baseRows.length.toLocaleString('th-TH')})` : ''}</span>
+            <span>มูลค่า AUC รวม <b class="wbs-modal-sum-auc">${fmt(totalAuc)}</b> บ. (${fmt(totalAuc / 1e6)} ลบ.)</span>
             <span>เรียงมูลค่ามากสุดอยู่บนสุด</span>
             ${filterNote}
             ${sumElTag}
@@ -1773,10 +1758,7 @@
                   <th style="text-align:left;">WBS</th>
                   <th style="text-align:left;">คำอธิบาย</th>
                   <th style="text-align:center;">สถานะ SAP</th>
-                  <th style="text-align:right;">
-                    <div>มูลค่า AUC (บ.)</div>
-                    <div class="wbs-th-auc-total">${fmt(totalAuc)} บ. <span class="wbs-th-auc-mb">(${fmt(totalAuc / 1e6)} ลบ.)</span></div>
-                  </th>
+                  <th style="text-align:right;">มูลค่า AUC (บ.)</th>
                 </tr>
               </thead>
               <tbody>${trs}</tbody>
