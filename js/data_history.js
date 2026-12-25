@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_wbs_sap_reset_btn_bg_dec25',
+      timestamp: '2026-12-25 08:54:00',
+      timestampTh: '25 ธ.ค. 2569, 08:54 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับสีพื้นหลังปุ่ม ↺ คืนค่า ตามหน้าแรก (#6A1B29)',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับสีพื้นหลังปุ่ม "↺ คืนค่า" (#btnResetWbsSapFilter) ใน line_view.html เป็นสีไวน์แดงตามปุ่มคืนค่าทั้งหมดหน้าแรก',
+      targetSubject: 'ปุ่ม #btnResetWbsSapFilter ในหน้าต่างงานคงเหลือ WBS (line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'ปรับสีพื้นหลังปุ่ม "↺ คืนค่า" ใน line_view.html ให้ตรงกับปุ่ม .btn-reset-filter-top บนหน้าแรก (#6A1B29 ขอบ #A83246 รัศมี 12px ตัวอักษรขาว และ #801F31 ขอบ #C23B54 เมื่อมีตัวกรองหรือ hover) พร้อมอัปเดต LV_BUILD_VERSION = \'20261225_0854\'',
+      details: '• line_view.html: ปรับสไตล์ .wbs-sap-reset-btn ใช้สี #6A1B29 ขอบ #A83246 ตาม css/styles.css ของหน้าแรก และตั้ง LV_BUILD_VERSION = \'20261225_0854\'\n• index.html: อัปเดต Cache Buster js/data_history.js เป็น ?v=20261225_0854',
+      sourceFile: 'คำสั่งผู้ใช้งาน: เพิ่มสีพื้นหลังปุ่มคืนค่าด้วย / สีตามหน้าแรก',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_line_wbs_sap_colors_order_single_fixed_h_dec25',
       timestamp: '2026-12-25 08:48:00',
       timestampTh: '25 ธ.ค. 2569, 08:48 น.',
