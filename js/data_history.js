@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_auto_db_sync_pipeline_dec28',
+      timestamp: '2026-12-28 11:35:00',
+      timestampTh: '28 ธ.ค. 2569, 11:35 น.',
+      type: 'CONFIG',
+      typeBadge: 'Auto Sync ฐานข้อมูล LINE Bot',
+      badgeClass: 'badge-type-config',
+      title: 'เพิ่มระบบอัปเดตฐานข้อมูล LINE Bot แบบ Auto (0 โควตา / ไม่รกแชท) และเอาติ๊กถูกส่งการ์ดออกเป็นค่าเริ่มต้น',
+      targetSubject: 'สคริปต์ซิงก์อัตโนมัติ (scratch/sync_line_gas_auto.ps1), js/line_sync.js, AGENTS.md',
+      storageFile: 'scratch/sync_line_gas_auto.ps1, js/line_sync.js, index.html, AGENTS.md, js/data_history.js',
+      changeSummary: 'สร้าง scratch/sync_line_gas_auto.ps1 สำหรับอัปเดตฐานข้อมูลใน Google Apps Script แบบอัตโนมัติทุกครั้งที่อัปเดตไฟล์ข้อมูล (notifyLine = false, เสียโควตา 0) พร้อมปรับค่าเริ่มต้นใน js/line_sync.js ไม่ติ๊กถูกส่งการ์ดเข้าแชทอัตโนมัติ และเพิ่มข้อกำหนดใน AGENTS.md',
+      details: 'แก้ไข 1) สร้าง scratch/sync_line_gas_auto.ps1 รัน window.buildLineBotSyncPayload() ผ่าน Headless Edge CDP แล้ว POST ขึ้น GAS (notifyLine: false) โดยตรง 2) เปลี่ยน STORAGE_LINE_NOTIFY_KEY เป็น V2 และ default false ใน isNotifyLineEnabled() ของ js/line_sync.js พร้อมข้อความยืนยัน 0 โควตาเมื่อซิงก์ฐานข้อมูลอย่างเดียว 3) เพิ่มข้อกำหนดใน AGENTS.md ให้ซิงก์ GAS อัตโนมัติทุกครั้งหลังอัปเดตไฟล์ 4) อัปเดต Cache Busters ?v=20261228_1135',
+      sourceFile: 'คำสั่งผู้ใช้งาน — แก้เป็น update ฐานข้อมูลแบบ auto หากมีการ update ไฟล์ต่างๆ โดยไม่ต้องติ๊กถูก',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
+    {
       id: 'log_000_line_code_gs_admin_reply_report_dec28',
       timestamp: '2026-12-28 11:15:00',
       timestampTh: '28 ธ.ค. 2569, 11:15 น.',

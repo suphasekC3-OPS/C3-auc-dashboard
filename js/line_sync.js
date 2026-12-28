@@ -10,7 +10,7 @@
   const STORAGE_LINE_KEY_KEY = 'AUC_LINE_BOT_SYNC_KEY_V1';
   const STORAGE_LINE_LAST_SYNC_KEY = 'AUC_LINE_BOT_LAST_SYNC_V1';
   const STORAGE_LINE_LAST_SAVE_KEY = 'AUC_LINE_BOT_LAST_SAVE_V1';
-  const STORAGE_LINE_NOTIFY_KEY = 'AUC_LINE_BOT_NOTIFY_LINE_V1';
+  const STORAGE_LINE_NOTIFY_KEY = 'AUC_LINE_BOT_NOTIFY_LINE_V2';
   const STORAGE_LINE_NOTIFY_MODE_KEY = 'AUC_LINE_BOT_NOTIFY_MODE_V1';
   const DEFAULT_SYNC_SECRET = 'PEA_C3_AUC_2569';
   const DEFAULT_LINE_GAS_URL = 'https://script.google.com/macros/s/AKfycbyLDbFKSlM-mbLhy_UvZtsMmWHEba9YSaMbO9OtDzVcQmbbjxE2gmpt8fr9m8Hswsd29A/exec';
@@ -388,8 +388,8 @@
   function isNotifyLineEnabled() {
     try {
       const val = localStorage.getItem(STORAGE_LINE_NOTIFY_KEY);
-      return val === null ? true : val === '1';
-    } catch (_) { return true; }
+      return val === null ? false : val === '1';
+    } catch (_) { return false; }
   }
 
   function getNotifyLineMode() {
@@ -564,7 +564,9 @@
           : '';
         const notifyNote = nr && nr.sent
           ? ` • 📢 ส่งเข้า LINE แล้ว${groupRatioText}`
-          : (notifyLine && nr && !nr.sent ? ` • ⚠️ ยังไม่พบผู้รับ/กลุ่ม (จำกลุ่มไว้ ${gTotal !== null ? gTotal : 0} กลุ่ม)` : '');
+          : (!notifyLine
+            ? ' • 💾 อัปเดตฐานข้อมูลอย่างเดียว (0 โควตา • พิมพ์ "รายงาน" ในกลุ่มได้ทันที)'
+            : (nr && !nr.sent ? ` • ⚠️ ยังไม่พบผู้รับ/กลุ่ม (จำกลุ่มไว้ ${gTotal !== null ? gTotal : 0} กลุ่ม)` : ''));
         const quotaNote = (res.quota && res.quota.limit)
           ? ` • โควตาเดือนนี้ ${res.quota.used}/${res.quota.limit}`
           : '';
