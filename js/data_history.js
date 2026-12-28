@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_wbs_closed_jobs_badge_green_dec28',
+      timestamp: '2026-12-28 16:05:00',
+      timestampTh: '28 ธ.ค. 2569, 16:05 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับสีอักษรป้ายงานปิดแล้วเป็นสีเขียว',
+      badgeClass: 'badge-type-edit',
+      title: 'เปลี่ยนสีตัวอักษรป้ายจำนวนงานปิดแล้ว (งาน: 9,101 งาน) ในการ์ดสรุป KPI ด้านซ้ายเป็นสีเขียว (css/styles.css)',
+      targetSubject: 'ป้ายจำนวนงานในการ์ด มูลค่าปิดงานแล้ว (#wbsKpiClosedJobsSubBadge)',
+      storageFile: 'css/styles.css, index.html, js/data_history.js',
+      changeSummary: 'เปลี่ยนสีตัวอักษรของ .wbs-card-metric-job-badge.badge-green จากขาว (#F8FAFC) เป็นสีเขียว (#34D399 ร่วมกับตัวเลข #00FF88) และอัปเดต Cache Busters ?v=20261228_1605',
+      details: 'แก้ไข css/styles.css (.wbs-card-metric-job-badge.badge-green) จาก color: #F8FAFC เป็น color: #34D399 เพื่อให้คำว่า "งาน:" และ "งาน" แสดงเป็นสีเขียวกลมกลืนกับตัวเลข #00FF88 และการ์ดมูลค่าปิดงานแล้ว พร้อมอัปเดต ?v=20261228_1605 ใน index.html',
+      sourceFile: 'คำสั่งผู้ใช้งาน — เปลี่ยนอักษร สีเขียว กรอบแดง (งาน: 9,101 งาน)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_update_f04_dec28_pm',
       timestamp: '2026-12-28 15:06:00',
       timestampTh: '28 ธ.ค. 2569, 15:06 น.',
