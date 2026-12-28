@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_trigger_keyword_auc_latest_dec28',
+      timestamp: '2026-12-28 11:40:00',
+      timestampTh: '28 ธ.ค. 2569, 11:40 น.',
+      type: 'EDIT',
+      typeBadge: 'เปลี่ยนคำสั่ง "รายงานสถานะAUCล่าสุด"',
+      badgeClass: 'badge-type-edit',
+      title: 'เปลี่ยนคำสั่งเรียกดูการ์ดใน LINE Bot จาก "รายงาน" เป็น "รายงานสถานะAUCล่าสุด" (js/line_sync.js)',
+      targetSubject: 'เทมเพลต Code.gs และข้อความสถานะใน js/line_sync.js',
+      storageFile: 'js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'ปรับคำสั่ง Reply ฟรีสำหรับ Admin จาก "รายงาน" เป็น "รายงานสถานะAUCล่าสุด" พร้อมอัปเดตข้อความสถานะและ Cache Busters ?v=20261228_1140',
+      details: 'แก้ไข 1) getLineBotGasCodeTemplate() ใน js/line_sync.js เปลี่ยนเงื่อนไข handleLineEvent_() เป็น txt === "รายงานสถานะAUCล่าสุด" && isAllowedReportAdmin_(uid) 2) อัปเดตข้อความสถานะซิงก์ 0 โควตาให้แนะนำคำสั่งใหม่ 3) อัปเดต Cache Busters ?v=20261228_1140 ใน index.html',
+      sourceFile: 'คำสั่งผู้ใช้งาน — แก้พิมจาก รายงาน เป็น รายงานสถานะAUCล่าสุด',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_line_auto_db_sync_pipeline_dec28',
       timestamp: '2026-12-28 11:35:00',
       timestampTh: '28 ธ.ค. 2569, 11:35 น.',

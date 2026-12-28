@@ -565,7 +565,7 @@
         const notifyNote = nr && nr.sent
           ? ` • 📢 ส่งเข้า LINE แล้ว${groupRatioText}`
           : (!notifyLine
-            ? ' • 💾 อัปเดตฐานข้อมูลอย่างเดียว (0 โควตา • พิมพ์ "รายงาน" ในกลุ่มได้ทันที)'
+            ? ' • 💾 อัปเดตฐานข้อมูลอย่างเดียว (0 โควตา • พิมพ์ "รายงานสถานะAUCล่าสุด" ในกลุ่มได้ทันที)'
             : (nr && !nr.sent ? ` • ⚠️ ยังไม่พบผู้รับ/กลุ่ม (จำกลุ่มไว้ ${gTotal !== null ? gTotal : 0} กลุ่ม)` : ''));
         const quotaNote = (res.quota && res.quota.limit)
           ? ` • โควตาเดือนนี้ ${res.quota.used}/${res.quota.limit}`
@@ -608,7 +608,7 @@ var DASHBOARD_WEB_URL = 'https://suphasekc3-ops.github.io/C3-auc-dashboard/';
 var LINE_VIEW_URL = 'https://suphasekc3-ops.github.io/C3-auc-dashboard/line_view.html';
 var DATA_PROP_PREFIX = 'AUC_LINE_DATA_V1';
 var GROUPS_PROP_KEY = 'AUC_LINE_GROUPS_V1';
-var ADMIN_USER_IDS = ['']; // วาง LINE User ID ของผู้ดูแลระบบ (U...) เพื่ออนุญาตให้พิมพ์ "รายงาน" ในกลุ่มได้คนเดียว
+var ADMIN_USER_IDS = ['']; // วาง LINE User ID ของผู้ดูแลระบบ (U...) เพื่ออนุญาตให้พิมพ์ "รายงานสถานะAUCล่าสุด" ในกลุ่มได้คนเดียว
 
 function isAllowedReportAdmin_(userId) {
   if (!userId) return false;
@@ -718,7 +718,7 @@ function handleLineEvent_(ev, aucData) {
     replyLine_(ev.replyToken, [{ type: 'text', text: uid ? ('LINE User ID ของคุณคือ:\\n' + uid) : 'ไม่พบ User ID (กรุณาเพิ่มบอทเป็นเพื่อนก่อน)' }]);
     return;
   }
-  if (txt === 'รายงาน' && isAllowedReportAdmin_(uid)) {
+  if (txt === 'รายงานสถานะAUCล่าสุด' && isAllowedReportAdmin_(uid)) {
     if (!aucData || !aucData.offices) {
       replyLine_(ev.replyToken, [{ type: 'text', text: 'ยังไม่มีข้อมูลในระบบ กรุณากดซิงก์จากหน้า Dashboard ก่อนครับ' }]);
       return;
