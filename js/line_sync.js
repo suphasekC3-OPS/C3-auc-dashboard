@@ -746,7 +746,7 @@ function handleLineEvent_(ev, aucData) {
     replyLine_(ev.replyToken, [{ type: 'text', text: uid ? ('LINE User ID ของคุณคือ:\\n' + uid) : 'ไม่พบ User ID (กรุณาเพิ่มบอทเป็นเพื่อนก่อน)' }]);
     return;
   }
-  if (txt === 'รายงานสถานะAUCล่าสุด' && isAllowedReportAdmin_(uid)) {
+  if ((txt === 'รายงานสถานะAUCล่าสุด' || txt === 'สถานะรายงานAUCล่าสุด') && isAllowedReportAdmin_(uid)) {
     if (!aucData || !aucData.offices) {
       replyLine_(ev.replyToken, [{ type: 'text', text: 'ยังไม่มีข้อมูลในระบบ กรุณากดซิงก์จากหน้า Dashboard ก่อนครับ' }]);
       return;

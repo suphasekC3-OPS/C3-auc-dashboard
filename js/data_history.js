@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_trigger_both_phrases_dec28',
+      timestamp: '2026-12-28 14:35:00',
+      timestampTh: '28 ธ.ค. 2569, 14:35 น.',
+      type: 'EDIT',
+      typeBadge: 'รองรับคำสั่งทั้ง 2 รูปแบบ',
+      badgeClass: 'badge-type-edit',
+      title: 'รองรับทั้ง "รายงานสถานะAUCล่าสุด" และ "สถานะรายงานAUCล่าสุด" สำหรับ Admin ในเทมเพลต Code.gs (js/line_sync.js)',
+      targetSubject: 'เงื่อนไขคำสั่งใน handleLineEvent_() ของ js/line_sync.js',
+      storageFile: 'js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'เพิ่มเงื่อนไขรับทั้ง "รายงานสถานะAUCล่าสุด" และ "สถานะรายงานAUCล่าสุด" เฉพาะ ADMIN_USER_IDS และอัปเดต Cache Busters ?v=20261228_1435',
+      details: 'แก้ไข handleLineEvent_() ใน getLineBotGasCodeTemplate() ของ js/line_sync.js ให้รับได้ทั้ง txt === "รายงานสถานะAUCล่าสุด" || txt === "สถานะรายงานAUCล่าสุด" เฉพาะผู้ดูแลระบบ และอัปเดต Cache Busters ?v=20261228_1435 ใน index.html',
+      sourceFile: 'คำสั่งผู้ใช้งาน — พิมพ์ สถานะรายงานAUCล่าสุด แล้วรายงานไม่เด้ง',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_line_view_sap_datetime_only_dec28',
       timestamp: '2026-12-28 14:02:00',
       timestampTh: '28 ธ.ค. 2569, 14:02 น.',
