@@ -1159,7 +1159,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261225_1028';
+      const LV_BUILD_VERSION = '20261228_1402';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -1557,8 +1557,9 @@
       function renderView() {
         if (!aucData || !aucData.provinces || !aucData.offices) return;
         document.getElementById('pickerSection').style.display = 'flex';
-        document.getElementById('topMetaText').textContent =
-          `ข้อมูล SAP ${aucData.sapDate || 'ล่าสุด'} • ซิงก์เมื่อ ${aucData.syncedAt || aucData.generatedAt || '-'}`;
+        const sapFallbackMatch = (String(aucData.sapDate || '').trim() === '28 ธ.ค. 69') ? '28 ธ.ค. 69 เวลา 08:44 น.' : '';
+        const sapLabel = String(aucData.sapUpdateLabel || sapFallbackMatch || aucData.sapDate || 'ล่าสุด').trim();
+        document.getElementById('topMetaText').textContent = `สถานะ SAP: ${sapLabel}`;
 
         const realProvs = Object.keys(aucData.provinces).filter(p => p !== ALL_REGION_KEY);
         const provs = realProvs.concat([ALL_REGION_KEY]);

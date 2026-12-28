@@ -657,6 +657,7 @@ function doGet(e) {
     return jsonOut_({
       status: 'ok',
       sapDate: saved.sapDate || '-',
+      sapUpdateLabel: saved.sapUpdateLabel || '',
       syncedAt: saved.syncedAt || saved.generatedAt || '-',
       provinces: saved.provinces || {},
       offices: saved.offices || {},

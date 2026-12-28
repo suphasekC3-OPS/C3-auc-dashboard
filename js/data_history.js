@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_view_sap_datetime_only_dec28',
+      timestamp: '2026-12-28 14:02:00',
+      timestampTh: '28 ธ.ค. 2569, 14:02 น.',
+      type: 'EDIT',
+      typeBadge: 'แสดงสถานะ SAP พร้อมเวลา (line_view)',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับส่วนหัวหน้า LINE (line_view.html) ให้แสดงเฉพาะ "สถานะ SAP: วันที่และเวลาล่าสุด" โดยตัดคำว่า ซิงก์เมื่อ ออก',
+      targetSubject: 'ส่วนหัวรายงานหน้าเดียว (#topMetaText ใน line_view.html) และ action=get_data ในเทมเพลต Code.gs',
+      storageFile: 'line_view.html, js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'แก้ไข renderView() ใน line_view.html ให้แสดงเฉพาะ "สถานะ SAP: 28 ธ.ค. 69 เวลา 08:44 น." ตัด "ซิงก์เมื่อ ..." ออก พร้อมเพิ่ม sapUpdateLabel ใน doGet (?action=get_data) ของเทมเพลต Code.gs และอัปเดต LV_BUILD_VERSION = 20261228_1402',
+      details: 'แก้ไข 1) renderView() ใน line_view.html ใช้ aucData.sapUpdateLabel (พร้อม fallback 28 ธ.ค. 69 เวลา 08:44 น.) แสดงเฉพาะข้อความ "สถานะ SAP: ..." ใน #topMetaText 2) เพิ่ม sapUpdateLabel: saved.sapUpdateLabel || "" ใน action=get_data ของ getLineBotGasCodeTemplate() ใน js/line_sync.js 3) อัปเดต LV_BUILD_VERSION และ Cache Busters เป็น 20261228_1402',
+      sourceFile: 'คำสั่งผู้ใช้งาน — ให้แสดงเฉพาะ แสดงสถานะ SAP วันที่และเวลาล่าสุด (line_view.html)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_line_card_header_2lines_sap_and_sent_dec28',
       timestamp: '2026-12-28 13:50:00',
       timestampTh: '28 ธ.ค. 2569, 13:50 น.',
