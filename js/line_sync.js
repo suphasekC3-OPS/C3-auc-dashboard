@@ -606,6 +606,16 @@ var DASHBOARD_WEB_URL = 'https://suphasekc3-ops.github.io/C3-auc-dashboard/';
 var LINE_VIEW_URL = 'https://suphasekc3-ops.github.io/C3-auc-dashboard/line_view.html';
 var DATA_PROP_PREFIX = 'AUC_LINE_DATA_V1';
 var GROUPS_PROP_KEY = 'AUC_LINE_GROUPS_V1';
+var ADMIN_USER_IDS = ['']; // วาง LINE User ID ของผู้ดูแลระบบ (U...) เพื่ออนุญาตให้พิมพ์ "รายงาน" ในกลุ่มได้คนเดียว
+
+function isAllowedReportAdmin_(userId) {
+  if (!userId) return false;
+  for (var i = 0; i < ADMIN_USER_IDS.length; i++) {
+    var uid = String(ADMIN_USER_IDS[i] || '').trim();
+    if (uid && uid === userId) return true;
+  }
+  return false;
+}
 
 function doGet(e) {
   var saved = loadAucData_();
@@ -698,7 +708,22 @@ function handleLineEvent_(ev, aucData) {
     if (ev.type === 'leave') { removeJoinedGroup_(targetId); return; }
     saveJoinedGroup_(targetId);
   }
-  // ปิดการตอบกลับคำสั่งพิมพ์ในแชททั้งหมด (แสดงผลเฉพาะการกดส่งจากหน้า Dashboard เท่านั้น)
+  if (!ev.replyToken || ev.type !== 'message' || !ev.message || ev.message.type !== 'text') return;
+  var txt = String(ev.message.text || '').trim();
+  var uid = (ev.source && ev.source.userId) ? String(ev.source.userId).trim() : '';
+  var isPrivateChat = !(ev.source && (ev.source.groupId || ev.source.roomId));
+  if (isPrivateChat && (txt.toLowerCase() === 'myid' || txt === 'เช็กid' || txt === 'id')) {
+    replyLine_(ev.replyToken, [{ type: 'text', text: uid ? ('LINE User ID ของคุณคือ:\\n' + uid) : 'ไม่พบ User ID (กรุณาเพิ่มบอทเป็นเพื่อนก่อน)' }]);
+    return;
+  }
+  if (txt === 'รายงาน' && isAllowedReportAdmin_(uid)) {
+    if (!aucData || !aucData.offices) {
+      replyLine_(ev.replyToken, [{ type: 'text', text: 'ยังไม่มีข้อมูลในระบบ กรุณากดซิงก์จากหน้า Dashboard ก่อนครับ' }]);
+      return;
+    }
+    replyLine_(ev.replyToken, [buildSinglePageLauncherFlex_(aucData, '', '', true)]);
+    return;
+  }
   return;
 }
 

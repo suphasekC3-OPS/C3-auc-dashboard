@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_code_gs_admin_reply_report_dec28',
+      timestamp: '2026-12-28 11:15:00',
+      timestampTh: '28 ธ.ค. 2569, 11:15 น.',
+      type: 'EDIT',
+      typeBadge: 'คำสั่ง "รายงาน" ฟรีเฉพาะ Admin',
+      badgeClass: 'badge-type-edit',
+      title: 'อัปเดตเทมเพลต Code.gs รองรับคำสั่ง "รายงาน" ด้วย Reply ฟรีในกลุ่มเฉพาะผู้ดูแลระบบ (ADMIN_USER_IDS)',
+      targetSubject: 'เทมเพลต Google Apps Script ใน js/line_sync.js (getLineBotGasCodeTemplate)',
+      storageFile: 'js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'เพิ่ม ADMIN_USER_IDS, isAllowedReportAdmin_(), คำสั่ง myid ในแชทส่วนตัว และให้คำสั่ง "รายงาน" ตอบกลับฟรีด้วย replyLine_() เฉพาะ User ID ของผู้ดูแลระบบเท่านั้น (คนอื่นพิมพ์บอทจะเงียบ ไม่รกแชทและไม่เสียโควตา Push)',
+      details: 'แก้ไข getLineBotGasCodeTemplate() ใน js/line_sync.js: 1) เพิ่ม var ADMIN_USER_IDS และ isAllowedReportAdmin_() 2) เมื่อพิมพ์ "myid" ในแชทส่วนตัวกับบอท บอทจะตอบกลับ LINE User ID (U...) ฟรี 3) เมื่อ admin พิมพ์ "รายงาน" ในกลุ่มหรือแชทส่วนตัว บอทจะส่งการ์ด buildSinglePageLauncherFlex_(aucData, "", "", true) ด้วย replyToken (ฟรี 0 โควตา) ส่วนสมาชิกอื่นพิมพ์บอทจะไม่ตอบกลับ 4) อัปเดต Cache Busters ?v=20261228_1115',
+      sourceFile: 'คำสั่งผู้ใช้งาน — เปิดคำสั่ง รายงาน ด้วย Reply ฟรีในกลุ่ม เฉพาะผู้ดูแลระบบคนเดียว',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ปานกลาง'
+    },
+    {
       id: 'log_000_line_sync_group_ratio_error_display_dec25',
       timestamp: '2026-12-28 10:59:00',
       timestampTh: '28 ธ.ค. 2569, 10:59 น.',
