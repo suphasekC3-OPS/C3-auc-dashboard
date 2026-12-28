@@ -756,6 +756,17 @@ function handleLineEvent_(ev, aucData) {
   return;
 }
 
+function formatThaiNowForFlex_() {
+  var tz = 'Asia/Bangkok';
+  var now = new Date();
+  var d = Number(Utilities.formatDate(now, tz, 'd'));
+  var m = Number(Utilities.formatDate(now, tz, 'M'));
+  var y = String(Number(Utilities.formatDate(now, tz, 'yyyy')) + 543).slice(-2);
+  var hm = Utilities.formatDate(now, tz, 'HH:mm');
+  var thM = ['', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+  return d + ' ' + (thM[m] || '') + ' ' + y + ' เวลา ' + hm + ' น.';
+}
+
 function buildSinglePageLauncherFlex_(aucData, optProv, optOffice, isPushUpdate) {
   var officeCount = (aucData && aucData.offices) ? Object.keys(aucData.offices).length : 0;
   var sapDateText = (aucData && aucData.sapDate) ? aucData.sapDate : 'ล่าสุด';
@@ -770,7 +781,8 @@ function buildSinglePageLauncherFlex_(aucData, optProv, optOffice, isPushUpdate)
   q.push('sv=' + encodeURIComponent(String(Date.now())));
   var targetUri = LINE_VIEW_URL + (q.length ? ('?' + q.join('&')) : '');
   var headerTitle = isPushUpdate ? '📢 รายงานสถานะ AUC C3' : '⚡ PEA กฟก.3 • รายงานสถานะ AUC C3';
-  var headerSub = 'อัปเดตสถานะ SAP ' + sapUpdateLabel;
+  var headerSub1 = 'สถานะ SAP: ' + sapUpdateLabel;
+  var headerSub2 = 'ส่งเมื่อ: ' + formatThaiNowForFlex_();
   var scopeDesc = optOffice
     ? ('พร้อมเปิดดูข้อมูล: ' + optOffice + ' (และสลับดูทุก กฟฟ. ได้ในหน้าเดียวกัน)')
     : (optProv
@@ -783,7 +795,8 @@ function buildSinglePageLauncherFlex_(aucData, optProv, optOffice, isPushUpdate)
       type: 'bubble', size: 'kilo',
       header: { type: 'box', layout: 'vertical', backgroundColor: '#4C1D95', paddingAll: '14px', contents: [
         { type: 'text', text: headerTitle, color: '#FFFFFF', weight: 'bold', size: 'md', wrap: true },
-        { type: 'text', text: headerSub, color: '#DDD6FE', size: 'xs', margin: 'xs', wrap: true }
+        { type: 'text', text: headerSub1, color: '#EDE9FE', size: 'xs', margin: 'xs', wrap: true },
+        { type: 'text', text: headerSub2, color: '#DDD6FE', size: 'xs', margin: 'xs', wrap: true }
       ]},
       body: { type: 'box', layout: 'vertical', spacing: 'md', paddingAll: '14px', contents: [
         { type: 'text', text: scopeDesc, size: 'xs', color: '#334155', wrap: true },

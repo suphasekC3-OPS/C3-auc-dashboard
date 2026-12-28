@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_card_header_2lines_sap_and_sent_dec28',
+      timestamp: '2026-12-28 13:50:00',
+      timestampTh: '28 ธ.ค. 2569, 13:50 น.',
+      type: 'EDIT',
+      typeBadge: 'จัด 2 บรรทัดหัวการ์ด LINE',
+      badgeClass: 'badge-type-edit',
+      title: 'จัดหัวการ์ด LINE Bot เป็น 2 บรรทัด: บรรทัด 1 สถานะ SAP วัน/เวลาล่าสุด และบรรทัด 2 ส่งเมื่อ วัน/เวลาล่าสุด (js/line_sync.js)',
+      targetSubject: 'เทมเพลต Flex Card ใน Google Apps Script (buildSinglePageLauncherFlex_ / js/line_sync.js)',
+      storageFile: 'js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'เพิ่ม formatThaiNowForFlex_() ในเทมเพลต Code.gs และจัด header ของ buildSinglePageLauncherFlex_() เป็น 2 บรรทัด: "สถานะ SAP: ..." และ "ส่งเมื่อ: ..." พร้อมอัปเดต Cache Busters ?v=20261228_1350',
+      details: 'แก้ไข 1) เพิ่มฟังก์ชัน formatThaiNowForFlex_() แปลงเวลาปัจจุบัน Asia/Bangkok เป็นรูปแบบไทยสั้น (เช่น 28 ธ.ค. 69 เวลา 13:50 น.) 2) ปรับ buildSinglePageLauncherFlex_() แสดง headerSub1 = "สถานะ SAP: " + sapUpdateLabel และ headerSub2 = "ส่งเมื่อ: " + formatThaiNowForFlex_() 3) อัปเดต ?v=20261228_1350 ใน index.html',
+      sourceFile: 'คำสั่งผู้ใช้งาน — แก้ไขกรอบแดง 1.สถานะ SAP วันเวลาล่าสุด 2.ส่งเมื่อ วันเวลาล่าสุด',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_line_card_header_sap_datetime_dec28',
       timestamp: '2026-12-28 11:58:00',
       timestampTh: '28 ธ.ค. 2569, 11:58 น.',
