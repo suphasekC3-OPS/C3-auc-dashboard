@@ -99,6 +99,32 @@
     return 'ล่าสุด';
   }
 
+  function getCurrentSapUpdateDateTimeLabel() {
+    const titleSelectors = [
+      '#wbsHeaderDatesPlain .wbs-hdr-date-col',
+      '.pill-file-04',
+      '#wbsKpiSapDateText',
+      '.bar-sap-date-plain'
+    ];
+    for (let i = 0; i < titleSelectors.length; i++) {
+      const el = document.querySelector(titleSelectors[i]);
+      if (!el) continue;
+      const src = (el.getAttribute('title') || el.textContent || '').trim();
+      const m = src.match(/(\d{1,2}\s+[ก-ฮ\.]{2,8}\s+\d{2,4})[^\d]{1,16}(\d{1,2}:\d{2}\s*น\.?)/);
+      if (m) {
+        const dShort = m[1].replace(/\s+25(\d{2})$/, ' $1');
+        const tPart = m[2].endsWith('.') ? m[2] : (m[2] + '.');
+        return `${dShort} เวลา ${tPart}`;
+      }
+    }
+    const kpiDateEl = document.getElementById('wbsKpiSapDateText');
+    if (kpiDateEl && kpiDateEl.textContent) {
+      const m2 = kpiDateEl.textContent.match(/(\d{1,2}\/\d{1,2}\/\d{2,4})\s+(\d{1,2}:\d{2}\s*น\.?)/);
+      if (m2) return `${m2[1]} เวลา ${m2[2]}`;
+    }
+    return getCurrentSapDateLabel();
+  }
+
   /**
    * คำนวณข้อมูลสรุปทุกพื้นที่ / กฟฟ. / ทุกเกณฑ์วัด สำหรับส่งเข้า LINE Bot
    */
@@ -334,6 +360,7 @@
 
     return {
       sapDate: getCurrentSapDateLabel(),
+      sapUpdateLabel: getCurrentSapUpdateDateTimeLabel(),
       baseMonth: latestInfo.name,
       targetMonth: nextMonthName,
       generatedAt: formatThaiDateTimeShort(new Date()),
@@ -732,7 +759,7 @@ function handleLineEvent_(ev, aucData) {
 function buildSinglePageLauncherFlex_(aucData, optProv, optOffice, isPushUpdate) {
   var officeCount = (aucData && aucData.offices) ? Object.keys(aucData.offices).length : 0;
   var sapDateText = (aucData && aucData.sapDate) ? aucData.sapDate : 'ล่าสุด';
-  var syncedAtText = (aucData && aucData.syncedAt) ? aucData.syncedAt : '';
+  var sapUpdateLabel = (aucData && aucData.sapUpdateLabel) ? aucData.sapUpdateLabel : sapDateText;
   var gasUrl = (aucData && aucData.gasUrl) ? aucData.gasUrl : '';
   if (!gasUrl) { try { gasUrl = ScriptApp.getService().getUrl() || ''; } catch (_) {} }
   var q = [];
@@ -743,7 +770,7 @@ function buildSinglePageLauncherFlex_(aucData, optProv, optOffice, isPushUpdate)
   q.push('sv=' + encodeURIComponent(String(Date.now())));
   var targetUri = LINE_VIEW_URL + (q.length ? ('?' + q.join('&')) : '');
   var headerTitle = isPushUpdate ? '📢 รายงานสถานะ AUC C3' : '⚡ PEA กฟก.3 • รายงานสถานะ AUC C3';
-  var headerSub = 'ข้อมูล SAP ' + sapDateText + (syncedAtText ? (' • ส่งเมื่อ ' + syncedAtText) : (' • ครบ ' + officeCount + ' หน่วยงาน'));
+  var headerSub = 'อัปเดตสถานะ SAP ' + sapUpdateLabel;
   var scopeDesc = optOffice
     ? ('พร้อมเปิดดูข้อมูล: ' + optOffice + ' (และสลับดูทุก กฟฟ. ได้ในหน้าเดียวกัน)')
     : (optProv
@@ -751,7 +778,7 @@ function buildSinglePageLauncherFlex_(aucData, optProv, optOffice, isPushUpdate)
       : ('ดูครบทั้ง 5 พื้นที่ • ' + officeCount + ' กอง/กฟฟ. • 8 เกณฑ์วัด ในหน้าเดียว ไม่ส่งข้อความซ้ำในแชท'));
   return {
     type: 'flex',
-    altText: (isPushUpdate ? '📢 รายงานสถานะ AUC C3 | ' : 'เปิดรายงาน AUC กฟก.3 ทุก กฟฟ. ในหน้าเดียว | ') + 'SAP ' + sapDateText,
+    altText: (isPushUpdate ? '📢 รายงานสถานะ AUC C3 | ' : 'เปิดรายงาน AUC กฟก.3 ทุก กฟฟ. ในหน้าเดียว | ') + 'SAP ' + sapUpdateLabel,
     contents: {
       type: 'bubble', size: 'kilo',
       header: { type: 'box', layout: 'vertical', backgroundColor: '#4C1D95', paddingAll: '14px', contents: [

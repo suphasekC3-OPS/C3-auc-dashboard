@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_card_header_sap_datetime_dec28',
+      timestamp: '2026-12-28 11:58:00',
+      timestampTh: '28 ธ.ค. 2569, 11:58 น.',
+      type: 'EDIT',
+      typeBadge: 'แสดงวันเวลา SAP บนการ์ด LINE',
+      badgeClass: 'badge-type-edit',
+      title: 'เปลี่ยนหัวการ์ด LINE Bot จาก "ส่งเมื่อ" เป็นวัน/เวลาอัปเดตสถานะ SAP (js/line_sync.js)',
+      targetSubject: 'Payload การซิงก์และหัวการ์ด Flex Message (buildSinglePageLauncherFlex_)',
+      storageFile: 'js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'เพิ่ม getCurrentSapUpdateDateTimeLabel() ส่งฟิลด์ sapUpdateLabel (เช่น 28 ธ.ค. 69 เวลา 08:44 น.) ขึ้น GAS และปรับเทมเพลต Code.gs ให้แสดง "อัปเดตสถานะ SAP ..." แทน "ส่งเมื่อ ..."',
+      details: 'แก้ไข 1) เพิ่ม getCurrentSapUpdateDateTimeLabel() ใน js/line_sync.js ดึงวันเวลาล่าสุดของไฟล์ 04 ZBUDR064 จาก #wbsHeaderDatesPlain / .pill-file-04 / #wbsKpiSapDateText 2) ส่งค่า sapUpdateLabel ใน window.buildLineBotSyncPayload() 3) ปรับ buildSinglePageLauncherFlex_() ในเทมเพลต Code.gs แสดง headerSub = "อัปเดตสถานะ SAP " + sapUpdateLabel 4) อัปเดต Cache Busters ?v=20261228_1158',
+      sourceFile: 'คำสั่งผู้ใช้งาน — แก้ไข วันที่ส่งเมื่อ เป็น วันที่ update สถานะ sap พร้อมเวลาที่ update',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_line_trigger_keyword_auc_latest_dec28',
       timestamp: '2026-12-28 11:40:00',
       timestampTh: '28 ธ.ค. 2569, 11:40 น.',
