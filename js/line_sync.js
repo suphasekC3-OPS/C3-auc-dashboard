@@ -554,14 +554,22 @@
         const modalMeta = document.getElementById('lineBotModalSyncMeta');
         const tokenWarn = (res.tokenConfigured === false) ? ' <span style="color:#FBBF24;">(⚠️ อย่าลืมใส่ Channel Access Token ใน Code.gs)</span>' : '';
         const nr = res.notifyResult;
+        const gTotal = (typeof res.groupCount === 'number') ? res.groupCount : null;
+        const groupRatioText = (nr && nr.groupsSent > 0)
+          ? (gTotal && gTotal > nr.groupsSent ? ` (${nr.groupsSent}/${gTotal} กลุ่ม)` : ` (${nr.groupsSent} กลุ่ม)`)
+          : '';
+        const escErr = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const errNote = (nr && Array.isArray(nr.errors) && nr.errors.length > 0)
+          ? ` <span style="color:#FBBF24;">(⚠️ ${escErr(nr.errors.join(' | '))})</span>`
+          : '';
         const notifyNote = nr && nr.sent
-          ? ` • 📢 ส่งเข้า LINE แล้ว${nr.groupsSent > 0 ? ' (' + nr.groupsSent + ' กลุ่ม)' : ''}`
-          : (notifyLine && nr && !nr.sent ? ' • ⚠️ ยังไม่พบผู้รับ/กลุ่ม (ลองเปิดบอทหรือดึงเข้ากลุ่มก่อน)' : '');
+          ? ` • 📢 ส่งเข้า LINE แล้ว${groupRatioText}`
+          : (notifyLine && nr && !nr.sent ? ` • ⚠️ ยังไม่พบผู้รับ/กลุ่ม (จำกลุ่มไว้ ${gTotal !== null ? gTotal : 0} กลุ่ม)` : '');
         const quotaNote = (res.quota && res.quota.limit)
           ? ` • โควตาเดือนนี้ ${res.quota.used}/${res.quota.limit}`
           : '';
         if (modalMeta) {
-          modalMeta.innerHTML = `<span style="color:#34D399; font-weight:700;">✅ ซิงก์สำเร็จ (${officeCount} หน่วยงาน • SAP ${res.sapDate || dataPayload.sapDate}) เมื่อ ${nowStr}${notifyNote}${quotaNote}</span>${tokenWarn}`;
+          modalMeta.innerHTML = `<span style="color:#34D399; font-weight:700;">✅ ซิงก์สำเร็จ (${officeCount} หน่วยงาน • SAP ${res.sapDate || dataPayload.sapDate}) เมื่อ ${nowStr}${notifyNote}${quotaNote}</span>${errNote}${tokenWarn}`;
         }
         if (window.showToast) {
           window.showToast(`💬 ${notifyLine ? 'ซิงก์ & ส่งการ์ดเข้า LINE สำเร็จ' : 'ซิงก์ข้อมูลเข้า LINE Bot สำเร็จ'} (${officeCount} หน่วยงาน | ${nowStr})`, 'success');

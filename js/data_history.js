@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_sync_group_ratio_error_display_dec25',
+      timestamp: '2026-12-28 10:59:00',
+      timestampTh: '28 ธ.ค. 2569, 10:59 น.',
+      type: 'EDIT',
+      typeBadge: 'แสดงสัดส่วนกลุ่มและ Error LINE',
+      badgeClass: 'badge-type-edit',
+      title: 'แสดงจำนวนกลุ่มที่ส่งผ่าน/ทั้งหมด (groupsSent/groupCount) และรายละเอียด Error จริงจาก LINE API ในหน้าต่างซิงก์ (js/line_sync.js)',
+      targetSubject: 'ข้อความสถานะผลลัพธ์ในหน้าต่าง LINE Bot Sync (#lineBotModalSyncMeta)',
+      storageFile: 'js/line_sync.js, index.html, js/data_history.js',
+      changeSummary: 'ปรับปรุงข้อความสถานะใน syncDataToLineBot() ให้แสดงสัดส่วนกลุ่มที่ส่งสำเร็จเทียบกลุ่มทั้งหมด (เช่น 1/2 กลุ่ม) และแสดงข้อความแจ้งเตือนจาก nr.errors หากส่งเข้าบางกลุ่มไม่ผ่าน พร้อมอัปเดต Cache Busters ?v=20261228_1059',
+      details: 'แก้ไข syncDataToLineBot() ใน js/line_sync.js อ่าน res.groupCount และ res.notifyResult.errors ที่ GAS คืนกลับมาแสดงใน #lineBotModalSyncMeta (เดิมซ่อน error ไว้ทำให้ดูไม่ออกว่ากลุ่มใดส่งไม่ผ่านเพราะเหตุใด) พร้อม escape HTML และอัปเดต ?v=20261228_1059 ใน index.html',
+      sourceFile: 'คำสั่งผู้ใช้งาน — ตรวจสอบปัญหาส่งข้อความเข้ากลุ่ม LINE (groupCount = 2)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_update_f04_dec28',
       timestamp: '2026-12-28 08:46:00',
       timestampTh: '28 ธ.ค. 2569, 08:46 น.',
