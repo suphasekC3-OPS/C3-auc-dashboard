@@ -326,6 +326,8 @@
     const wbsOffIdxMap = {};
     const wbsCrits = [];
     const wbsCritIdxMap = {};
+    const wbsEngs = [];
+    const wbsEngIdxMap = {};
     const wbsPackRows = [];
     wbsRows.forEach(w => {
       const critRaw = String(w.criteria || '').trim();
@@ -347,6 +349,15 @@
         wbsCritIdxMap[critRaw] = wbsCrits.length;
         wbsCrits.push(critRaw);
       }
+      const engStr = String(w.engineer || '').trim();
+      let engIdx = -1;
+      if (engStr && engStr !== '-') {
+        if (wbsEngIdxMap[engStr] === undefined) {
+          wbsEngIdxMap[engStr] = wbsEngs.length;
+          wbsEngs.push(engStr);
+        }
+        engIdx = wbsEngIdxMap[engStr];
+      }
       const aucNum = Math.round((Number(w.cn41ActualCost) || 0) * 100) / 100;
       wbsPackRows.push([
         String(w.wbs || '').trim(),
@@ -354,7 +365,8 @@
         wbsCritIdxMap[critRaw],
         String(w.description || w.cn41ObjDesc || '').trim(),
         sapRaw,
-        aucNum
+        aucNum,
+        engIdx
       ]);
     });
 
@@ -369,6 +381,7 @@
       wbsPack: {
         offs: wbsOffs,
         crits: wbsCrits,
+        engs: wbsEngs,
         rows: wbsPackRows
       }
     };

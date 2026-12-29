@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_wbs_engineer_col_dec29',
+      timestamp: '2026-12-29 08:25:00',
+      timestampTh: '29 ธ.ค. 2569, 08:25 น.',
+      type: 'EDIT',
+      typeBadge: 'เพิ่มคอลัมน์ช่างคุมงานในหน้ารายการ WBS (LINE)',
+      badgeClass: 'badge-type-edit',
+      title: 'เพิ่มคอลัมน์ "ช่างคุมงาน" ในหน้าต่างดูงานคงเหลือ (line_view.html) พร้อมซิงก์เข้า LINE DB (js/line_sync.js)',
+      targetSubject: 'หน้าต่าง #wbsDetailModal และ PDF ส่งออกใน line_view.html + wbsPack ใน js/line_sync.js',
+      storageFile: 'js/line_sync.js, line_view.html, index.html, js/data_history.js',
+      changeSummary: 'เพิ่มพจนานุกรม engs และดัชนี r[6] ใน wbsPack ของ buildLineBotSyncPayload() พร้อมเพิ่มคอลัมน์ "ช่างคุมงาน" ขวาสุดในตารางหน้าต่างดูงานคงเหลือ (ทั้งเดสก์ท็อป/มือถือ) และในไฟล์ PDF ที่ส่งออก',
+      details: '1) js/line_sync.js: เก็บชื่อ w.engineer แบบตัดซ้ำใน wbsPack.engs พร้อม index r[6] (-1 เมื่อว่าง) เพื่อคงขนาดข้อมูลซิงก์ขนาดเล็ก 2) line_view.html: อ่าน engineer ใน getSyncedWbsList(), ขยายความกว้างโมดัลเดสก์ท็อปเป็น 860px และปรับสัดส่วน 5 คอลัมน์มือถือ (22%/24%/14%/21%/19%) ไม่ให้ล้นจอ รวมถึงเพิ่มคอลัมน์ "ช่างคุมงาน" ใน generateWbsPdfBlob() 3) อัปเดต LV_BUILD_VERSION และ ?v=20261229_0825 พร้อมรันซิงก์เข้า GAS ทันที',
+      sourceFile: 'คำสั่งผู้ใช้งาน — หน้านี้ ให้เพิ่มคอลัมน์ ช่างคุมงาน ตามรูป 211 กรอบแดง',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'กลาง'
+    },
+    {
       id: 'log_000_wbs_kpi_gold_headers_dec29',
       timestamp: '2026-12-29 08:20:00',
       timestampTh: '29 ธ.ค. 2569, 08:20 น.',

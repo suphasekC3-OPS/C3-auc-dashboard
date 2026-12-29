@@ -399,7 +399,7 @@
 
     .wbs-modal-card {
       width: 100%;
-      max-width: 720px;
+      max-width: 860px;
       height: min(84vh, 620px);
       max-height: 88vh;
       background: #FFFFFF;
@@ -679,6 +679,14 @@
     .wbs-desc {
       min-width: 135px;
       color: #0F172A;
+      line-height: 1.35;
+    }
+
+    .wbs-engineer {
+      min-width: 115px;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 600;
       line-height: 1.35;
     }
 
@@ -965,39 +973,44 @@
 
       .wbs-detail-table th:nth-child(1),
       .wbs-detail-table td:nth-child(1) {
-        width: 27%;
+        width: 22%;
       }
 
       .wbs-detail-table th:nth-child(2),
       .wbs-detail-table td:nth-child(2) {
-        width: 31%;
+        width: 24%;
       }
 
       .wbs-detail-table th:nth-child(3),
       .wbs-detail-table td:nth-child(3) {
-        width: 16%;
+        width: 14%;
       }
 
       .wbs-detail-table th:nth-child(4),
       .wbs-detail-table td:nth-child(4) {
-        width: 26%;
+        width: 21%;
+      }
+
+      .wbs-detail-table th:nth-child(5),
+      .wbs-detail-table td:nth-child(5) {
+        width: 19%;
       }
 
       .wbs-detail-table th {
-        padding: 5px 3px;
-        font-size: 9.5px;
+        padding: 5px 2.5px;
+        font-size: 8.8px;
         white-space: normal;
         line-height: 1.18;
       }
 
       .wbs-detail-table td {
-        padding: 5px 3.5px;
-        font-size: 9.5px;
+        padding: 5px 2.5px;
+        font-size: 8.8px;
       }
 
       .wbs-th-auc-total {
-        font-size: 8.5px;
-        letter-spacing: -0.2px;
+        font-size: 8px;
+        letter-spacing: -0.25px;
         line-height: 1.22;
         white-space: nowrap;
         margin-top: 1px;
@@ -1005,36 +1018,44 @@
 
       .wbs-th-auc-mb {
         display: block;
-        font-size: 8.2px;
+        font-size: 7.6px;
         margin-top: 1px;
       }
 
       .wbs-rank {
-        min-width: 14px;
-        padding: 0 3px;
+        min-width: 13px;
+        padding: 0 2.5px;
         margin-right: 2px;
-        font-size: 8.5px;
+        font-size: 8px;
       }
 
       .wbs-code {
         white-space: normal;
         overflow-wrap: anywhere;
         word-break: normal;
-        font-size: 8.6px;
+        font-size: 8.2px;
         line-height: 1.25;
       }
 
       .wbs-desc {
         min-width: 0;
-        font-size: 9.4px;
-        line-height: 1.28;
+        font-size: 8.8px;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .wbs-engineer {
+        min-width: 0;
+        font-size: 8.5px;
+        line-height: 1.25;
         overflow-wrap: anywhere;
         word-break: break-word;
       }
 
       .wbs-office-tag {
-        font-size: 8.2px;
-        padding: 0 4px;
+        font-size: 7.8px;
+        padding: 0 3.5px;
         margin-top: 2px;
         white-space: nowrap;
         max-width: 100%;
@@ -1043,12 +1064,12 @@
       }
 
       .sap-pill {
-        font-size: 8.2px;
-        padding: 1.5px 4px;
+        font-size: 7.6px;
+        padding: 1.5px 3.5px;
       }
 
       .wbs-val {
-        font-size: 9.4px;
+        font-size: 8.8px;
         line-height: 1.25;
       }
 
@@ -1159,7 +1180,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261228_1506';
+      const LV_BUILD_VERSION = '20261229_0825';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -1193,13 +1214,15 @@
         if (!pack || !Array.isArray(pack.rows)) return null;
         const offs = Array.isArray(pack.offs) ? pack.offs : [];
         const crits = Array.isArray(pack.crits) ? pack.crits : [];
+        const engs = Array.isArray(pack.engs) ? pack.engs : [];
         return pack.rows.map(r => ({
           wbs: r[0] || '',
           office: offs[r[1]] || '',
           criteria: crits[r[2]] || '',
           description: r[3] || '',
           statusSap: r[4] || '',
-          cn41ActualCost: Number(r[5]) || 0
+          cn41ActualCost: Number(r[5]) || 0,
+          engineer: (r[6] !== undefined && r[6] !== null && r[6] >= 0) ? (engs[r[6]] || '') : ''
         }));
       }
 
@@ -1894,6 +1917,7 @@
           const sap = String(w.statusSap || '-').trim() || '-';
           const sapStyle = getSapBadgeInlineStyle(sap, st.critLabel);
           const aucVal = Number(w.cn41ActualCost) || 0;
+          const eng = escapeHtml(String(w.engineer || '').trim() || '-');
           const offTag = (st.isAllRegion && w.office)
             ? `<div class="wbs-office-tag">🏢 ${escapeHtml(w.office)}</div>`
             : '';
@@ -1903,6 +1927,7 @@
               <td><div class="wbs-desc">${desc}${offTag}</div></td>
               <td style="text-align:center; white-space:nowrap;"><span class="sap-pill" style="${sapStyle}">${escapeHtml(sap)}</span></td>
               <td class="wbs-val">${fmt(aucVal)}</td>
+              <td><div class="wbs-engineer">${eng}</div></td>
             </tr>
           `;
         }).join('');
@@ -1919,6 +1944,7 @@
                     <div>มูลค่า AUC (บ.)</div>
                     <div class="wbs-th-auc-total">${fmt(totalAuc)} บ. <span class="wbs-th-auc-mb">(${fmt(totalAuc / 1e6)} ลบ.)</span></div>
                   </th>
+                  <th style="text-align:left;">ช่างคุมงาน</th>
                 </tr>
               </thead>
               <tbody>${trs}</tbody>
@@ -2059,8 +2085,8 @@
         const W = 1240, H = 1754;
         const M = 40;
         const TW = W - M * 2; // 1160
-        const colW = [310, 490, 150, 210];
-        const colX = [M, M + 310, M + 800, M + 950];
+        const colW = [260, 385, 130, 185, 200];
+        const colX = [M, M + 260, M + 645, M + 775, M + 960];
         const thH = 44;
         const footerY = H - 56;
         const fontMain = "'Sarabun', 'Leelawadee UI', Tahoma, sans-serif";
@@ -2080,13 +2106,17 @@
           const wbsCode = String(w.wbs || '-').trim() || '-';
           ctx.font = '700 16px ' + fontMono;
           const wbsLines = wrapCanvasLines(ctx, wbsCode, colW[0] - 66);
+          const engText = String(w.engineer || '').trim() || '-';
+          ctx.font = '600 16px ' + fontMain;
+          const engLines = wrapCanvasLines(ctx, engText, colW[4] - 24);
 
-          const textLinesH = Math.max(descLines.length * 24, wbsLines.length * 22, 24);
+          const textLinesH = Math.max(descLines.length * 24, wbsLines.length * 22, engLines.length * 22, 24);
           const rowH = Math.max(46, 18 + textLinesH + (hasOffice ? 26 : 0));
           return {
             rank: idx + 1,
             wbsLines,
             descLines,
+            engLines,
             office: hasOffice ? String(w.office).trim() : '',
             sap: String(w.statusSap || '-').trim() || '-',
             auc: Number(w.cn41ActualCost) || 0,
@@ -2178,6 +2208,8 @@
           ctx.fillText('สถานะ SAP', colX[2] + colW[2] / 2, tblTop + thH / 2);
           ctx.textAlign = 'right';
           ctx.fillText('มูลค่า AUC (บ.)', colX[3] + colW[3] - 14, tblTop + thH / 2);
+          ctx.textAlign = 'left';
+          ctx.fillText('ช่างคุมงาน', colX[4] + 12, tblTop + thH / 2);
 
           // Header column dividers
           for (let c = 1; c < colX.length; c++) {
@@ -2257,6 +2289,15 @@
             ctx.textAlign = 'right';
             ctx.textBaseline = 'middle';
             ctx.fillText(fmt(it.auc), colX[3] + colW[3] - 14, ry + 23);
+
+            // Engineer (ช่างคุมงาน)
+            ctx.fillStyle = '#334155';
+            ctx.font = '600 16px ' + fontMain;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            for (let li = 0; li < it.engLines.length; li++) {
+              ctx.fillText(it.engLines[li], colX[4] + 12, ry + 13 + li * 22);
+            }
 
             ry += it.rowH;
           }
