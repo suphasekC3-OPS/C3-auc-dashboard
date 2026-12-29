@@ -19705,6 +19705,13 @@ body.theme-light .bar-sap-date-plain:hover {
   color: #00FF88;
 }
 
+.wbs-metric-card-box.box-total .wbs-box-title-wrap,
+.wbs-metric-card-box.box-total .wbs-val-prefix,
+.wbs-metric-card-box.box-total .wbs-card-metric-job-badge,
+.wbs-metric-card-box.box-total .wbs-card-metric-job-badge strong {
+  color: #FFB81C;
+}
+
 .wbs-val-line {
   display: flex;
   align-items: center;

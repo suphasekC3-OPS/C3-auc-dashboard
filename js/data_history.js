@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_wbs_total_card_orange_text_dec28',
+      timestamp: '2026-12-28 16:09:00',
+      timestampTh: '28 ธ.ค. 2569, 16:09 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับสีอักษรการ์ดภาพรวมเป็นสีส้ม',
+      badgeClass: 'badge-type-edit',
+      title: 'เปลี่ยนสีตัวอักษร "ภาพรวมมูลค่าทั้งหมด", "มูลค่า:" และ "งาน: 10,201 งาน" เป็นสีส้ม (#FFB81C) ให้ตรงกับตัวเลขมูลค่ารวม (css/styles.css)',
+      targetSubject: 'การ์ดภาพรวมมูลค่าทั้งหมด (.wbs-metric-card-box.box-total)',
+      storageFile: 'css/styles.css, index.html, js/data_history.js',
+      changeSummary: 'กำหนดสี #FFB81C ให้ .wbs-box-title-wrap, .wbs-val-prefix และ .wbs-card-metric-job-badge ภายใน .box-total และอัปเดต Cache Busters ?v=20261228_1609',
+      details: 'แก้ไข css/styles.css เพิ่ม rule สำหรับ .wbs-metric-card-box.box-total ให้หัวข้อ "ภาพรวมมูลค่าทั้งหมด", คำนำหน้า "มูลค่า:" และป้าย "งาน: 10,201 งาน" ใช้สีส้มทอง #FFB81C สีเดียวกับตัวเลขมูลค่ารวม และอัปเดต ?v=20261228_1609 ใน index.html',
+      sourceFile: 'คำสั่งผู้ใช้งาน — เปลี่ยนเป็นสีส้มเหมือนกับตัวเลข ในกรอบแดง',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_wbs_closed_jobs_badge_green_dec28',
       timestamp: '2026-12-28 16:05:00',
       timestampTh: '28 ธ.ค. 2569, 16:05 น.',
