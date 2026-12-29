@@ -140,7 +140,7 @@
       columns: [
         'cn41Cost05 (ต้นทุนจริง วันเริ่มบัญชี 14 ธ.ค. 69)',
         'cn41CostInc (มูลค่าAUCที่เพิ่มขึ้น = ไฟล์ 06 - ไฟล์ 05)',
-        'cn41ActualCost (ต้นทุนจริง ไฟล์ 06 ล่าสุด 25 ธ.ค. 69)'
+        'cn41ActualCost (ต้นทุนจริง ไฟล์ 06 ล่าสุด 29 ธ.ค. 69)'
       ],
       sampleProvider: () => (window.AUC_WBS_REMAINING_DATA || []).slice(0, 5).map(r => ({
         'WBS': r.wbs,
@@ -155,9 +155,9 @@
       groupNo: '06',
       name: '06 WBS CN41 มูลค่า AUC วันดึงข้อมูลล่าสุด.xlsx',
       category: 'SAP CN41 AUC Values (Latest)',
-      importDate: '2026-12-25 14:38:00',
-      importDateTh: '25 ธ.ค. 2569, 14:38 น.',
-      lastModifiedTh: '25 ธ.ค. 2569, 14:35 น. (ไฟล์ล่าสุด)',
+      importDate: '2026-12-29 08:56:00',
+      importDateTh: '29 ธ.ค. 2569, 08:56 น.',
+      lastModifiedTh: '29 ธ.ค. 2569, 08:49 น. (ไฟล์ล่าสุด)',
       sizeText: '97.4 KB',
       recordCount: 1205,
       status: 'active',
@@ -166,7 +166,7 @@
       storageVar: 'window.AUC_WBS_REMAINING_DATA.cn41ActualCost',
       icon: '📑',
       badgeColor: '#F59E0B',
-      description: 'รายงาน SAP CN41 ระบุต้นทุนจริงและมูลค่า AUC สะสม (บาท) ของแต่ละโครงการ ล่าสุด 25 ธ.ค. 69 ยอดรวม 463,245,279.07 บาท (เพิ่มขึ้น +779,361.53 บาทจากฐาน 14 ธ.ค. 69)',
+      description: 'รายงาน SAP CN41 ระบุต้นทุนจริงและมูลค่า AUC สะสม (บาท) ของแต่ละโครงการ ล่าสุด 29 ธ.ค. 69 ยอดรวม 463,084,569.69 บาท (เพิ่มขึ้น +618,652.15 บาทจากฐาน 14 ธ.ค. 69)',
       columns: [
         'cn41ActualCost (มูลค่า AUC บาท)', 'cn41ObjDesc (ออบเจคโครงการ)', 'cn41Level (ระดับ)',
         'cn41Currency (สกุลเงิน THB)', 'cn41Row (ลำดับแถว)'
@@ -527,7 +527,7 @@
       role: 'จัดเก็บข้อมูลหลักงาน WBS (ไฟล์ 03 ฐาน พ.ย. 69 + 04 + 05 + 06 + Google Sheet)',
       recordsCount: '1,205 รายการ (41 คอลัมน์)',
       fileSize: '1.41 MB',
-      updatedAt: '29 ธ.ค. 2569, 08:54 น.',
+      updatedAt: '29 ธ.ค. 2569, 08:56 น.',
       status: '100% ฐานข้อมูลอัปเดตล่าสุด',
       variable: 'window.AUC_WBS_REMAINING_DATA'
     },
@@ -657,6 +657,22 @@
    * System Pre-defined Audit & Modification Log Entries
    */
   const BASE_AUDIT_LOGS = [
+    {
+      id: 'log_000_update_f06_dec29',
+      timestamp: '2026-12-29 08:56:00',
+      timestampTh: '29 ธ.ค. 2569, 08:56 น.',
+      type: 'IMPORT',
+      typeBadge: 'อัปเดตไฟล์ 06 WBS CN41 (29 ธ.ค. 69)',
+      badgeClass: 'badge-type-import',
+      title: 'อัปเดตข้อมูลมูลค่า AUC จากไฟล์ 06 WBS CN41 ล่าสุด (29 ธ.ค. 69, 08:49 น.) และซิงก์ LINE DB อัตโนมัติ',
+      targetSubject: 'มูลค่า AUC จริง (cn41ActualCost) และส่วนต่างเทียบฐานไฟล์ 05 (cn41CostInc) ใน js/data_wbs.js',
+      storageFile: 'js/data_wbs.js, index.html, js/wbs.js, js/data_history.js',
+      changeSummary: 'ผสานไฟล์ 06 WBS CN41 มูลค่า AUC วันดึงข้อมูลล่าสุด.xlsx (แก้ไข 29 ธ.ค. 2569 08:49:55 น., 97.4 KB, จับคู่ 1,205/1,205 งาน) พบเปลี่ยนแปลงมูลค่า AUC 9 งาน | ยอดรวม AUC ปรับจาก 463,245,279.07 -> 463,084,569.69 บ. (-160,709.38 บ.) และส่วนเพิ่มสุทธิเทียบฐาน 14 ธ.ค. เป็น +618,652.15 บ. พร้อม Auto-Sync เข้า GAS (0 โควตา)',
+      details: 'นำเข้าจาก 06 WBS CN41 มูลค่า AUC วันดึงข้อมูลล่าสุด.xlsx (99,757 ไบต์, แก้ไขล่าสุด 2026-12-29 08:49:55) จับคู่ครบ 1,205/1,205 งาน (Fallback 5 งานใหม่ใช้ค่าไฟล์ 06 = ไฟล์ 05) | ยอดรวมไฟล์ 05 คงเดิม 462,465,917.54 บ. | CLSD F4 (106 งาน): 38,243,849.05 -> 38,244,059.71 บ. (+210.66 บ.) | CLSD F2 (19 งาน): 5,263,914.71 -> 5,397,371.54 บ. (+133,456.83 บ.) | ผลลัพธ์ data_wbs.js 1,474,325 ไบต์ (1.41 MB) อัปเดตเวลาไฟล์ 06 เป็น 29 ธ.ค. 69 08:49 น. ครบทุกจุด พร้อม Cache Busters ?v=20261229_0856 และซิงก์ GAS (0 โควตา)',
+      sourceFile: '06 WBS CN41 มูลค่า AUC วันดึงข้อมูลล่าสุด.xlsx (29 ธ.ค. 2569, 08:49 น.)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'สูง'
+    },
     {
       id: 'log_000_update_f04_dec29',
       timestamp: '2026-12-29 08:54:00',
@@ -2585,7 +2601,7 @@
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_06', 'source')">
                     <div class="dh-node-badge" style="background:#F59E0B;">ไฟล์ 06</div>
                     <div class="dh-node-title">CN41 (มูลค่า AUC บาท)</div>
-                    <div class="dh-node-meta">นำเข้า: 24 ธ.ค. 69 • 97.4 KB</div>
+                    <div class="dh-node-meta">นำเข้า: 29 ธ.ค. 69 • 97.4 KB</div>
                   </div>
                   <div class="dh-flow-node" onclick="window.openModelViewModal('src_07', 'source')">
                     <div class="dh-node-badge" style="background:#0EA5E9;">ไฟล์ 07</div>
