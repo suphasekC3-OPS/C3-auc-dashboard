@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_wbs_mobile_single_line_dec29',
+      timestamp: '2026-12-29 08:40:00',
+      timestampTh: '29 ธ.ค. 2569, 08:40 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับรหัส WBS บนมือถือให้อยู่บรรทัดเดียว',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับตาราง #wbsDetailModal บนมือถือ (<=540px) ให้รหัส WBS แสดงใน 1 บรรทัดเดียวโดยไม่ตัดบรรทัด (line_view.html)',
+      targetSubject: 'คอลัมน์ WBS บนหน้าจอมือถือของ #wbsDetailModal ใน line_view.html',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'ปรับสัดส่วน 5 คอลัมน์บนมือถือเป็น 31% / 23% / 13% / 17% / 16% ตั้ง .wbs-code และ td:nth-child(1) ให้ white-space: nowrap พร้อมปรับขนาดอักษรและ letter-spacing ให้พอดีหน้าจอมือถือในบรรทัดเดียวครบทุกคอลัมน์',
+      details: 'แก้ไข line_view.html (@media max-width: 540px): 1) ลด padding .wbs-modal-backdrop และ .wbs-modal-body เป็น 4px 2) ขยายความกว้างคอลัมน์ WBS เป็น 31% และตั้ง white-space: nowrap 3) เปลี่ยน .wbs-code บนมือถือใช้ font-family: inherit; letter-spacing: -0.35px; font-size: 7.4px เพื่อให้แสดงครบทั้งรหัสและลำดับในบรรทัดเดียวโดยไม่ล้นจอ 4) อัปเดต LV_BUILD_VERSION = 20261229_0840 และ ?v=20261229_0840 ใน index.html',
+      sourceFile: 'คำสั่งผู้ใช้งาน — แก้ไข WBS ใน โทรศัพท์ ให้อยู่บรรทัดเดียว',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_line_wbs_header_bold_center_dec29',
       timestamp: '2026-12-29 08:32:00',
       timestampTh: '29 ธ.ค. 2569, 08:32 น.',

@@ -911,7 +911,7 @@
       }
 
       .wbs-modal-backdrop {
-        padding: 6px;
+        padding: 4px;
       }
 
       .wbs-modal-card {
@@ -965,7 +965,7 @@
       }
 
       .wbs-modal-body {
-        padding: 6px;
+        padding: 4px;
       }
 
       .wbs-detail-table {
@@ -975,32 +975,37 @@
 
       .wbs-detail-table th:nth-child(1),
       .wbs-detail-table td:nth-child(1) {
-        width: 22%;
+        width: 31%;
+      }
+
+      .wbs-detail-table td:nth-child(1) {
+        white-space: nowrap;
+        overflow: hidden;
       }
 
       .wbs-detail-table th:nth-child(2),
       .wbs-detail-table td:nth-child(2) {
-        width: 24%;
+        width: 23%;
       }
 
       .wbs-detail-table th:nth-child(3),
       .wbs-detail-table td:nth-child(3) {
-        width: 14%;
+        width: 13%;
       }
 
       .wbs-detail-table th:nth-child(4),
       .wbs-detail-table td:nth-child(4) {
-        width: 21%;
+        width: 17%;
       }
 
       .wbs-detail-table th:nth-child(5),
       .wbs-detail-table td:nth-child(5) {
-        width: 19%;
+        width: 16%;
       }
 
       .wbs-detail-table th {
-        padding: 6px 2.5px;
-        font-size: 10px;
+        padding: 6px 2px;
+        font-size: 9.5px;
         font-weight: 900;
         text-align: center;
         vertical-align: middle;
@@ -1009,13 +1014,13 @@
       }
 
       .wbs-detail-table td {
-        padding: 5px 2.5px;
-        font-size: 8.8px;
+        padding: 5px 2px;
+        font-size: 8.2px;
       }
 
       .wbs-th-auc-total {
-        font-size: 8.6px;
-        letter-spacing: -0.25px;
+        font-size: 7.4px;
+        letter-spacing: -0.35px;
         line-height: 1.22;
         white-space: nowrap;
         margin-top: 1px;
@@ -1023,28 +1028,30 @@
 
       .wbs-th-auc-mb {
         display: block;
-        font-size: 8px;
+        font-size: 7.2px;
         margin-top: 1px;
       }
 
       .wbs-rank {
-        min-width: 13px;
-        padding: 0 2.5px;
+        min-width: 11px;
+        padding: 0 2px;
         margin-right: 2px;
-        font-size: 8px;
+        font-size: 7.2px;
       }
 
       .wbs-code {
-        white-space: normal;
-        overflow-wrap: anywhere;
+        font-family: inherit;
+        white-space: nowrap;
+        overflow-wrap: normal;
         word-break: normal;
-        font-size: 8.2px;
+        letter-spacing: -0.35px;
+        font-size: 7.4px;
         line-height: 1.25;
       }
 
       .wbs-desc {
         min-width: 0;
-        font-size: 8.8px;
+        font-size: 8.3px;
         line-height: 1.25;
         overflow-wrap: anywhere;
         word-break: break-word;
@@ -1052,15 +1059,15 @@
 
       .wbs-engineer {
         min-width: 0;
-        font-size: 8.5px;
+        font-size: 8px;
         line-height: 1.25;
         overflow-wrap: anywhere;
         word-break: break-word;
       }
 
       .wbs-office-tag {
-        font-size: 7.8px;
-        padding: 0 3.5px;
+        font-size: 7.4px;
+        padding: 0 3px;
         margin-top: 2px;
         white-space: nowrap;
         max-width: 100%;
@@ -1069,12 +1076,12 @@
       }
 
       .sap-pill {
-        font-size: 7.6px;
-        padding: 1.5px 3.5px;
+        font-size: 7.2px;
+        padding: 1.5px 3px;
       }
 
       .wbs-val {
-        font-size: 8.8px;
+        font-size: 8.3px;
         line-height: 1.25;
       }
 
@@ -1185,7 +1192,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261229_0832';
+      const LV_BUILD_VERSION = '20261229_0840';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
