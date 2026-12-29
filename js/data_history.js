@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_view_sent_at_line_dec29',
+      timestamp: '2026-12-29 08:58:00',
+      timestampTh: '29 ธ.ค. 2569, 08:58 น.',
+      type: 'EDIT',
+      typeBadge: 'เพิ่มวันและเวลา "ส่งเมื่อ" ในส่วนหัว line_view.html',
+      badgeClass: 'badge-type-edit',
+      title: 'เพิ่มบรรทัด "ส่งเมื่อ: DD ด.ด. YY เวลา HH:mm น." ใต้ "สถานะ SAP:" บนส่วนหัว line_view.html ให้ตรงกับการ์ด LINE',
+      targetSubject: 'ส่วนหัว #topMetaText ใน line_view.html',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'แสดง #topMetaText เป็น 2 บรรทัด ("สถานะ SAP: ..." และ "ส่งเมื่อ: ...") โดยดึงเวลาจากพารามิเตอร์ sv ของการ์ด LINE (หรือ syncedAt ของ GAS เมื่อเปิดตรง) แปลงเป็นรูปแบบไทยสั้นตามกรอบแดงรูปที่ 65',
+      details: 'แก้ไข line_view.html: 1) เพิ่ม formatThaiShortDateTime() และ getSentAtDisplayLabel() รองรับทั้ง ?sv=<epoch_ms> จากปุ่มของการ์ด LINE และ aucData.syncedAt จาก GAS 2) อัปเดต renderView() แสดงผล 2 บรรทัดใน #topMetaText (#EDE9FE / #DDD6FE) 3) อัปเดต LV_BUILD_VERSION = 20261229_0858 และ ?v=20261229_0858 ใน index.html',
+      sourceFile: 'คำสั่งผู้ใช้งาน — หน้านี้ให้เพิ่ม วันส่งเมื่อและเวลา ตามกรอบแดงรูปที่ 65',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_update_f06_dec29',
       timestamp: '2026-12-29 08:56:00',
       timestampTh: '29 ธ.ค. 2569, 08:56 น.',

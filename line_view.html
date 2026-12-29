@@ -67,8 +67,9 @@
 
     .top-sub {
       font-size: 11.5px;
-      color: #DDD6FE;
+      color: #EDE9FE;
       margin-top: 3px;
+      line-height: 1.42;
     }
 
     .top-actions {
@@ -1192,7 +1193,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261229_0840';
+      const LV_BUILD_VERSION = '20261229_0858';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -1589,12 +1590,54 @@
         return aucData.offices[selectedOffice] || null;
       }
 
+      function formatThaiShortDateTime(dt) {
+        if (!(dt instanceof Date) || isNaN(dt.getTime())) return '';
+        const thM = ['', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+        const bkk = new Date(dt.toLocaleString('en-US', { timeZone: 'Asia/Bangkok' }));
+        const d = bkk.getDate();
+        const m = thM[bkk.getMonth() + 1] || '';
+        const y = String(bkk.getFullYear() + 543).slice(-2);
+        const hh = String(bkk.getHours()).padStart(2, '0');
+        const mm = String(bkk.getMinutes()).padStart(2, '0');
+        return `${d} ${m} ${y} เวลา ${hh}:${mm} น.`;
+      }
+
+      function getSentAtDisplayLabel(data) {
+        try {
+          const svRaw = new URLSearchParams(window.location.search).get('sv');
+          if (svRaw && /^\d{12,}$/.test(svRaw.trim())) {
+            const formattedSv = formatThaiShortDateTime(new Date(Number(svRaw.trim())));
+            if (formattedSv) return formattedSv;
+          }
+        } catch (_) { }
+        const rawSync = String((data && (data.syncedAt || data.generatedAt)) || '').trim();
+        const mSync = rawSync.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})/);
+        if (mSync) {
+          const thM = ['', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+          const d = Number(mSync[1]);
+          const mon = thM[Number(mSync[2])] || '';
+          const y = String(Number(mSync[3]) + 543).slice(-2);
+          const hh = String(mSync[4]).padStart(2, '0');
+          const mm = String(mSync[5]).padStart(2, '0');
+          return `${d} ${mon} ${y} เวลา ${hh}:${mm} น.`;
+        }
+        return rawSync;
+      }
+
       function renderView() {
         if (!aucData || !aucData.provinces || !aucData.offices) return;
         document.getElementById('pickerSection').style.display = 'flex';
         const sapFallbackMatch = (String(aucData.sapDate || '').trim() === '29 ธ.ค. 69') ? '29 ธ.ค. 69 เวลา 08:48 น.' : '';
         const sapLabel = String(aucData.sapUpdateLabel || sapFallbackMatch || aucData.sapDate || 'ล่าสุด').trim();
-        document.getElementById('topMetaText').textContent = `สถานะ SAP: ${sapLabel}`;
+        const sentLabel = getSentAtDisplayLabel(aucData);
+        const topMetaEl = document.getElementById('topMetaText');
+        if (sentLabel) {
+          topMetaEl.innerHTML =
+            `<div>สถานะ SAP: ${escapeHtml(sapLabel)}</div>` +
+            `<div style="color:#DDD6FE;">ส่งเมื่อ: ${escapeHtml(sentLabel)}</div>`;
+        } else {
+          topMetaEl.textContent = `สถานะ SAP: ${sapLabel}`;
+        }
 
         const realProvs = Object.keys(aucData.provinces).filter(p => p !== ALL_REGION_KEY);
         const provs = realProvs.concat([ALL_REGION_KEY]);
