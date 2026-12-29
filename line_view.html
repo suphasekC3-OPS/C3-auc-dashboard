@@ -1592,7 +1592,7 @@
       function renderView() {
         if (!aucData || !aucData.provinces || !aucData.offices) return;
         document.getElementById('pickerSection').style.display = 'flex';
-        const sapFallbackMatch = (String(aucData.sapDate || '').trim() === '28 ธ.ค. 69') ? '28 ธ.ค. 69 เวลา 14:42 น.' : '';
+        const sapFallbackMatch = (String(aucData.sapDate || '').trim() === '29 ธ.ค. 69') ? '29 ธ.ค. 69 เวลา 08:48 น.' : '';
         const sapLabel = String(aucData.sapUpdateLabel || sapFallbackMatch || aucData.sapDate || 'ล่าสุด').trim();
         document.getElementById('topMetaText').textContent = `สถานะ SAP: ${sapLabel}`;
 
