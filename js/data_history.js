@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_wbs_total_text_indigo_dec29',
+      timestamp: '2026-12-29 08:52:00',
+      timestampTh: '29 ธ.ค. 2569, 08:52 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับสีอักษรกล่องภาพรวมมูลค่าเป็นสีเดียวกับแท่งกราฟ (สว่างขึ้น)',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับสีอักษรในกล่อง "ภาพรวมมูลค่าทั้งหมด" เป็นสีฟ้าอมม่วงสว่าง #C4CEFF ให้สีเดียวกับแท่งกราฟและอ่านสว่างคมชัด (css/styles.css)',
+      targetSubject: 'ข้อความ หัวข้อ ป้ายจำนวนงาน มูลค่า และป้าย ล้านบาท ใน .wbs-metric-card-box.box-total',
+      storageFile: 'css/styles.css, index.html, js/data_history.js',
+      changeSummary: 'เปลี่ยนสีตัวอักษรทั้งหมดในกล่อง "ภาพรวมมูลค่าทั้งหมด" เป็นสีฟ้าอมม่วงสว่าง #C4CEFF พร้อมเงาเรืองนุ่ม (และ #4F46E5 ใน Light Theme) ให้ตรงโทนแท่งกราฟหลักและสว่างคมชัดยิ่งขึ้น พร้อมอัปเดต ?v=20261229_0852',
+      details: 'แก้ไข css/styles.css: ปรับ .wbs-metric-card-box.box-total .wbs-box-title-wrap, .wbs-val-prefix, .wbs-card-metric-job-badge, .wbs-val-number และ .wbs-val-mb-pill เป็น color: #C4CEFF พร้อม text-shadow และพื้น rgba(165, 180, 252, 0.2) ขอบ rgba(196, 206, 255, 0.6) และอัปเดต Cache Busters ?v=20261229_0852 ใน index.html',
+      sourceFile: 'คำสั่งผู้ใช้งาน — แก้ไขอักษรใน กรอบแดง ให้สีเดียวกับ กรอบเหลือง และเพิ่มความสว่างสีอักษร',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_line_wbs_mobile_single_line_dec29',
       timestamp: '2026-12-29 08:40:00',
       timestampTh: '29 ธ.ค. 2569, 08:40 น.',

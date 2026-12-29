@@ -19710,8 +19710,26 @@ body.theme-light .bar-sap-date-plain:hover {
 .wbs-metric-card-box.box-total .wbs-box-title-wrap,
 .wbs-metric-card-box.box-total .wbs-val-prefix,
 .wbs-metric-card-box.box-total .wbs-card-metric-job-badge,
-.wbs-metric-card-box.box-total .wbs-card-metric-job-badge strong {
-  color: #FFB81C;
+.wbs-metric-card-box.box-total .wbs-card-metric-job-badge strong,
+.wbs-metric-card-box.box-total .wbs-val-number {
+  color: #C4CEFF;
+  text-shadow: 0 0 10px rgba(129, 140, 248, 0.55);
+}
+
+.wbs-metric-card-box.box-total .wbs-val-mb-pill {
+  color: #C4CEFF;
+  background: rgba(165, 180, 252, 0.2);
+  border-color: rgba(196, 206, 255, 0.6);
+  text-shadow: 0 0 8px rgba(129, 140, 248, 0.45);
+}
+
+[data-theme="light"] .wbs-metric-card-box.box-total .wbs-box-title-wrap,
+[data-theme="light"] .wbs-metric-card-box.box-total .wbs-val-prefix,
+[data-theme="light"] .wbs-metric-card-box.box-total .wbs-card-metric-job-badge,
+[data-theme="light"] .wbs-metric-card-box.box-total .wbs-card-metric-job-badge strong,
+[data-theme="light"] .wbs-metric-card-box.box-total .wbs-val-number,
+[data-theme="light"] .wbs-metric-card-box.box-total .wbs-val-mb-pill {
+  color: #4F46E5;
 }
 
 .wbs-val-line {
