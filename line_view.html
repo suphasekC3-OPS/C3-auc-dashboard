@@ -596,7 +596,7 @@
 
     .wbs-th-auc-total {
       color: #B91C1C;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.2;
       margin-top: 2px;
@@ -606,7 +606,7 @@
 
     .wbs-th-auc-mb {
       color: #64748B;
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: 700;
     }
 
@@ -627,10 +627,12 @@
       top: 0;
       z-index: 1;
       background: #F1F5F9;
-      color: #334155;
-      font-weight: 800;
-      font-size: 11px;
-      padding: 7px 6px;
+      color: #0F172A;
+      font-weight: 900;
+      font-size: 13.5px;
+      text-align: center;
+      vertical-align: middle;
+      padding: 9px 6px;
       border-bottom: 1px solid var(--border);
       border-right: 1px solid var(--border);
       white-space: nowrap;
@@ -997,8 +999,11 @@
       }
 
       .wbs-detail-table th {
-        padding: 5px 2.5px;
-        font-size: 8.8px;
+        padding: 6px 2.5px;
+        font-size: 10px;
+        font-weight: 900;
+        text-align: center;
+        vertical-align: middle;
         white-space: normal;
         line-height: 1.18;
       }
@@ -1009,7 +1014,7 @@
       }
 
       .wbs-th-auc-total {
-        font-size: 8px;
+        font-size: 8.6px;
         letter-spacing: -0.25px;
         line-height: 1.22;
         white-space: nowrap;
@@ -1018,7 +1023,7 @@
 
       .wbs-th-auc-mb {
         display: block;
-        font-size: 7.6px;
+        font-size: 8px;
         margin-top: 1px;
       }
 
@@ -1180,7 +1185,7 @@
   <script>
     (function () {
       'use strict';
-      const LV_BUILD_VERSION = '20261229_0825';
+      const LV_BUILD_VERSION = '20261229_0832';
       const STORAGE_LAST_GAS_KEY = 'AUC_LINE_VIEW_GAS_URL_V1';
       const ALL_REGION_KEY = 'กฟก.3 (ทั้งหมด)';
       let aucData = null;
@@ -1937,14 +1942,14 @@
             <table class="wbs-detail-table">
               <thead>
                 <tr>
-                  <th style="text-align:left;">WBS</th>
-                  <th style="text-align:left;">คำอธิบาย</th>
+                  <th style="text-align:center;">WBS</th>
+                  <th style="text-align:center;">คำอธิบาย</th>
                   <th style="text-align:center;">สถานะ SAP</th>
-                  <th style="text-align:right;">
+                  <th style="text-align:center;">
                     <div>มูลค่า AUC (บ.)</div>
                     <div class="wbs-th-auc-total">${fmt(totalAuc)} บ. <span class="wbs-th-auc-mb">(${fmt(totalAuc / 1e6)} ลบ.)</span></div>
                   </th>
-                  <th style="text-align:left;">ช่างคุมงาน</th>
+                  <th style="text-align:center;">ช่างคุมงาน</th>
                 </tr>
               </thead>
               <tbody>${trs}</tbody>
@@ -2198,18 +2203,15 @@
           ctx.lineWidth = 1.2;
           ctx.strokeRect(M, tblTop, TW, thH);
 
-          ctx.fillStyle = '#334155';
-          ctx.font = '800 17px ' + fontMain;
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '800 19px ' + fontMain;
           ctx.textBaseline = 'middle';
-          ctx.textAlign = 'left';
-          ctx.fillText('WBS', colX[0] + 14, tblTop + thH / 2);
-          ctx.fillText('คำอธิบาย / หน่วยงาน', colX[1] + 14, tblTop + thH / 2);
           ctx.textAlign = 'center';
+          ctx.fillText('WBS', colX[0] + colW[0] / 2, tblTop + thH / 2);
+          ctx.fillText('คำอธิบาย / หน่วยงาน', colX[1] + colW[1] / 2, tblTop + thH / 2);
           ctx.fillText('สถานะ SAP', colX[2] + colW[2] / 2, tblTop + thH / 2);
-          ctx.textAlign = 'right';
-          ctx.fillText('มูลค่า AUC (บ.)', colX[3] + colW[3] - 14, tblTop + thH / 2);
-          ctx.textAlign = 'left';
-          ctx.fillText('ช่างคุมงาน', colX[4] + 12, tblTop + thH / 2);
+          ctx.fillText('มูลค่า AUC (บ.)', colX[3] + colW[3] / 2, tblTop + thH / 2);
+          ctx.fillText('ช่างคุมงาน', colX[4] + colW[4] / 2, tblTop + thH / 2);
 
           // Header column dividers
           for (let c = 1; c < colX.length; c++) {

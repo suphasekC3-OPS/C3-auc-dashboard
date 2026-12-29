@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_line_wbs_header_bold_center_dec29',
+      timestamp: '2026-12-29 08:32:00',
+      timestampTh: '29 ธ.ค. 2569, 08:32 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับหัวตารางดูงานคงเหลือให้หนา ใหญ่ และกึ่งกลาง',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับหัวตาราง (#wbsDetailModal thead th) ใน line_view.html ให้ตัวหนาขึ้น ขนาดใหญ่ขึ้น และจัดกึ่งกลางทุกคอลัมน์',
+      targetSubject: 'หัวตาราง .wbs-detail-table th และส่วนหัวตารางใน PDF (line_view.html)',
+      storageFile: 'line_view.html, index.html, js/data_history.js',
+      changeSummary: 'เพิ่มขนาดอักษรและน้ำหนักตัวหนาของหัวตารางหน้าต่างดูงานคงเหลือ (.wbs-detail-table th เป็น 13.5px weight 900 สี #0F172A บนเดสก์ท็อป และ 10px weight 900 บนมือถือ) จัดกึ่งกลางทุกคอลัมน์ทั้งบนเว็บและไฟล์ PDF ที่ส่งออก',
+      details: 'แก้ไข line_view.html: 1) เปลี่ยน inline style ของ <th> ทั้ง 5 คอลัมน์เป็น text-align:center 2) ปรับ .wbs-detail-table th และ .wbs-th-auc-total ให้ตัวใหญ่และหนาขึ้นทั้งเดสก์ท็อปและมือถือ 3) จัดกึ่งกลางหัวคอลัมน์ทั้ง 5 ใน generateWbsPdfBlob() พร้อมขนาดอักษร 19px 4) อัปเดต LV_BUILD_VERSION = 20261229_0832 และ ?v=20261229_0832 ใน index.html',
+      sourceFile: 'คำสั่งผู้ใช้งาน — แก้กรอบแดง หัวตารางตัวหนา ตัวใหญ่เพิ่มขึ้น และ กึ่งกลางตาราง',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_line_wbs_engineer_col_dec29',
       timestamp: '2026-12-29 08:25:00',
       timestampTh: '29 ธ.ค. 2569, 08:25 น.',
