@@ -14101,12 +14101,14 @@ tr.wbs-row-checked:hover {
 #wbsExecutiveDonutKpiCard .exec-summary-title {
   font-size: 1.04rem;
   font-weight: 800;
-  color: #FFFFFF;
+  color: #FFD700;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.85);
   letter-spacing: -0.01em;
 }
 
 [data-theme="light"] #wbsExecutiveDonutKpiCard .exec-summary-title {
-  color: #111827;
+  color: #B45309;
+  text-shadow: none;
 }
 
 #wbsExecutiveDonutKpiCard #wbsKpiSapDateText,
@@ -19970,6 +19972,20 @@ body.theme-light .bar-sap-date-plain:hover {
 #wbsExecutiveDonutKpiCard .exec-progress-label-wrap {
   font-size: 0.92rem;
   gap: 0.42rem;
+  color: #FFD700;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+#wbsExecutiveDonutKpiCard .exec-progress-label-wrap svg {
+  color: #FFD700;
+  filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.45));
+}
+
+[data-theme="light"] #wbsExecutiveDonutKpiCard .exec-progress-label-wrap,
+[data-theme="light"] #wbsExecutiveDonutKpiCard .exec-progress-label-wrap svg {
+  color: #B45309;
+  text-shadow: none;
+  filter: none;
 }
 
 #wbsExecutiveDonutKpiCard .exec-progress-big-val {

@@ -658,6 +658,22 @@
    */
   const BASE_AUDIT_LOGS = [
     {
+      id: 'log_000_wbs_kpi_gold_headers_dec29',
+      timestamp: '2026-12-29 08:20:00',
+      timestampTh: '29 ธ.ค. 2569, 08:20 น.',
+      type: 'EDIT',
+      typeBadge: 'ปรับสีหัวข้อ KPI เป็นสีเหลืองทองอร่าม',
+      badgeClass: 'badge-type-edit',
+      title: 'ปรับสีอักษร "ภาพรวมมูลค่า & งาน AUC", "% ปิดงานมูลค่า AUC" และ "% ปิดจำนวนงาน" เป็นสีเหลืองทองอร่าม (#FFD700) (css/styles.css)',
+      targetSubject: 'หัวข้อการ์ดภาพรวมและป้าย % ใน #wbsExecutiveDonutKpiCard',
+      storageFile: 'css/styles.css, index.html, js/data_history.js',
+      changeSummary: 'เปลี่ยนสี .exec-summary-title และ .exec-progress-label-wrap (รวมไอคอน SVG) ใน #wbsExecutiveDonutKpiCard เป็นสีเหลืองทองอร่าม #FFD700 พร้อมเงาเรืองทอง และอัปเดต Cache Busters ?v=20261229_0820',
+      details: 'แก้ไข css/styles.css: 1) #wbsExecutiveDonutKpiCard .exec-summary-title ใช้ color: #FFD700 และ text-shadow ทอง 2) #wbsExecutiveDonutKpiCard .exec-progress-label-wrap (และ svg) ใช้ color: #FFD700 พร้อม drop-shadow ทอง และปรับรองรับ Light Theme เป็น #B45309 3) อัปเดต ?v=20261229_0820 ใน index.html',
+      sourceFile: 'คำสั่งผู้ใช้งาน — แก้ไขสีเหลืองทองอร่าม กรอบแดง (หัวข้อ KPI และ % ปิดงาน)',
+      author: 'ผู้ดูแลระบบ (System Admin)',
+      impactLevel: 'ต่ำ'
+    },
+    {
       id: 'log_000_wbs_total_card_orange_text_dec28',
       timestamp: '2026-12-28 16:09:00',
       timestampTh: '28 ธ.ค. 2569, 16:09 น.',
